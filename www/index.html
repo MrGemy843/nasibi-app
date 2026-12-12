@@ -6,28 +6,42 @@
 <title>نصيبي وقسمتي</title>
 <style>
 :root{
-  --bg:#0b1120;--card:#131c31;--card2:#19243d;--border:#273554;
-  --text:#f1f5f9;--muted:#94a3b8;--pri:#e11d48;--pri2:#be123c;
-  --gold:#f59e0b;--ok:#10b981;--info:#38bdf8;--danger:#ef4444;
+  --bg:#090e1c;--card:#121b30;--card2:#18233d;--border:#263554;
+  --text:#f8fafc;--muted:#94a3b8;--pri:#e11d48;--pri2:#be123c;
+  --gold:#f59e0b;--gold2:#fbbf24;--ok:#10b981;--info:#38bdf8;--danger:#ef4444;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:74px;line-height:1.5}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:76px;line-height:1.55}
 input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
 .hidden{display:none!important}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(11,17,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:18px;font-weight:bold;color:#fff;display:flex;align-items:center;gap:8px}
-.brand span{color:var(--pri)}
+/* Splash Screen */
+.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at top,#1e1b38 0%,#090e1c 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .45s ease}
+.splash.fade{opacity:0;pointer-events:none}
+.splash-logo{width:118px;height:118px;margin-bottom:16px;animation:pulseLogo 1.8s ease-in-out infinite}
+@keyframes pulseLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.splash-title{font-size:28px;font-weight:bold;background:linear-gradient(135deg,#fff,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:0}
+.splash-sub{font-size:13px;color:var(--muted);margin-top:6px}
+.splash-bar{width:170px;height:4px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-top:26px}
+.splash-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--pri),var(--gold));border-radius:999px;animation:loadFill 1.5s ease forwards}
+@keyframes loadFill{to{width:100%}}
+
+.topbar{position:sticky;top:0;z-index:20;background:rgba(9,14,28,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:11px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:17px;font-weight:bold;color:#fff;display:flex;align-items:center;gap:8px}
+.brand span{background:linear-gradient(135deg,#fff,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .pill{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
 .pill.vip{background:rgba(245,158,11,.15);border-color:var(--gold);color:var(--gold);font-weight:bold}
 .pill.ver{background:rgba(56,189,248,.15);border-color:var(--info);color:var(--info)}
 .wrap{max-width:620px;margin:0 auto;padding:12px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
-.inp{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:#0d1527;color:#fff;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px}
+.sec-title{font-size:14px;font-weight:bold;color:var(--gold2);margin:14px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+.inp{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:#0c1324;color:#fff;margin-top:5px}
+.inp:focus{border-color:var(--pri)}
 .lbl{display:block;font-size:12px;color:var(--muted);margin-top:10px}
+.hint{font-size:11px;color:var(--muted);margin-top:4px}
 .row{display:flex;gap:8px;align-items:center}
 .row.wrap{flex-wrap:wrap}
-.col{flex:1;min-width:120px}
-.btn{width:100%;padding:12px;border:none;border-radius:12px;background:var(--pri);color:#fff;font-weight:bold;cursor:pointer;margin-top:12px}
+.col{flex:1;min-width:125px}
+.btn{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:bold;cursor:pointer;margin-top:12px}
 .btn:active{transform:scale(.98)}
 .btn.sec{background:var(--card2);border:1px solid var(--border)}
 .btn.ok{background:var(--ok)}
@@ -37,6 +51,14 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
 .tabs-auth{display:flex;gap:8px;margin-bottom:12px}
 .tabs-auth button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--muted);font-weight:bold;cursor:pointer}
 .tabs-auth button.active{background:var(--pri);border-color:var(--pri);color:#fff}
+.gender-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.gender-card{background:var(--card2);border:2px solid var(--border);border-radius:16px;padding:22px 12px;text-align:center;cursor:pointer;transition:.2s}
+.gender-card:active{transform:scale(.97);border-color:var(--pri)}
+.gender-card .g-ico{font-size:44px;margin-bottom:8px}
+.gender-card b{display:block;font-size:16px;color:#fff}
+.gender-card span{font-size:12px;color:var(--muted)}
+.loc-box{background:#0c1324;border:1px dashed var(--border);border-radius:12px;padding:10px 12px;margin-top:6px;font-size:12px;color:var(--muted)}
+.loc-box.done{border-style:solid;border-color:var(--ok);color:#6ee7b7;background:rgba(16,185,129,.08)}
 .err{background:rgba(239,68,68,.15);border:1px solid var(--danger);color:#fca5a5;padding:10px;border-radius:10px;font-size:13px;margin-top:10px}
 .okbox{background:rgba(16,185,129,.15);border:1px solid var(--ok);color:#6ee7b7;padding:10px;border-radius:10px;font-size:13px;margin-top:10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -48,7 +70,7 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
 .u-body{padding:10px}
 .u-name{font-weight:bold;font-size:14px;display:flex;align-items:center;gap:4px}
 .u-meta{font-size:12px;color:var(--muted);margin-top:2px}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(11,17,32,.98);border-top:1px solid var(--border);display:flex;height:64px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(9,14,28,.98);border-top:1px solid var(--border);display:flex;height:64px}
 .nav button{flex:1;background:none;border:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;cursor:pointer}
 .nav button.active{color:var(--pri);font-weight:bold}
 .nav .ico{font-size:18px}
@@ -63,31 +85,54 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
 .msg.peer{align-self:flex-end;background:var(--card2);border:1px solid var(--border);border-bottom-left-radius:4px}
 .msg small{display:block;font-size:10px;opacity:.75;margin-top:4px}
 .chat-foot{padding:10px;background:var(--card);border-top:1px solid var(--border);display:flex;gap:8px}
-.chat-foot input{flex:1;padding:10px 12px;border-radius:999px;border:1px solid var(--border);background:#0d1527;color:#fff}
+.chat-foot input{flex:1;padding:10px 12px;border-radius:999px;border:1px solid var(--border);background:#0c1324;color:#fff}
 .avatar-lg{width:84px;height:84px;border-radius:50%;background:var(--card2);border:2px solid var(--pri);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px}
 .avatar-lg img{width:100%;height:100%;object-fit:cover}
+.kv{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
+.kv span{color:var(--muted)}
 </style>
 </head>
 <body>
 
+<!-- SPLASH SCREEN -->
+<div id="splashView" class="splash">
+  <svg class="splash-logo" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="120" y2="120">
+        <stop offset="0%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#e11d48"/>
+      </linearGradient>
+    </defs>
+    <circle cx="60" cy="60" r="55" stroke="url(#g1)" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.7"/>
+    <circle cx="47" cy="63" r="22" stroke="#fbbf24" stroke-width="5.5"/>
+    <circle cx="73" cy="63" r="22" stroke="#e11d48" stroke-width="5.5"/>
+    <path d="M60 22L64 31L73 35L64 39L60 48L56 39L47 35L56 31Z" fill="#fbbf24"/>
+  </svg>
+  <h1 class="splash-title">نصيبي وقسمتي</h1>
+  <div class="splash-sub">ميثاق غليظ • تعارف جاد للزواج الشرعي</div>
+  <div class="splash-bar"><div class="splash-fill"></div></div>
+</div>
+
 <div class="topbar">
-  <div class="brand">💍 <span>نصيبي وقسمتي</span></div>
+  <div class="brand">
+    <svg width="24" height="24" viewBox="0 0 120 120" fill="none">
+      <circle cx="46" cy="62" r="22" stroke="#fbbf24" stroke-width="9"/>
+      <circle cx="74" cy="62" r="22" stroke="#e11d48" stroke-width="9"/>
+    </svg>
+    <span>نصيبي وقسمتي</span>
+  </div>
   <div id="topStatus" class="row"></div>
 </div>
 
 <!-- AUTH VIEW -->
 <div id="authView" class="wrap">
   <div class="card">
-    <div style="text-align:center;margin-bottom:12px">
-      <div style="font-size:36px">💍</div>
-      <h2 style="margin:4px 0">تعارف جاد للزواج الشرعي</h2>
-      <div style="font-size:12px;color:var(--muted)">خصوصية كاملة للصور • رسائل تختفي خلال 24 ساعة</div>
-    </div>
     <div class="tabs-auth">
       <button id="tabLoginBtn" class="active" onclick="switchAuth('login')">تسجيل الدخول</button>
       <button id="tabRegBtn" onclick="switchAuth('reg')">حساب جديد</button>
     </div>
 
+    <!-- LOGIN -->
     <div id="loginBox">
       <label class="lbl">رقم الهاتف أو البريد الإلكتروني</label>
       <input id="l_login" class="inp" placeholder="010... أو email@example.com">
@@ -96,116 +141,288 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
       <button class="btn" onclick="doLogin()">دخول</button>
     </div>
 
-    <div id="regBox" class="hidden">
+    <!-- STEP 1: GENDER PICKER -->
+    <div id="genderPickBox" class="hidden">
+      <div style="text-align:center;margin-bottom:8px">
+        <h3 style="margin:4px 0">اختر النوع للمتابعة</h3>
+        <div style="font-size:12px;color:var(--muted)">يتم توجيه كل نوع إلى نموذج تسجيل مخصص</div>
+      </div>
+      <div class="gender-grid">
+        <div class="gender-card" onclick="pickGender('m')">
+          <div class="g-ico">🧔</div>
+          <b>ذكر</b>
+          <span>أبحث عن زوجة</span>
+        </div>
+        <div class="gender-card" onclick="pickGender('f')">
+          <div class="g-ico">🧕</div>
+          <b>أنثى</b>
+          <span>أبحث عن زوج</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEMALE PLACEHOLDER UNTIL NEXT PHASE -->
+    <div id="femaleWaitBox" class="hidden" style="text-align:center;padding:18px 8px">
+      <div style="font-size:40px">🧕</div>
+      <h3 style="margin:8px 0">تسجيل الإناث</h3>
+      <div style="font-size:13px;color:var(--muted)">جاري حالياً اختبار نموذج تسجيل الذكور أولاً، وسيتم تفعيل نموذج الإناث المخصص في الخطوة التالية مباشرة.</div>
+      <button class="btn sec" onclick="pickGender(null)">رجوع لاختيار النوع</button>
+    </div>
+
+    <!-- MALE REGISTRATION FORM -->
+    <div id="regMaleBox" class="hidden">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <b style="color:var(--gold2)">تسجيل حساب جديد — ذكر</b>
+        <button class="btn sec sm" onclick="pickGender(null)">تغيير النوع</button>
+      </div>
+
+      <div class="sec-title">١. بيانات الحساب والمظهر</div>
       <label class="lbl">رقم الهاتف أو البريد الإلكتروني</label>
-      <input id="r_login" class="inp" placeholder="010... أو email@example.com">
+      <input id="m_login" class="inp" placeholder="010... أو email@example.com">
       <label class="lbl">كلمة المرور (6 أحرف فأكثر)</label>
-      <input id="r_pass" class="inp" type="password" placeholder="••••••">
+      <input id="m_pass" class="inp" type="password" placeholder="••••••">
+
+      <label class="lbl">الاسم (من 3 إلى 14 حرفاً بدون فراغات أو رموز)</label>
+      <input id="m_name" class="inp" maxlength="14" placeholder="مثال: أحمد" oninput="checkNameHint(this)">
+      <div id="m_name_hint" class="hint">حروف عربية أو إنجليزية فقط بدون مسافات أو أرقام</div>
+
+      <div class="row">
+        <div class="col"><label class="lbl">العمر</label><input id="m_age" class="inp" type="number" min="18" max="80" value="27"></div>
+        <div class="col"><label class="lbl">الوزن (كجم)</label><input id="m_weight" class="inp" type="number" min="35" max="220" placeholder="75"></div>
+        <div class="col"><label class="lbl">الطول (سم)</label><input id="m_height" class="inp" type="number" min="120" max="230" placeholder="175"></div>
+      </div>
+
+      <div class="sec-title">٢. الإقامة والجنسية والتعليم</div>
+      <label class="lbl">مكان الإقامة (إجباري — عبر خدمات الموقع GPS)</label>
+      <button type="button" class="btn ok sm" style="width:100%;margin-top:6px" onclick="detectGpsLocation()">📍 تحديد موقعي الحالي بدقة (إجباري)</button>
+      <div id="m_loc_box" class="loc-box">لم يتم تحديد الموقع بعد — اضغط الزر أعلاه ووافق على صلاحية الموقع</div>
+
+      <label class="lbl">الجنسية</label>
+      <select id="m_nat" class="inp"></select>
+
       <div class="row">
         <div class="col">
-          <label class="lbl">الاسم / اللقب</label>
-          <input id="r_name" class="inp" placeholder="مثال: أحمد">
+          <label class="lbl">المستوى العلمي</label>
+          <select id="m_edu" class="inp">
+            <option value="أقل من الثانوية العامة">أقل من الثانوية العامة</option>
+            <option value="تعليم متوسط / معهد">تعليم متوسط / معهد</option>
+            <option value="شهادة جامعية" selected>شهادة جامعية</option>
+            <option value="ماجستير">ماجستير</option>
+            <option value="دكتوراه">دكتوراه</option>
+          </select>
         </div>
         <div class="col">
-          <label class="lbl">العمر</label>
-          <input id="r_age" class="inp" type="number" min="18" max="80" value="25">
+          <label class="lbl">الدرجة الوظيفية</label>
+          <select id="m_job_lvl" class="inp">
+            <option value="طالب">طالب</option>
+            <option value="موظف" selected>موظف</option>
+            <option value="موظف برتبة عالية">موظف برتبة عالية</option>
+            <option value="مدير">مدير</option>
+            <option value="عاطل عن العمل">عاطل عن العمل</option>
+            <option value="أفضل عدم الإجابة">أفضل عدم الإجابة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sec-title">٣. الدين والعبادات</div>
+      <div class="row">
+        <div class="col">
+          <label class="lbl">الديانة</label>
+          <select id="m_rel" class="inp">
+            <option value="مسلم">مسلم</option>
+            <option value="مسلم سني">مسلم سني</option>
+            <option value="مسلم شيعي">مسلم شيعي</option>
+            <option value="دين آخر">دين آخر</option>
+          </select>
+        </div>
+        <div class="col">
+          <label class="lbl">هل تصلي؟</label>
+          <select id="m_pray" class="inp">
+            <option value="يومياً">يومياً</option>
+            <option value="أسبوعياً">أسبوعياً</option>
+            <option value="أحياناً">أحياناً</option>
+            <option value="في المناسبات الدينية">في المناسبات الدينية</option>
+            <option value="لا أصلي">لا أصلي</option>
+          </select>
         </div>
       </div>
       <div class="row">
         <div class="col">
-          <label class="lbl">النوع</label>
-          <select id="r_gender" class="inp">
-            <option value="m">شاب (أبحث عن زوجة)</option>
-            <option value="f">فتاة (أبحث عن زوج)</option>
+          <label class="lbl">بالنسبة لفريضة الحج</label>
+          <select id="m_hajj" class="inp">
+            <option value="تم الحمد لله">تم الحمد لله</option>
+            <option value="مخطط قريباً">مخطط قريباً</option>
+            <option value="مخطط للمستقبل إن شاء الله" selected>مخطط للمستقبل إن شاء الله</option>
+            <option value="غير مخطط له">غير مخطط له</option>
           </select>
         </div>
+        <div class="col">
+          <label class="lbl">هل تصوم؟</label>
+          <select id="m_fast" class="inp">
+            <option value="دائماً">دائماً</option>
+            <option value="أحياناً">أحياناً</option>
+            <option value="أبداً">أبداً</option>
+            <option value="أفضل عدم الإجابة">أفضل عدم الإجابة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sec-title">٤. الحالة الاجتماعية وتفاصيل الزواج</div>
+      <div class="row">
         <div class="col">
           <label class="lbl">الحالة الاجتماعية</label>
-          <select id="r_marital" class="inp">
-            <option value="single">أعزب / آنسة</option>
-            <option value="divorced">مطلق / مطلقة</option>
-            <option value="widowed">أرمل / أرملة</option>
-          </select>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col">
-          <label class="lbl">الدولة</label>
-          <select id="r_country" class="inp">
-            <option value="EG">مصر</option>
-            <option value="SA">السعودية</option>
-            <option value="AE">الإمارات</option>
-            <option value="KW">الكويت</option>
-            <option value="JO">الأردن</option>
-            <option value="MA">المغرب</option>
-            <option value="DZ">الجزائر</option>
-            <option value="TN">تونس</option>
-            <option value="IQ">العراق</option>
-            <option value="OTHER">دولة أخرى</option>
+          <select id="m_marital" class="inp">
+            <option value="single">أعزب</option>
+            <option value="divorced_no_kids">مطلق من دون أطفال</option>
+            <option value="divorced_kids">مطلق مع أطفال</option>
+            <option value="widowed_no_kids">أرمل من دون أطفال</option>
+            <option value="widowed_kids">أرمل مع أطفال</option>
+            <option value="married">متزوج</option>
           </select>
         </div>
         <div class="col">
-          <label class="lbl">المدينة / المحافظة</label>
-          <input id="r_city" class="inp" placeholder="القاهرة">
-        </div>
-      </div>
-      <div class="row">
-        <div class="col">
-          <label class="lbl">نوع الزواج</label>
-          <select id="r_mtype" class="inp">
-            <option value="normal">زواج تقليدي</option>
+          <label class="lbl">أنواع الزواج التي أقبل بها</label>
+          <select id="m_mtype" class="inp">
+            <option value="normal">عادي</option>
+            <option value="civil">مدني (غير ديني)</option>
             <option value="poly">تعدد</option>
             <option value="misyar">مسيار</option>
+            <option value="any">لا يهمني</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label class="lbl">استعدادي للزواج</label>
+          <select id="m_ready" class="inp">
+            <option value="أرغب بالزواج بأسرع ما يمكن">أرغب بالزواج بأسرع ما يمكن</option>
+            <option value="أحتاج لبعض الوقت">أحتاج لبعض الوقت</option>
+            <option value="لست في عجلة من أمري">لست في عجلة من أمري</option>
           </select>
         </div>
         <div class="col">
-          <label class="lbl">خصوصية الصورة</label>
-          <select id="r_priv" class="inp">
-            <option value="blur">مموّهة حتى القبول</option>
-            <option value="hidden">مخفية حتى القبول</option>
-            <option value="public">ظاهرة للجميع</option>
+          <label class="lbl">أين تخطط أن تسكن بعد الزواج؟</label>
+          <select id="m_house" class="inp">
+            <option value="في منزلي الخاص">في منزلي الخاص</option>
+            <option value="في منزل أهلي">في منزل أهلي</option>
+            <option value="في منزل أهلي مؤقتاً">في منزل أهلي مؤقتاً</option>
+            <option value="لم أقرر بعد">لم أقرر بعد</option>
           </select>
         </div>
       </div>
-      <label class="lbl">المؤهل / العمل</label>
+
       <div class="row">
-        <input id="r_edu" class="inp col" placeholder="المؤهل الدراسي">
-        <input id="r_job" class="inp col" placeholder="المهنة">
+        <div class="col">
+          <label class="lbl">ما هو مستوى دخلك المادي؟</label>
+          <select id="m_income" class="inp">
+            <option value="مرتفع">مرتفع</option>
+            <option value="متوسط" selected>متوسط</option>
+            <option value="منخفض">منخفض</option>
+            <option value="لا دخل مادي">لا دخل مادي</option>
+          </select>
+        </div>
+        <div class="col">
+          <label class="lbl">بالنسبة للإنجاب بعد الزواج</label>
+          <select id="m_kids" class="inp">
+            <option value="في أقرب وقت">في أقرب وقت</option>
+            <option value="بعد سنة على الأقل">بعد سنة على الأقل</option>
+            <option value="حسب الظروف">حسب الظروف</option>
+            <option value="لا أريد الإنجاب">لا أريد الإنجاب</option>
+          </select>
+        </div>
       </div>
-      <label class="lbl">نبذة عنك</label>
-      <textarea id="r_bio" class="inp" rows="2" placeholder="اكتب نبذة محترمة عن شخصيتك..."></textarea>
-      <label class="lbl">مواصفات شريك الحياة المطلوب</label>
-      <textarea id="r_look" class="inp" rows="2" placeholder="ما الذي تبحث عنه في شريك حياتك؟"></textarea>
-      <button class="btn" onclick="doRegister()">إنشاء الحساب</button>
+
+      <label class="lbl">هل تسمح لزوجتك بالعمل أو الدراسة؟</label>
+      <select id="m_wife_work" class="inp">
+        <option value="نعم">نعم</option>
+        <option value="لا">لا</option>
+        <option value="نعم ولكن من المنزل">نعم ولكن من المنزل</option>
+        <option value="حسب الظروف">حسب الظروف</option>
+      </select>
+
+      <label class="lbl">مساهمة الزوجة في مصاريف المنزل</label>
+      <select id="m_expense" class="inp">
+        <option value="لا، إنها مسؤولية الزوج">لا، إنها مسؤولية الزوج</option>
+        <option value="نعم إذا كانت تعمل">نعم إذا كانت تعمل</option>
+        <option value="مشاركة منها وليس واجباً عليها">مشاركة منها وليس واجباً عليها</option>
+      </select>
+
+      <label class="lbl">هل تقبل الانتقال لمدينة أخرى بعد الزواج؟</label>
+      <select id="m_relocate" class="inp">
+        <option value="لو كانت قريبة مني">لو كانت قريبة مني</option>
+        <option value="لو كانت في نفس بلدي">لو كانت في نفس بلدي</option>
+        <option value="نعم">نعم</option>
+        <option value="لا">لا</option>
+      </select>
+
+      <div class="sec-title">٥. الصحة والعادات والخصوصية</div>
+      <label class="lbl">كيف تصف حالتك الصحية؟</label>
+      <select id="m_health" class="inp">
+        <option value="بصحة جيدة">بصحة جيدة</option>
+        <option value="من ذوي الاحتياجات الخاصة">من ذوي الاحتياجات الخاصة</option>
+        <option value="عقيم">عقيم</option>
+        <option value="أعاني من مرض مزمن">أعاني من مرض مزمن</option>
+      </select>
+
+      <div class="row">
+        <div class="col">
+          <label class="lbl">هل تدخن؟</label>
+          <select id="m_smoke" class="inp">
+            <option value="لا">لا</option>
+            <option value="نعم">نعم</option>
+            <option value="أحياناً">أحياناً</option>
+          </select>
+        </div>
+        <div class="col">
+          <label class="lbl">هل تشرب الكحول؟</label>
+          <select id="m_alcohol" class="inp">
+            <option value="أبداً">أبداً</option>
+            <option value="فقط في المناسبات">فقط في المناسبات</option>
+            <option value="نعم">نعم</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="lbl">خصوصية الصورة الشخصية</label>
+      <select id="m_priv" class="inp">
+        <option value="blur">مموّهة حتى القبول</option>
+        <option value="hidden">مخفية حتى القبول</option>
+        <option value="public">ظاهرة للجميع</option>
+      </select>
+
+      <label class="lbl">نبذة عنك (اختياري)</label>
+      <textarea id="m_bio" class="inp" rows="2" placeholder="اكتب نبذة محترمة عن شخصيتك..."></textarea>
+      <label class="lbl">مواصفات شريك الحياة المطلوب (اختياري)</label>
+      <textarea id="m_look" class="inp" rows="2" placeholder="ما الذي تبحث عنه في زوجتك المستقبلية؟"></textarea>
+
+      <button class="btn" onclick="doRegisterMale()">إنشاء الحساب</button>
     </div>
+
     <div id="authErr" class="err hidden"></div>
   </div>
 </div>
 
 <!-- MAIN APP VIEW -->
 <div id="appView" class="wrap hidden">
-  <!-- EXPLORE -->
   <div id="tab_explore">
     <div class="card">
       <div class="row wrap">
         <select id="f_country" class="inp col" style="margin-top:0">
           <option value="ALL">كل الدول</option>
-          <option value="EG">مصر</option>
-          <option value="SA">السعودية</option>
-          <option value="AE">الإمارات</option>
-          <option value="KW">الكويت</option>
-          <option value="JO">الأردن</option>
-          <option value="MA">المغرب</option>
-          <option value="DZ">الجزائر</option>
-          <option value="TN">تونس</option>
-          <option value="IQ">العراق</option>
+          <option value="EG">مصر</option><option value="SA">السعودية</option><option value="AE">الإمارات</option>
+          <option value="KW">الكويت</option><option value="JO">الأردن</option><option value="MA">المغرب</option>
+          <option value="DZ">الجزائر</option><option value="TN">تونس</option><option value="IQ">العراق</option>
         </select>
         <input id="f_city" class="inp col" style="margin-top:0" placeholder="المدينة">
         <select id="f_marital" class="inp col" style="margin-top:0">
           <option value="all">كل الحالات</option>
           <option value="single">أعزب / آنسة</option>
-          <option value="divorced">مطلق / مطلقة</option>
-          <option value="widowed">أرمل / أرملة</option>
+          <option value="divorced_no_kids">مطلق بدون أطفال</option>
+          <option value="divorced_kids">مطلق مع أطفال</option>
+          <option value="widowed_no_kids">أرمل بدون أطفال</option>
+          <option value="widowed_kids">أرمل مع أطفال</option>
+          <option value="married">متزوج</option>
         </select>
       </div>
       <div class="row" style="margin-top:8px">
@@ -222,37 +439,21 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
     <button id="loadMoreBtn" class="btn sec hidden" onclick="loadExplore(explorePage+1)">عرض المزيد</button>
   </div>
 
-  <!-- REQUESTS -->
   <div id="tab_requests" class="hidden">
-    <div class="card">
-      <h3 style="margin:0 0 8px">طلبات تعارف واردة</h3>
-      <div id="incList"></div>
-    </div>
-    <div class="card">
-      <h3 style="margin:0 0 8px">طلبات أرسلتها</h3>
-      <div id="outList"></div>
-    </div>
+    <div class="card"><h3 style="margin:0 0 8px">طلبات تعارف واردة</h3><div id="incList"></div></div>
+    <div class="card"><h3 style="margin:0 0 8px">طلبات أرسلتها</h3><div id="outList"></div></div>
   </div>
 
-  <!-- CHATS -->
   <div id="tab_chats" class="hidden">
-    <div class="card" style="padding:10px 14px;font-size:12px;color:var(--muted)">
-      ⏳ الرسائل تُحذف تلقائياً كل 24 ساعة حفاظاً على الخصوصية.
-    </div>
+    <div class="card" style="padding:10px 14px;font-size:12px;color:var(--muted)">⏳ الرسائل تُحذف تلقائياً كل 24 ساعة حفاظاً على الخصوصية.</div>
     <div id="chatsList"></div>
   </div>
 
-  <!-- VIP & VIEWS -->
   <div id="tab_vip" class="hidden">
-    <div class="card">
-      <h3 style="margin:0 0 6px">من زار ملفي الشخصي</h3>
-      <div id="viewsBox"></div>
-    </div>
+    <div class="card"><h3 style="margin:0 0 6px">من زار ملفي الشخصي</h3><div id="viewsBox"></div></div>
     <div class="card">
       <h3 style="margin:0 0 6px">تفعيل عضوية VIP أو توثيق الحساب</h3>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
-        مميزات VIP: طلبات تعارف غير محدودة يومياً + معرفة من زار ملفك + ظهور أولوية في البحث.
-      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">مميزات VIP: طلبات تعارف غير محدودة يومياً + معرفة من زار ملفك + ظهور أولوية في البحث.</div>
       <div class="row">
         <input id="vipCodeInp" class="inp" style="margin-top:0;flex:1" placeholder="أدخل كود التفعيل (مثال: NSB-VIP-...)">
         <button class="btn gold sm" onclick="activateVip()">تفعيل</button>
@@ -261,45 +462,21 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
     </div>
   </div>
 
-  <!-- PROFILE -->
   <div id="tab_profile" class="hidden">
     <div class="card" style="text-align:center">
       <div class="avatar-lg" id="myAvatar">👤</div>
       <div id="myTitle" style="font-weight:bold;font-size:16px"></div>
       <div id="mySub" style="font-size:12px;color:var(--muted);margin-top:2px"></div>
       <div class="row" style="justify-content:center;margin-top:10px">
-        <label class="btn sec sm" style="cursor:pointer">
-          📷 رفع / تغيير الصورة
-          <input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(this)">
-        </label>
+        <label class="btn sec sm" style="cursor:pointer">📷 رفع / تغيير الصورة<input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(this)"></label>
         <button class="btn danger sm" onclick="deletePhoto()">حذف الصورة</button>
       </div>
     </div>
     <div class="card">
-      <h3 style="margin:0 0 6px">تعديل بياناتي</h3>
-      <label class="lbl">الاسم / اللقب</label><input id="p_name" class="inp">
-      <div class="row">
-        <div class="col"><label class="lbl">العمر</label><input id="p_age" class="inp" type="number" min="18" max="80"></div>
-        <div class="col"><label class="lbl">المدينة</label><input id="p_city" class="inp"></div>
-      </div>
-      <div class="row">
-        <div class="col"><label class="lbl">الحالة الاجتماعية</label>
-          <select id="p_marital" class="inp"><option value="single">أعزب / آنسة</option><option value="divorced">مطلق / مطلقة</option><option value="widowed">أرمل / أرملة</option></select>
-        </div>
-        <div class="col"><label class="lbl">نوع الزواج</label>
-          <select id="p_mtype" class="inp"><option value="normal">زواج تقليدي</option><option value="poly">تعدد</option><option value="misyar">مسيار</option></select>
-        </div>
-      </div>
+      <h3 style="margin:0 0 6px">ملخص بياناتي</h3>
+      <div id="myDetailsView"></div>
       <label class="lbl">خصوصية الصورة</label>
-      <select id="p_priv" class="inp">
-        <option value="blur">مموّهة حتى قبول التعارف</option>
-        <option value="hidden">مخفية حتى قبول التعارف</option>
-        <option value="public">ظاهرة للجميع</option>
-      </select>
-      <div class="row">
-        <div class="col"><label class="lbl">المؤهل</label><input id="p_edu" class="inp"></div>
-        <div class="col"><label class="lbl">العمل</label><input id="p_job" class="inp"></div>
-      </div>
+      <select id="p_priv" class="inp"><option value="blur">مموّهة حتى القبول</option><option value="hidden">مخفية حتى القبول</option><option value="public">ظاهرة للجميع</option></select>
       <label class="lbl">نبذة عني</label><textarea id="p_bio" class="inp" rows="2"></textarea>
       <label class="lbl">مواصفات شريك الحياة</label><textarea id="p_look" class="inp" rows="2"></textarea>
       <button class="btn ok" onclick="saveProfile()">حفظ التعديلات</button>
@@ -309,7 +486,6 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
   </div>
 </div>
 
-<!-- BOTTOM NAV -->
 <div id="bottomNav" class="nav hidden">
   <button id="nav_explore" class="active" onclick="goTab('explore')"><span class="ico">🔍</span><span>اكتشف</span></button>
   <button id="nav_requests" onclick="goTab('requests')"><span class="ico">💌</span><span>الطلبات</span><span id="b_req" class="badge hidden">0</span></button>
@@ -318,47 +494,55 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
   <button id="nav_profile" onclick="goTab('profile')"><span class="ico">👤</span><span>حسابي</span></button>
 </div>
 
-<!-- USER PROFILE MODAL -->
-<div id="userModal" class="modal hidden" onclick="if(event.target===this)closeModal()">
-  <div class="sheet" id="modalBody"></div>
-</div>
+<div id="userModal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="sheet" id="modalBody"></div></div>
 
-<!-- CHAT ROOM -->
 <div id="chatRoom" class="chat-wrap hidden">
   <div class="chat-head">
-    <div class="row">
-      <button class="btn sec sm" onclick="closeChat()">رجوع</button>
-      <div>
-        <div id="chatPeerName" style="font-weight:bold;font-size:15px"></div>
-        <div id="chatPeerState" style="font-size:11px;color:var(--muted)"></div>
-      </div>
-    </div>
-    <div class="row">
-      <button class="btn sec sm" onclick="reportCurrent()">إبلاغ</button>
-      <button class="btn danger sm" onclick="blockCurrent()">حظر</button>
-    </div>
+    <div class="row"><button class="btn sec sm" onclick="closeChat()">رجوع</button><div><div id="chatPeerName" style="font-weight:bold;font-size:15px"></div><div id="chatPeerState" style="font-size:11px;color:var(--muted)"></div></div></div>
+    <div class="row"><button class="btn sec sm" onclick="reportCurrent()">إبلاغ</button><button class="btn danger sm" onclick="blockCurrent()">حظر</button></div>
   </div>
   <div id="chatMsgs" class="chat-msgs"></div>
-  <div class="chat-foot">
-    <input id="chatInp" placeholder="اكتب رسالتك باحترام..." onkeydown="if(event.key==='Enter')sendMsg()">
-    <button class="btn sm" onclick="sendMsg()">إرسال</button>
-  </div>
+  <div class="chat-foot"><input id="chatInp" placeholder="اكتب رسالتك باحترام..." onkeydown="if(event.key==='Enter')sendMsg()"><button class="btn sm" onclick="sendMsg()">إرسال</button></div>
 </div>
 
 <script>
 const API = "https://nasibi-api.mrgemyusa1.workers.dev";
 let TOKEN = localStorage.getItem("nasibi_token") || "";
-let ME = null;
-let explorePage = 0;
-let currentPeer = null;
-let chatTimer = null;
-let bgTimer = null;
-let lastMsgTs = 0;
+let ME = null, explorePage = 0, currentPeer = null, chatTimer = null, bgTimer = null, lastMsgTs = 0;
 let lastBadges = { requests: 0, messages: 0 };
+let gpsLoc = { ok: false, country: "", city: "", label: "", lat: 0, lon: 0 };
 
-const COUNTRY_AR = {EG:"مصر",SA:"السعودية",AE:"الإمارات",KW:"الكويت",JO:"الأردن",MA:"المغرب",DZ:"الجزائر",TN:"تونس",IQ:"العراق",OTHER:"أخرى"};
-const MARITAL_AR = {single:"أعزب/آنسة",divorced:"مطلق/ة",widowed:"أرمل/ة"};
-const MTYPE_AR = {normal:"زواج تقليدي",poly:"تعدد",misyar:"مسيار"};
+const MARITAL_AR = {
+  single:"أعزب", divorced_no_kids:"مطلق من دون أطفال", divorced_kids:"مطلق مع أطفال",
+  widowed_no_kids:"أرمل من دون أطفال", widowed_kids:"أرمل مع أطفال", married:"متزوج",
+  divorced:"مطلق/ة", widowed:"أرمل/ة"
+};
+const MTYPE_AR = { normal:"عادي", civil:"مدني (غير ديني)", poly:"تعدد", misyar:"مسيار", any:"لا يهمني" };
+const WORLD_COUNTRIES = [
+  "مصر","السعودية","الإمارات","الكويت","قطر","البحرين","عُمان","الأردن","فلسطين","لبنان","سوريا","العراق","اليمن",
+  "المغرب","الجزائر","تونس","ليبيا","السودان","موريتانيا","الصومال","جيبوتي","جزر القمر",
+  "تركيا","ألمانيا","فرنسا","المملكة المتحدة","الولايات المتحدة","كندا","أستراليا","إسبانيا","إيطاليا","هولندا",
+  "بلجيكا","السويد","النرويج","الدنمارك","فنلندا","سويسرا","النمسا","اليونان","روسيا","أوكرانيا","بولندا",
+  "البرتغال","أيرلندا","التشيك","رومانيا","المجر","بلغاريا","كرواتيا","صربيا","البوسنة والهرسك","ألبانيا",
+  "ماليزيا","إندونيسيا","باكستان","الهند","بنغلاديش","أفغانستان","إيران","الصين","اليابان","كوريا الجنوبية",
+  "تايلاند","فيتنام","الفلبين","سنغافورة","سريلانكا","نيبال","المالديف","بروناي","كازاخستان","أوزبكستان",
+  "أذربيجان","جورجيا","أرمينيا","تركمانستان","طاجيكستان","قيرغيزستان",
+  "البرازيل","الأرجنتين","المكسيك","كولومبيا","تشيلي","بيرو","فنزويلا","الإكوادور","بوليفيا","باراغواي","أوروغواي",
+  "جنوب أفريقيا","نيجيريا","إثيوبيا","كينيا","تنزانيا","أوغندا","غانا","السنغال","ساحل العاج","الكاميرون",
+  "مالي","النيجر","تشاد","إريتريا","أنغولا","زيمبابوي","زامبيا","موزمبيق","مدغشقر","موريشيوس",
+  "نيوزيلندا","آيسلندا","لوكسمبورغ","مالطا","قبرص","إستونيا","لاتفيا","ليتوانيا","سلوفاكيا","سلوفينيا","بيلاروسيا","مولدوفا"
+];
+
+(function initCountries(){
+  const sel = document.getElementById("m_nat");
+  if (!sel) return;
+  sel.innerHTML = WORLD_COUNTRIES.map(c => `<option value="${c}">${c}</option>`).join("") + `<option value="دولة أخرى">دولة أخرى</option>`;
+})();
+
+setTimeout(() => {
+  const sp = document.getElementById("splashView");
+  if (sp) { sp.classList.add("fade"); setTimeout(() => sp.classList.add("hidden"), 450); }
+}, 1600);
 
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
@@ -373,25 +557,72 @@ async function reqApi(path, method = "GET", body = null) {
 }
 
 function notifyNative(title, body) {
-  try {
-    if (window.NasibiNative && typeof window.NasibiNative.showNotification === "function") {
-      window.NasibiNative.showNotification(title, body);
-    }
-  } catch (_) {}
+  try { if (window.NasibiNative && window.NasibiNative.showNotification) window.NasibiNative.showNotification(title, body); } catch (_) {}
 }
 
 function switchAuth(mode) {
   document.getElementById("loginBox").classList.toggle("hidden", mode !== "login");
-  document.getElementById("regBox").classList.toggle("hidden", mode !== "reg");
+  document.getElementById("genderPickBox").classList.toggle("hidden", mode !== "reg");
+  document.getElementById("regMaleBox").classList.add("hidden");
+  document.getElementById("femaleWaitBox").classList.add("hidden");
   document.getElementById("tabLoginBtn").classList.toggle("active", mode === "login");
   document.getElementById("tabRegBtn").classList.toggle("active", mode === "reg");
   document.getElementById("authErr").classList.add("hidden");
+}
+
+function pickGender(g) {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("genderPickBox").classList.toggle("hidden", g !== null);
+  document.getElementById("regMaleBox").classList.toggle("hidden", g !== "m");
+  document.getElementById("femaleWaitBox").classList.toggle("hidden", g !== "f");
+}
+
+function checkNameHint(inp) {
+  const v = inp.value;
+  const hint = document.getElementById("m_name_hint");
+  if (/^[\u0621-\u064Aa-zA-Z]{3,14}$/.test(v)) {
+    hint.style.color = "#10b981";
+    hint.textContent = "✓ اسم مقبول";
+  } else {
+    hint.style.color = "#f87171";
+    hint.textContent = "يجب أن يكون 3 إلى 14 حرفاً بدون فراغات أو رموز أو أرقام";
+  }
+}
+
+function detectGpsLocation() {
+  const box = document.getElementById("m_loc_box");
+  try { if (window.NasibiNative && window.NasibiNative.requestLocationPermission) window.NasibiNative.requestLocationPermission(); } catch (_) {}
+  if (!navigator.geolocation) { box.textContent = "المتصفح لا يدعم خدمات الموقع"; return; }
+  box.className = "loc-box";
+  box.textContent = "جاري تحديد موقعك عبر GPS...";
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const lat = pos.coords.latitude, lon = pos.coords.longitude;
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=ar`);
+      const g = await r.json();
+      const addr = g.address || {};
+      const cc = String(addr.country_code || "EG").toUpperCase();
+      const countryName = addr.country || cc;
+      const cityName = addr.city || addr.town || addr.state || addr.county || "";
+      gpsLoc = { ok: true, country: cc, city: cityName, label: `${countryName}${cityName ? " - " + cityName : ""}`, lat, lon };
+      box.className = "loc-box done";
+      box.textContent = "✓ تم تحديد موقعك بدقة: " + gpsLoc.label;
+    } catch (_) {
+      gpsLoc = { ok: true, country: "EG", city: `${lat.toFixed(3)},${lon.toFixed(3)}`, label: `إحداثيات GPS (${lat.toFixed(3)}, ${lon.toFixed(3)})`, lat, lon };
+      box.className = "loc-box done";
+      box.textContent = "✓ تم التقاط الموقع: " + gpsLoc.label;
+    }
+  }, err => {
+    box.className = "loc-box";
+    box.textContent = "تعذر تحديد الموقع (" + (err.message || "تأكد من تشغيل GPS والسماح للتطبيق بالموقع") + ")";
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 }
 
 function showAuthErr(msg) {
   const el = document.getElementById("authErr");
   el.textContent = msg;
   el.classList.remove("hidden");
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 async function doLogin() {
@@ -405,22 +636,54 @@ async function doLogin() {
   await bootApp();
 }
 
-async function doRegister() {
+async function doRegisterMale() {
+  const name = document.getElementById("m_name").value.trim();
+  const age = Number(document.getElementById("m_age").value || 0);
+  const weight = Number(document.getElementById("m_weight").value || 0);
+  const height = Number(document.getElementById("m_height").value || 0);
+  if (!/^[\u0621-\u064Aa-zA-Z]{3,14}$/.test(name)) return showAuthErr("الاسم يجب أن يكون من 3 إلى 14 حرفاً بدون فراغات أو رموز");
+  if (age < 18 || age > 80) return showAuthErr("العمر يجب أن يكون بين 18 و 80 سنة");
+  if (weight < 35 || weight > 220) return showAuthErr("أدخل الوزن الصحيح بالكيلوجرام");
+  if (height < 120 || height > 230) return showAuthErr("أدخل الطول الصحيح بالسنتيمتر");
+  if (!gpsLoc.ok) return showAuthErr("مكان الإقامة إجباري: اضغط زر تحديد موقعي الحالي عبر GPS أولاً");
+
+  const details = {
+    "الوزن": weight + " كجم",
+    "الطول": height + " سم",
+    "الجنسية": document.getElementById("m_nat").value,
+    "المستوى العلمي": document.getElementById("m_edu").value,
+    "الدرجة الوظيفية": document.getElementById("m_job_lvl").value,
+    "مكان الإقامة": gpsLoc.label,
+    "الديانة": document.getElementById("m_rel").value,
+    "الصلاة": document.getElementById("m_pray").value,
+    "الحج": document.getElementById("m_hajj").value,
+    "الصيام": document.getElementById("m_fast").value,
+    "الاستعداد للزواج": document.getElementById("m_ready").value,
+    "السكن بعد الزواج": document.getElementById("m_house").value,
+    "الدخل المادي": document.getElementById("m_income").value,
+    "الإنجاب": document.getElementById("m_kids").value,
+    "عمل الزوجة ودراستها": document.getElementById("m_wife_work").value,
+    "مساهمة الزوجة في المصاريف": document.getElementById("m_expense").value,
+    "الانتقال لمدينة أخرى": document.getElementById("m_relocate").value,
+    "الحالة الصحية": document.getElementById("m_health").value,
+    "التدخين": document.getElementById("m_smoke").value,
+    "الكحول": document.getElementById("m_alcohol").value
+  };
   const d = await reqApi("/api/register", "POST", {
-    phone_or_email: document.getElementById("r_login").value.trim(),
-    password: document.getElementById("r_pass").value,
-    name: document.getElementById("r_name").value.trim(),
-    age: Number(document.getElementById("r_age").value || 25),
-    gender: document.getElementById("r_gender").value,
-    marital_status: document.getElementById("r_marital").value,
-    country: document.getElementById("r_country").value,
-    city: document.getElementById("r_city").value.trim(),
-    marriage_type: document.getElementById("r_mtype").value,
-    photo_privacy: document.getElementById("r_priv").value,
-    education: document.getElementById("r_edu").value.trim(),
-    job: document.getElementById("r_job").value.trim(),
-    bio: document.getElementById("r_bio").value.trim(),
-    looking_for: document.getElementById("r_look").value.trim()
+    phone_or_email: document.getElementById("m_login").value.trim(),
+    password: document.getElementById("m_pass").value,
+    name, gender: "m", age,
+    country: gpsLoc.country || "EG",
+    city: gpsLoc.city || gpsLoc.label,
+    marital_status: document.getElementById("m_marital").value,
+    marriage_type: document.getElementById("m_mtype").value,
+    education: document.getElementById("m_edu").value,
+    job: document.getElementById("m_job_lvl").value,
+    religiosity: document.getElementById("m_pray").value,
+    photo_privacy: document.getElementById("m_priv").value,
+    bio: document.getElementById("m_bio").value.trim(),
+    looking_for: document.getElementById("m_look").value.trim(),
+    profile_details: details
   });
   if (!d.ok) return showAuthErr(d.error || "تعذر إنشاء الحساب");
   TOKEN = d.token;
@@ -429,9 +692,7 @@ async function doRegister() {
 }
 
 function doLogout() {
-  TOKEN = "";
-  ME = null;
-  localStorage.removeItem("nasibi_token");
+  TOKEN = ""; ME = null; localStorage.removeItem("nasibi_token");
   if (bgTimer) clearInterval(bgTimer);
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("bottomNav").classList.add("hidden");
@@ -442,12 +703,8 @@ function doLogout() {
 async function bootApp() {
   if (!TOKEN) return;
   const d = await reqApi("/api/me");
-  if (!d.ok) {
-    if (d.banned) alert(d.error);
-    return doLogout();
-  }
-  ME = d.user;
-  ME._photo = d.photo || "";
+  if (!d.ok) { if (d.banned) alert(d.error); return doLogout(); }
+  ME = d.user; ME._photo = d.photo || "";
   document.getElementById("authView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   document.getElementById("bottomNav").classList.remove("hidden");
@@ -482,12 +739,7 @@ function updateBadges(b, allowNotify = true) {
 async function pollStatus() {
   if (!TOKEN) return;
   const d = await reqApi("/api/me");
-  if (d.ok) {
-    ME = d.user;
-    ME._photo = d.photo || "";
-    renderTopStatus();
-    updateBadges(d.badges || {}, true);
-  }
+  if (d.ok) { ME = d.user; ME._photo = d.photo || ""; renderTopStatus(); updateBadges(d.badges || {}, true); }
 }
 
 function goTab(name) {
@@ -527,14 +779,14 @@ async function loadExplore(page = 0) {
     el.onclick = () => openUser(u.id);
     el.innerHTML = `
       <div class="u-pic">
-        ${u.photo ? `<img src="${u.photo}">` : (u.gender === "f" ? "🧕" : "🧑")}
+        ${u.photo ? `<img src="${u.photo}">` : (u.gender === "f" ? "🧕" : "🧔")}
         ${u.online ? `<span class="dot"></span>` : ""}
         ${u.vip_tier !== "free" ? `<span class="u-vip">VIP</span>` : ""}
       </div>
       <div class="u-body">
         <div class="u-name">${esc(u.name)} ${u.is_verified ? "<span style='color:var(--info)'>✓</span>" : ""}</div>
-        <div class="u-meta">${u.age} سنة • ${esc(COUNTRY_AR[u.country] || u.country)}</div>
-        <div class="u-meta">${esc(u.city || "")} • ${esc(MARITAL_AR[u.marital_status] || "")}</div>
+        <div class="u-meta">${u.age} سنة • ${esc(u.city || u.country)}</div>
+        <div class="u-meta">${esc(MARITAL_AR[u.marital_status] || "")}</div>
       </div>`;
     grid.appendChild(el);
   });
@@ -542,43 +794,36 @@ async function loadExplore(page = 0) {
 }
 
 async function openUser(id) {
-  const modal = document.getElementById("userModal");
-  const body = document.getElementById("modalBody");
+  const modal = document.getElementById("userModal"), body = document.getElementById("modalBody");
   modal.classList.remove("hidden");
   body.innerHTML = "<div style='text-align:center;padding:24px'>جاري التحميل...</div>";
   const d = await reqApi("/api/user/" + encodeURIComponent(id));
   if (!d.ok) { body.innerHTML = `<div class="err">${esc(d.error)}</div>`; return; }
-  const u = d.user;
+  const u = d.user, det = u.profile_details || {};
+  const kvRows = Object.entries(det).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
   let actionHtml = "";
-  if (u.relation === "accepted") {
-    actionHtml = `<button class="btn ok" onclick="closeModal();openChat('${esc(u.id)}','${esc(u.name)}')">فتح المحادثة 💬</button>`;
-  } else if (u.relation === "pending_sent") {
-    actionHtml = `<button class="btn sec" disabled>تم إرسال طلب التعارف (في انتظار الرد)</button>`;
-  } else if (u.relation === "pending_in") {
-    actionHtml = `<button class="btn ok" onclick="closeModal();goTab('requests')">لديك طلب وارد من هذا الشخص (افتح الطلبات)</button>`;
-  } else if (u.relation === "rejected") {
-    actionHtml = `<button class="btn sec" disabled>تم رفض الطلب سابقاً</button>`;
-  } else {
-    actionHtml = `
-      <input id="introMsgInp" class="inp" placeholder="رسالة تعارف مختصرة ومحترمة (اختياري)">
-      <button class="btn" onclick="sendReq('${esc(u.id)}')">إرسال طلب تعارف 💍</button>`;
-  }
+  if (u.relation === "accepted") actionHtml = `<button class="btn ok" onclick="closeModal();openChat('${esc(u.id)}','${esc(u.name)}')">فتح المحادثة 💬</button>`;
+  else if (u.relation === "pending_sent") actionHtml = `<button class="btn sec" disabled>تم إرسال طلب التعارف (في انتظار الرد)</button>`;
+  else if (u.relation === "pending_in") actionHtml = `<button class="btn ok" onclick="closeModal();goTab('requests')">لديك طلب وارد من هذا الشخص</button>`;
+  else if (u.relation === "rejected") actionHtml = `<button class="btn sec" disabled>تم رفض الطلب سابقاً</button>`;
+  else actionHtml = `<input id="introMsgInp" class="inp" placeholder="رسالة تعارف مختصرة ومحترمة (اختياري)"><button class="btn" onclick="sendReq('${esc(u.id)}')">إرسال طلب تعارف 💍</button>`;
+
   body.innerHTML = `
     <div style="text-align:center">
-      <div class="avatar-lg">${u.photo ? `<img src="${u.photo}">` : (u.gender === "f" ? "🧕" : "🧑")}</div>
+      <div class="avatar-lg">${u.photo ? `<img src="${u.photo}">` : (u.gender === "f" ? "🧕" : "🧔")}</div>
       <h3 style="margin:0">${esc(u.name)} ${u.is_verified ? "✓" : ""}</h3>
-      <div style="font-size:12px;color:var(--muted)">${u.age} سنة • ${esc(COUNTRY_AR[u.country] || u.country)} ${u.city ? "— " + esc(u.city) : ""}</div>
+      <div style="font-size:12px;color:var(--muted)">${u.age} سنة • ${esc(u.city || u.country)}</div>
     </div>
-    <div class="card" style="margin-top:12px;font-size:13px">
-      <div><b>الحالة:</b> ${esc(MARITAL_AR[u.marital_status] || "")} • <b>الزواج:</b> ${esc(MTYPE_AR[u.marriage_type] || "")}</div>
-      ${u.education ? `<div><b>المؤهل:</b> ${esc(u.education)}</div>` : ""}
-      ${u.job ? `<div><b>العمل:</b> ${esc(u.job)}</div>` : ""}
-      ${u.bio ? `<div style="margin-top:6px"><b>نبذة:</b> ${esc(u.bio)}</div>` : ""}
-      ${u.looking_for ? `<div style="margin-top:6px"><b>يبحث عن:</b> ${esc(u.looking_for)}</div>` : ""}
+    <div class="card" style="margin-top:12px">
+      <div class="kv"><span>الحالة الاجتماعية</span><b>${esc(MARITAL_AR[u.marital_status] || "")}</b></div>
+      <div class="kv"><span>نوع الزواج المقبول</span><b>${esc(MTYPE_AR[u.marriage_type] || "")}</b></div>
+      ${kvRows}
+      ${u.bio ? `<div style="margin-top:8px;font-size:13px"><b>نبذة:</b> ${esc(u.bio)}</div>` : ""}
+      ${u.looking_for ? `<div style="margin-top:6px;font-size:13px"><b>يبحث عن:</b> ${esc(u.looking_for)}</div>` : ""}
     </div>
     ${actionHtml}
     <div class="row" style="margin-top:10px">
-      <button class="btn sec col" onclick="reportUser('${esc(u.id)}')">إبلاغ عن مخالفة</button>
+      <button class="btn sec col" onclick="reportUser('${esc(u.id)}')">إبلاغ</button>
       <button class="btn danger col" onclick="blockUser('${esc(u.id)}')">حظر</button>
     </div>`;
 }
@@ -588,11 +833,7 @@ function closeModal() { document.getElementById("userModal").classList.add("hidd
 async function sendReq(toId) {
   const intro = (document.getElementById("introMsgInp")?.value || "").trim();
   const d = await reqApi("/api/request/send", "POST", { to_id: toId, intro_msg: intro });
-  if (!d.ok) {
-    alert(d.error || "تعذر إرسال الطلب");
-    if (d.limitReached) { closeModal(); goTab("vip"); }
-    return;
-  }
+  if (!d.ok) { alert(d.error || "تعذر إرسال الطلب"); if (d.limitReached) { closeModal(); goTab("vip"); } return; }
   closeModal();
   if (d.status === "accepted") { alert("تم التوافق! يمكنك بدء المحادثة الآن"); goTab("chats"); }
   else { alert("تم إرسال طلب التعارف بنجاح"); pollStatus(); }
@@ -605,35 +846,19 @@ async function loadRequests() {
   if (!d.ok) return;
   incEl.innerHTML = d.incoming.length ? "" : "<div style='color:var(--muted);font-size:13px'>لا توجد طلبات واردة</div>";
   d.incoming.forEach(r => {
-    const div = document.createElement("div");
-    div.className = "card";
-    div.innerHTML = `
-      <div class="row" style="justify-content:space-between">
-        <div onclick="openUser('${esc(r.user.id)}')" style="cursor:pointer">
-          <b>${esc(r.user.name)}</b> (${r.user.age} سنة)
-          <div style="font-size:12px;color:var(--muted)">${esc(COUNTRY_AR[r.user.country]||r.user.country)} ${r.intro_msg ? "— " + esc(r.intro_msg) : ""}</div>
-        </div>
-        <div class="row">
-          <button class="btn ok sm" onclick="respReq('${esc(r.req_id)}','accept')">قبول</button>
-          <button class="btn danger sm" onclick="respReq('${esc(r.req_id)}','reject')">رفض</button>
-        </div>
-      </div>`;
+    const div = document.createElement("div"); div.className = "card";
+    div.innerHTML = `<div class="row" style="justify-content:space-between"><div onclick="openUser('${esc(r.user.id)}')" style="cursor:pointer"><b>${esc(r.user.name)}</b> (${r.user.age} سنة)<div style="font-size:12px;color:var(--muted)">${esc(r.user.city||r.user.country)} ${r.intro_msg?"— "+esc(r.intro_msg):""}</div></div><div class="row"><button class="btn ok sm" onclick="respReq('${esc(r.req_id)}','accept')">قبول</button><button class="btn danger sm" onclick="respReq('${esc(r.req_id)}','reject')">رفض</button></div></div>`;
     incEl.appendChild(div);
   });
   outEl.innerHTML = d.outgoing.length ? "" : "<div style='color:var(--muted);font-size:13px'>لا توجد طلبات معلقة</div>";
   d.outgoing.forEach(r => {
-    const div = document.createElement("div");
-    div.className = "card";
+    const div = document.createElement("div"); div.className = "card";
     div.innerHTML = `<div onclick="openUser('${esc(r.user.id)}')"><b>${esc(r.user.name)}</b> (${r.user.age} سنة) — في انتظار الرد</div>`;
     outEl.appendChild(div);
   });
 }
 
-async function respReq(reqId, action) {
-  await reqApi("/api/request/respond", "POST", { req_id: reqId, action });
-  pollStatus();
-  loadRequests();
-}
+async function respReq(reqId, action) { await reqApi("/api/request/respond", "POST", { req_id: reqId, action }); pollStatus(); loadRequests(); }
 
 async function loadChats() {
   const el = document.getElementById("chatsList");
@@ -643,25 +868,15 @@ async function loadChats() {
   if (!d.chats.length) { el.innerHTML = "<div class='card' style='text-align:center;color:var(--muted)'>لا توجد محادثات بعد. اقبل طلب تعارف لتبدأ المحادثة.</div>"; return; }
   el.innerHTML = "";
   d.chats.forEach(c => {
-    const div = document.createElement("div");
-    div.className = "card";
-    div.style.cursor = "pointer";
+    const div = document.createElement("div"); div.className = "card"; div.style.cursor = "pointer";
     div.onclick = () => openChat(c.peer.id, c.peer.name);
-    div.innerHTML = `
-      <div class="row" style="justify-content:space-between">
-        <div>
-          <b>${esc(c.peer.name)}</b> ${c.peer.online ? "🟢" : ""}
-          <div style="font-size:12px;color:var(--muted)">${c.last_msg ? esc(c.last_msg.body) : "اضغط لبدء المحادثة"}</div>
-        </div>
-        ${c.unread > 0 ? `<span class="pill" style="background:var(--pri);color:#fff">${c.unread}</span>` : ""}
-      </div>`;
+    div.innerHTML = `<div class="row" style="justify-content:space-between"><div><b>${esc(c.peer.name)}</b> ${c.peer.online?"🟢":""}<div style="font-size:12px;color:var(--muted)">${c.last_msg?esc(c.last_msg.body):"اضغط لبدء المحادثة"}</div></div>${c.unread>0?`<span class="pill" style="background:var(--pri);color:#fff">${c.unread}</span>`:""}</div>`;
     el.appendChild(div);
   });
 }
 
 function openChat(peerId, peerName) {
-  currentPeer = { id: peerId, name: peerName };
-  lastMsgTs = 0;
+  currentPeer = { id: peerId, name: peerName }; lastMsgTs = 0;
   document.getElementById("chatPeerName").textContent = peerName;
   document.getElementById("chatMsgs").innerHTML = "";
   document.getElementById("chatRoom").classList.remove("hidden");
@@ -670,12 +885,7 @@ function openChat(peerId, peerName) {
   chatTimer = setInterval(fetchMsgs, 4000);
 }
 
-function closeChat() {
-  currentPeer = null;
-  if (chatTimer) clearInterval(chatTimer);
-  document.getElementById("chatRoom").classList.add("hidden");
-  loadChats();
-}
+function closeChat() { currentPeer = null; if (chatTimer) clearInterval(chatTimer); document.getElementById("chatRoom").classList.add("hidden"); loadChats(); }
 
 async function fetchMsgs() {
   if (!currentPeer) return;
@@ -685,8 +895,7 @@ async function fetchMsgs() {
   const box = document.getElementById("chatMsgs");
   d.messages.forEach(m => {
     if (m.created_at > lastMsgTs) lastMsgTs = m.created_at;
-    const div = document.createElement("div");
-    div.className = "msg " + (m.from_id === ME.id ? "me" : "peer");
+    const div = document.createElement("div"); div.className = "msg " + (m.from_id === ME.id ? "me" : "peer");
     const t = new Date(m.created_at).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
     div.innerHTML = `${esc(m.body)}<small>${t}</small>`;
     box.appendChild(div);
@@ -696,8 +905,7 @@ async function fetchMsgs() {
 
 async function sendMsg() {
   if (!currentPeer) return;
-  const inp = document.getElementById("chatInp");
-  const txt = inp.value.trim();
+  const inp = document.getElementById("chatInp"), txt = inp.value.trim();
   if (!txt) return;
   inp.value = "";
   const d = await reqApi(`/api/chat/${encodeURIComponent(currentPeer.id)}/send`, "POST", { body: txt });
@@ -723,104 +931,75 @@ function reportCurrent() { if (currentPeer) reportUser(currentPeer.id); }
 function blockCurrent() { if (currentPeer) blockUser(currentPeer.id); }
 
 async function loadViews() {
-  const box = document.getElementById("viewsBox");
-  box.innerHTML = "جاري التحميل...";
+  const box = document.getElementById("viewsBox"); box.innerHTML = "جاري التحميل...";
   const d = await reqApi("/api/views");
   if (!d.ok) return;
-  if (d.locked) {
-    box.innerHTML = `<div style="font-size:13px;color:var(--muted)">زار ملفك <b>${d.count}</b> عضو. فعّل عضوية VIP لمعرفة هويتهم!</div>`;
-    return;
-  }
+  if (d.locked) { box.innerHTML = `<div style="font-size:13px;color:var(--muted)">زار ملفك <b>${d.count}</b> عضو. فعّل عضوية VIP لمعرفة هويتهم!</div>`; return; }
   if (!d.viewers.length) { box.innerHTML = "<div style='color:var(--muted);font-size:13px'>لا يوجد زوار بعد</div>"; return; }
-  box.innerHTML = d.viewers.map(v => `<div class="item" style="padding:8px 0;border-top:1px solid var(--border);cursor:pointer" onclick="openUser('${esc(v.id)}')"><b>${esc(v.name)}</b> (${v.age} سنة) — ${esc(COUNTRY_AR[v.country]||v.country)}</div>`).join("");
+  box.innerHTML = d.viewers.map(v => `<div class="kv" style="cursor:pointer" onclick="openUser('${esc(v.id)}')"><b>${esc(v.name)}</b><span>${v.age} سنة • ${esc(v.city||v.country)}</span></div>`).join("");
 }
 
 async function activateVip() {
-  const code = document.getElementById("vipCodeInp").value.trim();
-  const msg = document.getElementById("vipMsg");
+  const code = document.getElementById("vipCodeInp").value.trim(), msg = document.getElementById("vipMsg");
   const d = await reqApi("/api/vip/activate", "POST", { code });
   msg.classList.remove("hidden");
   if (!d.ok) { msg.className = "err"; msg.textContent = d.error || "كود غير صحيح"; return; }
-  ME = d.user;
-  renderTopStatus();
+  ME = d.user; renderTopStatus();
   msg.className = "okbox"; msg.textContent = "تم التفعيل بنجاح! 🎉";
   loadViews();
 }
 
 function fillProfileForm() {
   if (!ME) return;
-  document.getElementById("myAvatar").innerHTML = ME._photo ? `<img src="${ME._photo}">` : (ME.gender === "f" ? "🧕" : "🧑");
+  document.getElementById("myAvatar").innerHTML = ME._photo ? `<img src="${ME._photo}">` : (ME.gender === "f" ? "🧕" : "🧔");
   document.getElementById("myTitle").textContent = ME.name + (ME.is_verified ? " ✓" : "");
-  document.getElementById("mySub").textContent = `${ME.age} سنة • ${COUNTRY_AR[ME.country] || ME.country}`;
-  document.getElementById("p_name").value = ME.name || "";
-  document.getElementById("p_age").value = ME.age || 25;
-  document.getElementById("p_city").value = ME.city || "";
-  document.getElementById("p_marital").value = ME.marital_status || "single";
-  document.getElementById("p_mtype").value = ME.marriage_type || "normal";
+  document.getElementById("mySub").textContent = `${ME.age} سنة • ${ME.city || ME.country}`;
+  const det = ME.profile_details || {};
+  document.getElementById("myDetailsView").innerHTML =
+    `<div class="kv"><span>الحالة الاجتماعية</span><b>${esc(MARITAL_AR[ME.marital_status]||"")}</b></div>` +
+    `<div class="kv"><span>نوع الزواج المقبول</span><b>${esc(MTYPE_AR[ME.marriage_type]||"")}</b></div>` +
+    Object.entries(det).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
   document.getElementById("p_priv").value = ME.photo_privacy || "blur";
-  document.getElementById("p_edu").value = ME.education || "";
-  document.getElementById("p_job").value = ME.job || "";
   document.getElementById("p_bio").value = ME.bio || "";
   document.getElementById("p_look").value = ME.looking_for || "";
 }
 
 async function saveProfile() {
   const d = await reqApi("/api/profile/update", "POST", {
-    name: document.getElementById("p_name").value.trim(),
-    age: Number(document.getElementById("p_age").value || 25),
-    city: document.getElementById("p_city").value.trim(),
-    marital_status: document.getElementById("p_marital").value,
-    marriage_type: document.getElementById("p_mtype").value,
     photo_privacy: document.getElementById("p_priv").value,
-    education: document.getElementById("p_edu").value.trim(),
-    job: document.getElementById("p_job").value.trim(),
     bio: document.getElementById("p_bio").value.trim(),
     looking_for: document.getElementById("p_look").value.trim()
   });
-  const msg = document.getElementById("profMsg");
-  msg.classList.remove("hidden");
+  const msg = document.getElementById("profMsg"); msg.classList.remove("hidden");
   if (!d.ok) { msg.className = "err"; msg.textContent = d.error || "فشل الحفظ"; return; }
-  ME = { ...d.user, _photo: ME._photo };
-  fillProfileForm();
+  ME = { ...d.user, _photo: ME._photo }; fillProfileForm();
   msg.className = "okbox"; msg.textContent = "تم حفظ البيانات بنجاح";
 }
 
 function uploadPhoto(inp) {
-  const file = inp.files && inp.files[0];
-  if (!file) return;
+  const file = inp.files && inp.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = e => {
     const img = new Image();
     img.onload = async () => {
-      const max = 420;
-      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const max = 420, scale = Math.min(1, max / Math.max(img.width, img.height));
       const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
       const c1 = document.createElement("canvas"); c1.width = w; c1.height = h;
       c1.getContext("2d").drawImage(img, 0, 0, w, h);
       const clear = c1.toDataURL("image/jpeg", 0.72);
-
       const c2 = document.createElement("canvas"); c2.width = w; c2.height = h;
-      const ctx2 = c2.getContext("2d");
-      ctx2.filter = "blur(16px)";
-      ctx2.drawImage(c1, 0, 0, w, h);
+      const ctx2 = c2.getContext("2d"); ctx2.filter = "blur(16px)"; ctx2.drawImage(c1, 0, 0, w, h);
       const blur = c2.toDataURL("image/jpeg", 0.55);
-
       const d = await reqApi("/api/profile/photo", "POST", { photo_clear: clear, photo_blur: blur });
       if (!d.ok) { alert(d.error || "فشل رفع الصورة"); return; }
-      ME._photo = clear;
-      fillProfileForm();
-      alert("تم تحديث الصورة بنجاح");
+      ME._photo = clear; fillProfileForm(); alert("تم تحديث الصورة بنجاح");
     };
     img.src = e.target.result;
   };
   reader.readAsDataURL(file);
 }
 
-async function deletePhoto() {
-  await reqApi("/api/profile/photo", "DELETE");
-  ME._photo = "";
-  fillProfileForm();
-}
+async function deletePhoto() { await reqApi("/api/profile/photo", "DELETE"); ME._photo = ""; fillProfileForm(); }
 
 if (TOKEN) bootApp();
 </script>

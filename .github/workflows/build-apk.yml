@@ -1,0 +1,161 @@
+name: Build NASIBI APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Sync Capacitor Android
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Add Native Notifications Bridge
+        run: |
+          python3 - << 'PY'
+          import os, glob, re
+
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          with open(manifest_path, "r", encoding="utf-8") as f:
+              m = f.read()
+
+          tag = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />'
+          if "POST_NOTIFICATIONS" not in m:
+              m = m.replace("</manifest>", f"    {tag}\n</manifest>")
+
+          with open(manifest_path, "w", encoding="utf-8") as f:
+              f.write(m)
+
+          main_files = glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True)
+          main_path = main_files[0]
+          with open(main_path, "r", encoding="utf-8") as f:
+              java_src = f.read()
+          pkg_m = re.search(r"package\s+([^;]+);", java_src)
+          pkg_name = pkg_m.group(1) if pkg_m else "com.nasibi.app"
+
+          main_activity_java = f'''package {pkg_name};
+
+          import android.Manifest;
+          import android.app.Notification;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.pm.PackageManager;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.webkit.JavascriptInterface;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {{
+              private static final String ALERT_CH = "nasibi_alerts_channel";
+              private int notifSeq = 1000;
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {{
+                  super.onCreate(savedInstanceState);
+                  createAlertChannel();
+                  if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {{
+                      requestPermissions(new String[]{{Manifest.permission.POST_NOTIFICATIONS}}, 505);
+                  }}
+                  if (getBridge() != null && getBridge().getWebView() != null) {{
+                      getBridge().getWebView().addJavascriptInterface(new NasibiBridge(), "NasibiNative");
+                  }}
+              }}
+
+              private void createAlertChannel() {{
+                  if (Build.VERSION.SDK_INT >= 26) {{
+                      NotificationChannel ch = new NotificationChannel(ALERT_CH, "إشعارات نصيبي وقسمتي", NotificationManager.IMPORTANCE_HIGH);
+                      ch.enableVibration(true);
+                      NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm != null) nm.createNotificationChannel(ch);
+                  }}
+              }}
+
+              public class NasibiBridge {{
+                  @JavascriptInterface
+                  public void showNotification(String title, String body) {{
+                      try {{
+                          Intent openIntent = new Intent(MainActivity.this, MainActivity.class);
+                          openIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                          int pFlags = Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT : PendingIntent.FLAG_UPDATE_CURRENT;
+                          PendingIntent pi = PendingIntent.getActivity(MainActivity.this, 0, openIntent, pFlags);
+
+                          Notification.Builder nb = Build.VERSION.SDK_INT >= 26
+                              ? new Notification.Builder(MainActivity.this, ALERT_CH)
+                              : new Notification.Builder(MainActivity.this);
+                          nb.setContentTitle(title != null ? title : "نصيبي وقسمتي")
+                            .setContentText(body != null ? body : "")
+                            .setSmallIcon(android.R.drawable.stat_notify_chat)
+                            .setContentIntent(pi)
+                            .setAutoCancel(true);
+                          NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+                          if (nm != null) nm.notify(++notifSeq, nb.build());
+                      }} catch (Exception ignored) {{}}
+                  }}
+              }}
+          }}
+          '''
+          with open(main_path, "w", encoding="utf-8") as f:
+              f.write("\n".join(line[10:] if line.startswith("          ") else line for line in main_activity_java.splitlines()))
+          PY
+
+      - name: Apply App Icon (Any Name)
+        run: |
+          ICON=$(find . -maxdepth 2 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) ! -path "./node_modules/*" ! -path "./android/*" | head -n 1)
+          if [ -n "$ICON" ]; then
+            echo "Found icon: $ICON"
+            if ! command -v convert >/dev/null 2>&1; then
+              sudo apt-get update && sudo apt-get install -y imagemagick
+            fi
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for spec in "mipmap-mdpi:48" "mipmap-hdpi:72" "mipmap-xhdpi:96" "mipmap-xxhdpi:144" "mipmap-xxxhdpi:192"; do
+              dir="android/app/src/main/res/${spec%%:*}"
+              sz="${spec##*:}"
+              mkdir -p "$dir"
+              convert "$ICON" -resize "${sz}x${sz}^" -gravity center -extent "${sz}x${sz}" "$dir/ic_launcher.png"
+              cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
+            done
+          else
+            echo "No custom icon found, keeping default."
+          fi
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Rename APK to NASIBI
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/NASIBI.apk
+
+      - name: Upload NASIBI APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NASIBI
+          path: android/app/build/outputs/apk/debug/NASIBI.apk

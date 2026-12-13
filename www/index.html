@@ -1,1017 +1,1017 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>نصيبي وقسمتي</title>
+<title>نصيبي وقسمتي — زواج شرعي جاد</title>
 <style>
 :root{
-  --bg:#090e1c;--card:#121b30;--card2:#18233d;--border:#263554;
-  --text:#f8fafc;--muted:#94a3b8;--pri:#e11d48;--pri2:#be123c;
-  --gold:#f59e0b;--gold2:#fbbf24;--ok:#10b981;--info:#38bdf8;--danger:#ef4444;
-  --wiz-bg:#ffffff;--wiz-text:#1e293b;--wiz-purple:#5243c2;--wiz-lav:#efecfc;--wiz-teal:#22c7b8;--wiz-pink:#ec5e87;
+  --bg:#f7f8fc;--card:#ffffff;--text:#1e2235;--muted:#6b7280;--border:#e5e7eb;
+  --primary:#5b4ce2;--primary-soft:#f0eeff;--teal:#1cc5b7;--teal-dark:#13a89b;
+  --gold:#d97706;--danger:#ef4444;--success:#10b981;--shadow:0 8px 24px rgba(30,34,53,.07);
+  --radius:20px;--pill:999px;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:76px;line-height:1.55}
-input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
-.hidden{display:none!important}
-
-/* Splash Screen */
-.splash{position:fixed;inset:0;z-index:120;background:radial-gradient(circle at top,#1e1b38 0%,#090e1c 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .45s ease}
-.splash.fade{opacity:0;pointer-events:none}
-.splash-logo{width:118px;height:118px;margin-bottom:16px;animation:pulseLogo 1.8s ease-in-out infinite}
-@keyframes pulseLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.splash-title{font-size:28px;font-weight:bold;background:linear-gradient(135deg,#fff,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:0}
-.splash-sub{font-size:13px;color:var(--muted);margin-top:6px}
-.splash-bar{width:170px;height:4px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-top:26px}
-.splash-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--pri),var(--gold));border-radius:999px;animation:loadFill 1.5s ease forwards}
-@keyframes loadFill{to{width:100%}}
-
-.topbar{position:sticky;top:0;z-index:20;background:rgba(9,14,28,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:11px 16px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:17px;font-weight:bold;color:#fff;display:flex;align-items:center;gap:8px}
-.brand span{background:linear-gradient(135deg,#fff,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.pill{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
-.pill.vip{background:rgba(245,158,11,.15);border-color:var(--gold);color:var(--gold);font-weight:bold}
-.pill.ver{background:rgba(56,189,248,.15);border-color:var(--info);color:var(--info)}
-.wrap{max-width:620px;margin:0 auto;padding:12px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px}
-.inp{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:#0c1324;color:#fff;margin-top:5px}
-.inp:focus{border-color:var(--pri)}
-.lbl{display:block;font-size:12px;color:var(--muted);margin-top:10px}
-.row{display:flex;gap:8px;align-items:center}
-.row.wrap{flex-wrap:wrap}
-.col{flex:1;min-width:125px}
-.btn{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:bold;cursor:pointer;margin-top:12px}
-.btn:active{transform:scale(.98)}
-.btn.sec{background:var(--card2);border:1px solid var(--border)}
-.btn.ok{background:var(--ok)}
-.btn.danger{background:var(--danger)}
-.btn.gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000}
-.btn.sm{padding:8px 12px;font-size:13px;margin-top:0;width:auto}
-.tabs-auth{display:flex;gap:8px;margin-bottom:12px}
-.tabs-auth button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--muted);font-weight:bold;cursor:pointer}
-.tabs-auth button.active{background:var(--pri);border-color:var(--pri);color:#fff}
-.gender-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-.gender-card{background:var(--card2);border:2px solid var(--border);border-radius:16px;padding:22px 12px;text-align:center;cursor:pointer;transition:.2s}
-.gender-card:active{transform:scale(.97);border-color:var(--pri)}
-.gender-card .g-ico{font-size:44px;margin-bottom:8px}
-.gender-card b{display:block;font-size:16px;color:#fff}
-.gender-card span{font-size:12px;color:var(--muted)}
-.err{background:rgba(239,68,68,.15);border:1px solid var(--danger);color:#fca5a5;padding:10px;border-radius:10px;font-size:13px;margin-top:10px}
-.okbox{background:rgba(16,185,129,.15);border:1px solid var(--ok);color:#6ee7b7;padding:10px;border-radius:10px;font-size:13px;margin-top:10px}
-
-/* Step-by-Step Registration Wizard (Matching Screenshots) */
-.wiz-screen{position:fixed;inset:0;z-index:90;background:var(--wiz-bg);color:var(--wiz-text);display:flex;flex-direction:column;padding:18px 20px 24px;overflow-y:auto}
-.wiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.wiz-prog-wrap{flex:1;display:flex;justify-content:center}
-.wiz-prog-track{width:170px;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;border:1px solid #cbd5e1}
-.wiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--wiz-teal),#10b981);border-radius:999px;transition:width .25s ease;width:0%}
-.wiz-menu-btn{background:none;border:none;color:var(--wiz-purple);font-size:24px;cursor:pointer;padding:2px 6px}
-.wiz-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;max-width:460px;width:100%;margin:0 auto}
-.wiz-title{font-size:24px;font-weight:bold;color:var(--wiz-text);text-align:center;margin:8px 0 8px}
-.wiz-sub{font-size:13px;color:var(--wiz-pink);font-weight:bold;text-align:center;margin-bottom:26px}
-.wiz-opts{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:4px}
-.wiz-opt{width:100%;padding:14px 18px;border-radius:999px;border:1.5px solid var(--wiz-purple);background:#fff;color:var(--wiz-text);font-size:16px;font-weight:500;text-align:center;cursor:pointer;transition:.15s}
-.wiz-opt.selected{background:var(--wiz-lav);font-weight:bold;box-shadow:0 2px 10px rgba(82,67,194,.12)}
-.wiz-opt:active{transform:scale(.98)}
-
-/* Number Picker & Inputs inside Wizard */
-.wiz-num-box{width:100%;display:flex;align-items:center;border:1.5px solid var(--wiz-purple);border-radius:999px;overflow:hidden;background:#fff;height:52px}
-.wiz-num-box input{flex:1;border:none;background:transparent;text-align:center;font-size:17px;color:var(--wiz-text);padding:0 14px;font-weight:bold}
-.wiz-num-badge{width:64px;height:100%;background:var(--wiz-purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;flex-shrink:0}
-.wiz-wheel{width:100%;max-height:240px;overflow-y:auto;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0}
-.wiz-wheel-item{width:120px;padding:7px 0;text-align:center;font-size:17px;color:#475569;border-radius:999px;cursor:pointer}
-.wiz-wheel-item.active{background:var(--wiz-lav);color:var(--wiz-purple);font-weight:bold;font-size:19px}
-.wiz-text-inp{width:100%;padding:14px 18px;border-radius:999px;border:1.5px solid var(--wiz-purple);background:#fff;color:var(--wiz-text);font-size:16px;text-align:center}
-.wiz-hint{font-size:12px;color:#64748b;margin-top:10px;text-align:center}
-.wiz-loc-status{width:100%;padding:14px 16px;border-radius:16px;border:1.5px dashed #94a3b8;background:#f8fafc;color:#475569;font-size:13px;text-align:center;margin-top:14px}
-.wiz-loc-status.done{border-style:solid;border-color:#10b981;background:#ecfdf5;color:#065f46;font-weight:bold}
-.wiz-err{width:100%;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:12px;padding:10px 14px;font-size:13px;text-align:center;margin-top:14px}
-
-.wiz-foot{max-width:460px;width:100%;margin:18px auto 0;display:flex;gap:16px;justify-content:space-between;padding-top:10px}
-.wiz-btn-next,.wiz-btn-back{flex:1;height:48px;border:none;border-radius:999px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-.wiz-btn-next{background:var(--wiz-teal);color:#fff}
-.wiz-btn-back{background:#bdbdbd;color:#fff}
-.wiz-btn-next:active,.wiz-btn-back:active{transform:scale(.97)}
-
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.u-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
-.u-pic{height:155px;background:#0e172b;position:relative;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:38px}
-.u-pic img{width:100%;height:100%;object-fit:cover}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--card);position:absolute;top:8px;right:8px}
-.u-vip{position:absolute;top:8px;left:8px;background:var(--gold);color:#000;font-size:10px;font-weight:bold;padding:2px 7px;border-radius:999px}
-.u-body{padding:10px}
-.u-name{font-weight:bold;font-size:14px;display:flex;align-items:center;gap:4px}
-.u-meta{font-size:12px;color:var(--muted);margin-top:2px}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(9,14,28,.98);border-top:1px solid var(--border);display:flex;height:64px}
-.nav button{flex:1;background:none;border:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;cursor:pointer}
-.nav button.active{color:var(--pri);font-weight:bold}
-.nav .ico{font-size:18px}
-.badge{position:absolute;top:6px;left:50%;transform:translateX(8px);background:var(--pri);color:#fff;font-size:10px;padding:1px 6px;border-radius:999px}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--card);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px;border-top:1px solid var(--border)}
-.chat-wrap{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
-.chat-head{padding:12px 14px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:78%;padding:9px 12px;border-radius:14px;font-size:14px;word-break:break-word}
-.msg.me{align-self:flex-start;background:var(--pri);color:#fff;border-bottom-right-radius:4px}
-.msg.peer{align-self:flex-end;background:var(--card2);border:1px solid var(--border);border-bottom-left-radius:4px}
-.msg small{display:block;font-size:10px;opacity:.75;margin-top:4px}
-.chat-foot{padding:10px;background:var(--card);border-top:1px solid var(--border);display:flex;gap:8px}
-.chat-foot input{flex:1;padding:10px 12px;border-radius:999px;border:1px solid var(--border);background:#0c1324;color:#fff}
-.avatar-lg{width:84px;height:84px;border-radius:50%;background:var(--card2);border:2px solid var(--pri);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px}
-.avatar-lg img{width:100%;height:100%;object-fit:cover}
-.kv{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
-.kv span{color:var(--muted)}
+[data-theme="dark"]{
+  --bg:#0f121e;--card:#181c2e;--text:#f3f4f6;--muted:#9ca3af;--border:#2a3048;
+  --primary:#7c6ef6;--primary-soft:#252247;--teal:#22d3c5;--teal-dark:#17b5a8;
+  --shadow:0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .25s,color .25s}
+button,input,select,textarea{font-family:inherit;outline:none}
+button{cursor:pointer;border:none;background:none}
+.app-shell{max-width:480px;margin:0 auto;min-height:100vh;position:relative;background:var(--bg);padding-bottom:78px}
+.screen{display:none;min-height:100vh;padding:16px 16px 90px;animation:fadeIn .25s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Splash */
+#scr-splash{padding:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(155deg,#2d2270 0%,#5b4ce2 52%,#1cc5b7 100%);color:#fff;text-align:center}
+#scr-splash.active{display:flex}
+.splash-logo{width:104px;height:104px;border-radius:30px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 16px 40px rgba(0,0,0,.25);animation:pulseLogo 1.8s infinite ease-in-out}
+@keyframes pulseLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+/* Common UI */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:var(--pill);font-weight:700;font-size:15px;transition:transform .12s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(28,197,183,.3)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(91,76,226,.28)}
+.btn-grey{background:#c5c8cf;color:#fff}
+[data-theme="dark"] .btn-grey{background:#374151;color:#e5e7eb}
+.btn-outline{border:1.5px solid var(--primary);color:var(--primary);background:transparent}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-sm{padding:8px 14px;font-size:13px}
+.btn-block{width:100%}
+.inp{width:100%;padding:13px 16px;border-radius:var(--pill);border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:15px}
+.inp-area{width:100%;padding:14px 16px;border-radius:18px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:15px;min-height:100px;resize:vertical}
+.inp:focus,.inp-area:focus{border-color:var(--primary)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:var(--pill);font-size:12px;font-weight:700;background:var(--primary-soft);color:var(--primary)}
+.badge-teal{background:rgba(28,197,183,.15);color:var(--teal-dark)}
+.badge-gold{background:rgba(217,119,6,.15);color:var(--gold)}
+.muted{color:var(--muted);font-size:13px}
+.h1{font-size:22px;font-weight:800;margin:0 0 8px}
+.h2{font-size:18px;font-weight:800;margin:0 0 10px}
+/* Wizard Steps matching attached screenshots */
+.wiz-top{display:flex;align-items:center;justify-content:space-between;padding:8px 0 18px}
+.wiz-bar{flex:1;height:8px;background:var(--border);border-radius:var(--pill);overflow:hidden;margin:0 14px}
+.wiz-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--teal));border-radius:var(--pill);transition:width .3s}
+.wiz-title{text-align:center;font-size:22px;font-weight:800;margin:8px 0 6px}
+.wiz-sub{text-align:center;color:#ec4899;font-size:13px;font-weight:600;margin-bottom:22px}
+.opt-list{display:flex;flex-direction:column;gap:12px;max-height:54vh;overflow-y:auto;padding:2px}
+.opt-pill{width:100%;padding:14px 18px;border-radius:var(--pill);border:1.5px solid var(--primary);background:var(--card);color:var(--text);font-size:16px;font-weight:600;text-align:center;transition:all .15s}
+.opt-pill.sel{background:var(--primary-soft);box-shadow:0 4px 14px rgba(91,76,226,.18)}
+.num-box{display:flex;align-items:center;border:1.5px solid var(--primary);border-radius:var(--pill);overflow:hidden;background:var(--card);margin-bottom:14px}
+.num-box input{flex:1;border:none;background:transparent;padding:12px 16px;font-size:16px;color:var(--text);text-align:center}
+.num-tag{background:var(--primary);color:#fff;padding:12px 18px;font-weight:800;font-size:14px}
+.num-wheel{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0}
+.num-item{width:140px;padding:8px;border-radius:var(--pill);text-align:center;font-size:16px;color:var(--muted);font-weight:600}
+.num-item.sel{background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:18px}
+.wiz-foot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 75%,transparent);display:flex;justify-content:space-between;gap:14px;z-index:20}
+.wiz-foot .btn{flex:1}
+/* Bottom Nav */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--border);display:none;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:30}
+.bnav.show{display:flex}
+.bnav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--muted);position:relative;padding:4px 10px}
+.bnav-btn.active{color:var(--primary)}
+.bnav-dot{position:absolute;top:0;right:6px;background:var(--danger);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:99px;display:none;align-items:center;justify-content:center;padding:0 4px}
+.bnav-dot.show{display:flex}
+/* Candidate cards */
+.cand-card{background:var(--card);border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px}
+.cand-img-wrap{position:relative;height:250px;background:linear-gradient(135deg,#2e285c,#188b82);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cand-img-wrap img{width:100%;height:100%;object-fit:cover}
+.cand-compat{position:absolute;top:12px;left:12px;background:rgba(17,24,39,.78);color:#fff;padding:6px 12px;border-radius:var(--pill);font-size:13px;font-weight:800;backdrop-filter:blur(6px)}
+.cand-online{position:absolute;top:12px;right:12px;background:rgba(16,185,129,.92);color:#fff;padding:4px 10px;border-radius:var(--pill);font-size:11px;font-weight:700}
+.cand-body{padding:16px}
+.cand-actions{display:flex;gap:8px;margin-top:14px}
+.hscroll{display:flex;gap:12px;overflow-y:hidden;overflow-x:auto;padding-bottom:6px}
+.mini-card{min-width:155px;max-width:155px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:10px;text-align:center;flex-shrink:0}
+.mini-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);font-size:26px}
+/* Chat */
+.chat-msgs{display:flex;flex-direction:column;gap:10px;padding:10px 0 90px}
+.msg-b{max-width:80%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.5;position:relative;word-wrap:break-word}
+.msg-me{align-self:flex-start;background:var(--primary);color:#fff;border-bottom-right-radius:4px}
+.msg-peer{align-self:flex-end;background:var(--card);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg-reply{font-size:11px;opacity:.85;border-right:3px solid var(--teal);padding-right:6px;margin-bottom:4px}
+.chat-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--border);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;z-index:35}
+/* Modal & Toast */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.show{display:flex}
+.modal-box{width:100%;max-width:480px;max-height:88vh;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;padding:20px;animation:fadeIn .2s}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:var(--pill);font-size:13px;font-weight:700;z-index:99;display:none;box-shadow:0 10px 25px rgba(0,0,0,.3);max-width:90%;text-align:center}
+.toast.show{display:block}
+.prog-wrap{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin:6px 0}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--primary))}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 </style>
 </head>
 <body>
+<div class="app-shell">
+  <div id="toast" class="toast"></div>
 
-<!-- SPLASH SCREEN -->
-<div id="splashView" class="splash">
-  <svg class="splash-logo" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="g1" x1="0" y1="0" x2="120" y2="120">
-        <stop offset="0%" stop-color="#f59e0b"/>
-        <stop offset="100%" stop-color="#e11d48"/>
-      </linearGradient>
-    </defs>
-    <circle cx="60" cy="60" r="55" stroke="url(#g1)" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.7"/>
-    <circle cx="47" cy="63" r="22" stroke="#fbbf24" stroke-width="5.5"/>
-    <circle cx="73" cy="63" r="22" stroke="#e11d48" stroke-width="5.5"/>
-    <path d="M60 22L64 31L73 35L64 39L60 48L56 39L47 35L56 31Z" fill="#fbbf24"/>
-  </svg>
-  <h1 class="splash-title">نصيبي وقسمتي</h1>
-  <div class="splash-sub">ميثاق غليظ • تعارف جاد للزواج الشرعي</div>
-  <div class="splash-bar"><div class="splash-fill"></div></div>
-</div>
+  <!-- 1. SPLASH -->
+  <section id="scr-splash" class="screen active">
+    <div class="splash-logo">💍</div>
+    <h1 style="font-size:30px;margin:18px 0 6px;font-weight:900">نصيبي وقسمتي</h1>
+    <p style="opacity:.9;font-size:15px">طريقك الآمن والراقي للزواج الجاد</p>
+  </section>
 
-<div class="topbar">
-  <div class="brand">
-    <svg width="24" height="24" viewBox="0 0 120 120" fill="none">
-      <circle cx="46" cy="62" r="22" stroke="#fbbf24" stroke-width="9"/>
-      <circle cx="74" cy="62" r="22" stroke="#e11d48" stroke-width="9"/>
-    </svg>
-    <span>نصيبي وقسمتي</span>
-  </div>
-  <div id="topStatus" class="row"></div>
-</div>
-
-<!-- AUTH VIEW -->
-<div id="authView" class="wrap">
-  <div class="card">
-    <div class="tabs-auth">
-      <button id="tabLoginBtn" class="active" onclick="switchAuth('login')">تسجيل الدخول</button>
-      <button id="tabRegBtn" onclick="switchAuth('reg')">حساب جديد</button>
+  <!-- 2. WELCOME -->
+  <section id="scr-welcome" class="screen">
+    <div style="text-align:center;padding:34px 10px 20px">
+      <div style="width:82px;height:82px;border-radius:24px;background:linear-gradient(135deg,var(--primary),var(--teal));color:#fff;font-size:38px;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow)">💍</div>
+      <h1 style="font-size:26px;font-weight:900;margin:16px 0 8px">أهلاً بك في نصيبي وقسمتي</h1>
+      <p class="muted" style="font-size:15px;line-height:1.7">منصة زواج إسلامية وعربية متكاملة تهدف للبحث عن شريك حياة جاد بخصوصية تامة، واختبار توافق علمي، ومراجعة مستمرة لحماية الأعضاء.</p>
     </div>
-
-    <div id="loginBox">
-      <label class="lbl">رقم الهاتف أو البريد الإلكتروني</label>
-      <input id="l_login" class="inp" placeholder="010... أو email@example.com">
-      <label class="lbl">كلمة المرور</label>
-      <input id="l_pass" class="inp" type="password" placeholder="••••••">
-      <button class="btn" onclick="doLogin()">دخول</button>
-    </div>
-
-    <div id="genderPickBox" class="hidden">
-      <div style="text-align:center;margin-bottom:8px">
-        <h3 style="margin:4px 0">اختر النوع للمتابعة</h3>
-        <div style="font-size:12px;color:var(--muted)">يتم توجيه كل نوع إلى صفحة تسجيل مخصصة</div>
-      </div>
-      <div class="gender-grid">
-        <div class="gender-card" onclick="pickGender('m')">
-          <div class="g-ico">🧔</div>
-          <b>ذكر</b>
-          <span>أبحث عن زوجة</span>
-        </div>
-        <div class="gender-card" onclick="pickGender('f')">
-          <div class="g-ico">🧕</div>
-          <b>أنثى</b>
-          <span>أبحث عن زوج</span>
-        </div>
-      </div>
-    </div>
-
-    <div id="femaleWaitBox" class="hidden" style="text-align:center;padding:18px 8px">
-      <div style="font-size:40px">🧕</div>
-      <h3 style="margin:8px 0">تسجيل الإناث</h3>
-      <div style="font-size:13px;color:var(--muted)">جاري حالياً اختبار نموذج تسجيل الذكور أولاً، وسيتم تفعيل نموذج الإناث المخصص في الخطوة التالية مباشرة.</div>
-      <button class="btn sec" onclick="pickGender(null)">رجوع لاختيار النوع</button>
-    </div>
-
-    <div id="authErr" class="err hidden"></div>
-  </div>
-</div>
-
-<!-- STEP-BY-STEP MALE WIZARD -->
-<div id="wizView" class="wiz-screen hidden">
-  <div class="wiz-top">
-    <button class="wiz-menu-btn" onclick="exitWizard()" title="إغلاق">☰</button>
-    <div class="wiz-prog-wrap"><div class="wiz-prog-track"><div id="wizProg" class="wiz-prog-fill"></div></div></div>
-    <span style="width:28px"></span>
-  </div>
-  <div class="wiz-body" id="wizBody"></div>
-  <div class="wiz-foot">
-    <button class="wiz-btn-next" id="wizNextBtn" onclick="wizNext()">متابعة</button>
-    <button class="wiz-btn-back" onclick="wizBack()">الرجوع</button>
-  </div>
-</div>
-
-<!-- MAIN APP VIEW -->
-<div id="appView" class="wrap hidden">
-  <div id="tab_explore">
     <div class="card">
-      <div class="row wrap">
-        <select id="f_country" class="inp col" style="margin-top:0">
-          <option value="ALL">كل الدول</option>
-          <option value="EG">مصر</option><option value="SA">السعودية</option><option value="AE">الإمارات</option>
-          <option value="KW">الكويت</option><option value="JO">الأردن</option><option value="MA">المغرب</option>
-          <option value="DZ">الجزائر</option><option value="TN">تونس</option><option value="IQ">العراق</option>
-        </select>
-        <input id="f_city" class="inp col" style="margin-top:0" placeholder="المدينة">
-        <select id="f_marital" class="inp col" style="margin-top:0">
-          <option value="all">كل الحالات</option>
-          <option value="single">أعزب / آنسة</option>
-          <option value="divorced_no_kids">مطلق بدون أطفال</option>
-          <option value="divorced_kids">مطلق مع أطفال</option>
-          <option value="widowed_no_kids">أرمل بدون أطفال</option>
-          <option value="widowed_kids">أرمل مع أطفال</option>
-          <option value="married">متزوج</option>
-        </select>
-      </div>
-      <div class="row" style="margin-top:8px">
-        <input id="f_minAge" class="inp" style="margin-top:0;width:72px" type="number" value="18" min="18" max="80">
-        <span style="font-size:12px;color:var(--muted)">إلى</span>
-        <input id="f_maxAge" class="inp" style="margin-top:0;width:72px" type="number" value="60" min="18" max="80">
-        <label style="font-size:12px;display:flex;align-items:center;gap:4px;white-space:nowrap">
-          <input id="f_online" type="checkbox"> متصل الآن
-        </label>
-        <button class="btn sm" onclick="loadExplore(0)">بحث</button>
-      </div>
+      <button class="btn btn-teal btn-block" onclick="openGenderPick()">إنشاء حساب جديد ✨</button>
+      <div style="height:10px"></div>
+      <button class="btn btn-outline btn-block" onclick="showScreen('scr-login')">تسجيل الدخول</button>
     </div>
-    <div id="exploreGrid" class="grid2"></div>
-    <button id="loadMoreBtn" class="btn sec hidden" onclick="loadExplore(explorePage+1)">عرض المزيد</button>
-  </div>
+    <div class="card between">
+      <span class="muted">المظهر العام</span>
+      <button class="btn btn-sm btn-outline" onclick="toggleTheme()">🌙 تبديل الفاتح / الداكن</button>
+    </div>
+    <div style="text-align:center;margin-top:16px;display:flex;justify-content:center;gap:18px">
+      <button class="muted" onclick="openLegal('terms')" style="text-decoration:underline">الشروط والأحكام</button>
+      <button class="muted" onclick="openLegal('privacy')" style="text-decoration:underline">سياسة الخصوصية</button>
+      <button class="muted" onclick="openAdminLogin()" style="text-decoration:underline">لوحة الإدارة</button>
+    </div>
+  </section>
 
-  <div id="tab_requests" class="hidden">
-    <div class="card"><h3 style="margin:0 0 8px">طلبات تعارف واردة</h3><div id="incList"></div></div>
-    <div class="card"><h3 style="margin:0 0 8px">طلبات أرسلتها</h3><div id="outList"></div></div>
-  </div>
-
-  <div id="tab_chats" class="hidden">
-    <div class="card" style="padding:10px 14px;font-size:12px;color:var(--muted)">⏳ الرسائل تُحذف تلقائياً كل 24 ساعة حفاظاً على الخصوصية.</div>
-    <div id="chatsList"></div>
-  </div>
-
-  <div id="tab_vip" class="hidden">
-    <div class="card"><h3 style="margin:0 0 6px">من زار ملفي الشخصي</h3><div id="viewsBox"></div></div>
+  <!-- 3. LOGIN -->
+  <section id="scr-login" class="screen">
+    <div class="between" style="margin-bottom:20px">
+      <button class="btn btn-sm btn-grey" onclick="showScreen('scr-welcome')">رجوع</button>
+      <h2 class="h2" style="margin:0">تسجيل الدخول</h2>
+      <span></span>
+    </div>
     <div class="card">
-      <h3 style="margin:0 0 6px">تفعيل عضوية VIP أو توثيق الحساب</h3>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">مميزات VIP: طلبات تعارف غير محدودة يومياً + معرفة من زار ملفك + ظهور أولوية في البحث.</div>
+      <label class="muted">رقم الهاتف أو البريد الإلكتروني</label>
+      <input id="lg-id" class="inp" style="margin:6px 0 14px" placeholder="example@mail.com أو 010...">
+      <label class="muted">كلمة المرور</label>
+      <input id="lg-pass" type="password" class="inp" style="margin:6px 0 18px" placeholder="••••••">
+      <button class="btn btn-primary btn-block" onclick="doLogin()">دخول</button>
+    </div>
+  </section>
+
+  <!-- 4. GENDER PICK -->
+  <section id="scr-gender" class="screen">
+    <div class="between" style="margin-bottom:20px">
+      <button class="btn btn-sm btn-grey" onclick="showScreen('scr-welcome')">رجوع</button>
+      <h2 class="h2" style="margin:0">اختر مسار التسجيل</h2>
+      <span></span>
+    </div>
+    <div class="card" style="text-align:center;padding:24px 16px">
+      <p class="h2">أهلاً بك! هل تسجل بصفتك:</p>
+      <p class="muted" style="margin-bottom:20px">يتم تخصيص أسئلة التسجيل والبحث حسب اختيارك</p>
+      <button class="opt-pill" style="margin-bottom:14px" onclick="startReg('m')">👨 التسجيل كرجل (أبحث عن زوجة)</button>
+      <button class="opt-pill" onclick="startReg('f')">👩 التسجيل كامرأة (أبحث عن زوج)</button>
+    </div>
+  </section>
+
+  <!-- 5. REGISTRATION WIZARD (25 steps Male / 24 steps Female) -->
+  <section id="scr-reg" class="screen" style="padding-bottom:100px">
+    <div class="wiz-top">
+      <button class="muted" style="font-weight:800;font-size:14px" onclick="showScreen('scr-gender')">إلغاء</button>
+      <div class="wiz-bar"><div id="wiz-fill" class="wiz-fill" style="width:5%"></div></div>
+      <span id="wiz-pct" class="badge">0%</span>
+    </div>
+    <div id="wiz-title" class="wiz-title"></div>
+    <div id="wiz-sub" class="wiz-sub"></div>
+    <div id="wiz-body"></div>
+    <div class="wiz-foot">
+      <button id="wiz-next" class="btn btn-teal" onclick="wizNext()">متابعة</button>
+      <button class="btn btn-grey" onclick="wizPrev()">الرجوع</button>
+    </div>
+  </section>
+
+  <!-- 6. HOME -->
+  <section id="scr-home" class="screen">
+    <div class="between" style="margin-bottom:12px">
+      <div>
+        <div id="hm-greet" class="h1" style="margin:0">مرحباً</div>
+        <div id="hm-plan" class="muted">العضوية المجانية</div>
+      </div>
       <div class="row">
-        <input id="vipCodeInp" class="inp" style="margin-top:0;flex:1" placeholder="أدخل كود التفعيل (مثال: NSB-VIP-...)">
-        <button class="btn gold sm" onclick="activateVip()">تفعيل</button>
+        <button class="btn btn-sm btn-outline" onclick="toggleTheme()">🌙</button>
+        <button class="btn btn-sm btn-primary" onclick="openNotifications()">🔔 <span id="hm-nbadge">0</span></button>
       </div>
-      <div id="vipMsg" class="hidden"></div>
     </div>
-  </div>
 
-  <div id="tab_profile" class="hidden">
+    <div class="card">
+      <div class="between">
+        <span style="font-weight:800">اكتمال ملفك الشخصي</span>
+        <span id="hm-comp-txt" class="badge">0%</span>
+      </div>
+      <div class="prog-wrap"><div id="hm-comp-bar" class="prog-fill" style="width:0%"></div></div>
+      <div class="row" style="margin-top:10px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-teal" onclick="openPersonalityTest()">🧠 اختبار الشخصية والتوافق</button>
+        <button class="btn btn-sm btn-outline" onclick="openRewards()">🎁 المكافآت</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-bottom:12px">
+      <div class="card" style="flex:1;margin:0;text-align:center;cursor:pointer" onclick="openWhoLiked()">
+        <div style="font-size:22px;font-weight:900;color:var(--primary)" id="hm-liked-cnt">0</div>
+        <div class="muted">أعجبوا بملفي</div>
+      </div>
+      <div class="card" style="flex:1;margin:0;text-align:center;cursor:pointer" onclick="openVisitors()">
+        <div style="font-size:22px;font-weight:900;color:var(--teal-dark)" id="hm-vis-cnt">0</div>
+        <div class="muted">زاروا ملفي</div>
+      </div>
+    </div>
+
+    <div class="between"><h2 class="h2">الأكثر توافقاً معك</h2><button class="muted" onclick="switchTab('scr-explore')">عرض الكل</button></div>
+    <div id="hm-compat" class="hscroll" style="margin-bottom:16px"></div>
+
+    <div class="between"><h2 class="h2">مرشحون مقترحون</h2><button class="muted" onclick="loadHome()">تحديث</button></div>
+    <div id="hm-sugg"></div>
+  </section>
+
+  <!-- 7. EXPLORE & ADVANCED SEARCH -->
+  <section id="scr-explore" class="screen">
+    <div class="between" style="margin-bottom:10px">
+      <h2 class="h2" style="margin:0">البحث المتقدم</h2>
+      <button class="btn btn-sm btn-outline" onclick="toggleFilterBox()">⚙️ الفلاتر</button>
+    </div>
+    <div id="exp-filters" class="card" style="display:none">
+      <div class="row" style="margin-bottom:8px">
+        <input id="f-minage" type="number" class="inp" placeholder="من عمر (18)" value="18">
+        <input id="f-maxage" type="number" class="inp" placeholder="إلى عمر (60)" value="60">
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <select id="f-country" class="inp">
+          <option value="ALL">كل الدول</option><option value="مصر">مصر</option><option value="السعودية">السعودية</option>
+          <option value="الإمارات">الإمارات</option><option value="الكويت">الكويت</option><option value="الأردن">الأردن</option><option value="المغرب">المغرب</option>
+        </select>
+        <input id="f-city" class="inp" placeholder="المدينة">
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <select id="f-marital" class="inp">
+          <option value="all">كل الحالات</option><option value="أعزب">أعزب/عزباء</option><option value="مطلق">مطلق/ة</option><option value="أرمل">أرمل/ة</option>
+        </select>
+        <select id="f-mtype" class="inp">
+          <option value="all">كل أنواع الزواج</option><option value="زواج تقليدي / تعارف">تقليدي / تعارف</option><option value="زواج معلن فقط">معلن</option><option value="زواج تعدد">تعدد</option>
+        </select>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <label class="row" style="font-size:13px"><input id="f-ver" type="checkbox"> موثقون فقط</label>
+        <label class="row" style="font-size:13px"><input id="f-on" type="checkbox"> متصل الآن</label>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary btn-sm" style="flex:1" onclick="loadExplore(true)">تطبيق البحث</button>
+        <button class="btn btn-teal btn-sm" onclick="saveSearchFilter()">حفظ الفلتر</button>
+      </div>
+    </div>
+    <div class="between" style="margin-bottom:10px">
+      <button class="btn btn-sm btn-outline" onclick="undoLastSkip()">↩️ تراجع عن آخر تخطي</button>
+      <button class="btn btn-sm btn-outline" onclick="openFavorites()">⭐ المفضلة</button>
+    </div>
+    <div id="exp-list"></div>
+  </section>
+
+  <!-- 8. CHATS LIST -->
+  <section id="scr-chats" class="screen">
+    <div class="between" style="margin-bottom:12px">
+      <h2 class="h2" style="margin:0">المحادثات</h2>
+      <button class="btn btn-sm btn-outline" onclick="openPhotoRequests()">📷 طلبات الصور</button>
+    </div>
+    <input id="chat-q" class="inp" placeholder="بحث باسم العضو..." oninput="loadChats()" style="margin-bottom:12px">
+    <div id="chats-list"></div>
+  </section>
+
+  <!-- 9. CHAT ROOM -->
+  <section id="scr-chatroom" class="screen" style="padding:12px 12px 95px">
+    <div class="card between" style="position:sticky;top:8px;z-index:25;padding:10px 14px">
+      <div class="row">
+        <button class="btn btn-sm btn-grey" onclick="closeChatRoom()">→</button>
+        <div>
+          <div id="cr-name" style="font-weight:800"></div>
+          <div id="cr-status" class="muted" style="font-size:11px"></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-sm btn-outline" onclick="openChatActions()">⋮</button>
+      </div>
+    </div>
+    <div id="cr-reply-bar" class="card between" style="display:none;padding:8px 12px;margin-bottom:6px">
+      <span id="cr-reply-txt" class="muted"></span>
+      <button onclick="clearReply()">✕</button>
+    </div>
+    <div id="cr-msgs" class="chat-msgs"></div>
+    <div class="chat-bar">
+      <button class="btn btn-sm btn-outline" onclick="sendStickerMenu()">✨</button>
+      <label class="btn btn-sm btn-outline" style="margin:0;cursor:pointer">📷<input type="file" accept="image/*" hidden onchange="sendChatImage(this)"></label>
+      <button id="rec-btn" class="btn btn-sm btn-outline" onclick="toggleVoiceRec()">🎤</button>
+      <input id="cr-inp" class="inp" style="padding:10px 14px" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter')sendMsg('text')">
+      <button class="btn btn-sm btn-teal" onclick="sendMsg('text')">إرسال</button>
+    </div>
+  </section>
+
+  <!-- 10. PROFILE & SETTINGS -->
+  <section id="scr-profile" class="screen">
     <div class="card" style="text-align:center">
-      <div class="avatar-lg" id="myAvatar">👤</div>
-      <div id="myTitle" style="font-weight:bold;font-size:16px"></div>
-      <div id="mySub" style="font-size:12px;color:var(--muted);margin-top:2px"></div>
-      <div class="row" style="justify-content:center;margin-top:10px">
-        <label class="btn sec sm" style="cursor:pointer">📷 رفع / تغيير الصورة<input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(this)"></label>
-        <button class="btn danger sm" onclick="deletePhoto()">حذف الصورة</button>
+      <div id="pr-avatar" class="mini-avatar" style="width:92px;height:92px;font-size:38px">👤</div>
+      <h2 id="pr-name" class="h2" style="margin:6px 0 4px"></h2>
+      <div id="pr-sub" class="muted"></div>
+      <div class="chip-row" style="justify-content:center;margin-top:10px">
+        <label class="btn btn-sm btn-teal" style="cursor:pointer">📷 رفع / تغيير الصورة<input type="file" accept="image/*" hidden onchange="uploadMyPhoto(this)"></label>
+        <button class="btn btn-sm btn-outline" onclick="openVerifyCenter()">✅ مركز التوثيق</button>
       </div>
     </div>
     <div class="card">
-      <h3 style="margin:0 0 6px">ملخص بياناتي</h3>
-      <div id="myDetailsView"></div>
-      <label class="lbl">خصوصية الصورة</label>
-      <select id="p_priv" class="inp"><option value="blur">مموّهة حتى القبول</option><option value="hidden">مخفية حتى القبول</option><option value="public">ظاهرة للجميع</option></select>
-      <button class="btn ok" onclick="saveProfile()">حفظ التعديلات</button>
-      <div id="profMsg" class="hidden"></div>
-      <button class="btn sec" onclick="doLogout()" style="margin-top:14px">تسجيل الخروج</button>
+      <h3 class="h2">العضويات والمكافآت</h3>
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" onclick="openPlans()">👑 خطط العضوية (5 باقات)</button>
+        <button class="btn btn-sm btn-teal" onclick="openRewards()">🎁 المكافآت والدعوات</button>
+        <button class="btn btn-sm btn-outline" onclick="openMatchmakingSupport()">🤝 دعم التوفيق الشخصي</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="h2">تعديل النبذة والخصوصية</h3>
+      <textarea id="pr-bio" class="inp-area" placeholder="نبذة عنك..." style="margin-bottom:10px"></textarea>
+      <textarea id="pr-look" class="inp-area" placeholder="المواصفات المطلوبة في شريك الحياة..." style="margin-bottom:10px"></textarea>
+      <label class="muted">خصوصية الصورة</label>
+      <select id="pr-ppriv" class="inp" style="margin:6px 0 10px">
+        <option value="blur">مموّهة حتى الإذن / المطابقة</option>
+        <option value="hidden">مخفية تماماً</option>
+        <option value="public">ظاهرة للجميع</option>
+      </select>
+      <label class="muted">من يمكنه مراسلتي</label>
+      <select id="pr-whomsg" class="inp" style="margin:6px 0 12px">
+        <option value="matches">المطابقات فقط</option>
+        <option value="verified">الأعضاء الموثقون</option>
+        <option value="all">الجميع</option>
+      </select>
+      <div class="row" style="margin-bottom:12px">
+        <label class="row" style="font-size:13px"><input id="pr-hideprof" type="checkbox"> إخفاء ملفي</label>
+        <label class="row" style="font-size:13px"><input id="pr-hideon" type="checkbox"> إخفاء حالة الاتصال</label>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveProfileSettings()">حفظ التعديلات</button>
+    </div>
+    <div class="card row" style="justify-content:space-between">
+      <button class="btn btn-sm btn-outline" onclick="doLogout()">تسجيل الخروج</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteMyAccount()">حذف الحساب</button>
+    </div>
+  </section>
+
+  <!-- 11. ADMIN PANEL -->
+  <section id="scr-admin" class="screen">
+    <div class="between" style="margin-bottom:14px">
+      <button class="btn btn-sm btn-grey" onclick="showScreen('scr-welcome')">خروج</button>
+      <h2 class="h2" style="margin:0">لوحة الإدارة</h2>
+      <button class="btn btn-sm btn-primary" onclick="loadAdminStats()">تحديث</button>
+    </div>
+    <div id="adm-stats" class="card">جاري التحميل...</div>
+    <div class="chip-row">
+      <button class="btn btn-sm btn-outline" onclick="loadAdminUsers()">👥 الأعضاء</button>
+      <button class="btn btn-sm btn-outline" onclick="loadAdminVerifs()">✅ التوثيق</button>
+      <button class="btn btn-sm btn-outline" onclick="loadAdminReports()">🚨 البلاغات</button>
+      <button class="btn btn-sm btn-outline" onclick="loadAdminSupport()">🤝 التوفيق</button>
+    </div>
+    <div id="adm-body"></div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav id="bnav" class="bnav">
+    <button class="bnav-btn active" data-t="scr-home" onclick="switchTab('scr-home')"><span>🏠</span><span>الرئيسية</span></button>
+    <button class="bnav-btn" data-t="scr-explore" onclick="switchTab('scr-explore')"><span>🔍</span><span>البحث</span></button>
+    <button class="bnav-btn" data-t="scr-chats" onclick="switchTab('scr-chats')"><span>💬</span><span>المحادثات</span><span id="nav-mbadge" class="bnav-dot">0</span></button>
+    <button class="bnav-btn" data-t="scr-profile" onclick="switchTab('scr-profile')"><span>👤</span><span>حسابي</span></button>
+  </nav>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div class="between" style="margin-bottom:12px">
+        <h3 id="mod-title" class="h2" style="margin:0"></h3>
+        <button class="btn btn-sm btn-grey" onclick="closeModal()">✕</button>
+      </div>
+      <div id="mod-body"></div>
     </div>
   </div>
-</div>
-
-<div id="bottomNav" class="nav hidden">
-  <button id="nav_explore" class="active" onclick="goTab('explore')"><span class="ico">🔍</span><span>اكتشف</span></button>
-  <button id="nav_requests" onclick="goTab('requests')"><span class="ico">💌</span><span>الطلبات</span><span id="b_req" class="badge hidden">0</span></button>
-  <button id="nav_chats" onclick="goTab('chats')"><span class="ico">💬</span><span>المحادثات</span><span id="b_msg" class="badge hidden">0</span></button>
-  <button id="nav_vip" onclick="goTab('vip')"><span class="ico">👑</span><span>الزوار/VIP</span></button>
-  <button id="nav_profile" onclick="goTab('profile')"><span class="ico">👤</span><span>حسابي</span></button>
-</div>
-
-<div id="userModal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="sheet" id="modalBody"></div></div>
-
-<div id="chatRoom" class="chat-wrap hidden">
-  <div class="chat-head">
-    <div class="row"><button class="btn sec sm" onclick="closeChat()">رجوع</button><div><div id="chatPeerName" style="font-weight:bold;font-size:15px"></div><div id="chatPeerState" style="font-size:11px;color:var(--muted)"></div></div></div>
-    <div class="row"><button class="btn sec sm" onclick="reportCurrent()">إبلاغ</button><button class="btn danger sm" onclick="blockCurrent()">حظر</button></div>
-  </div>
-  <div id="chatMsgs" class="chat-msgs"></div>
-  <div class="chat-foot"><input id="chatInp" placeholder="اكتب رسالتك باحترام..." onkeydown="if(event.key==='Enter')sendMsg()"><button class="btn sm" onclick="sendMsg()">إرسال</button></div>
 </div>
 
 <script>
 const API = "https://nasibi-api.mrgemyusa1.workers.dev";
-let TOKEN = localStorage.getItem("nasibi_token") || "";
-let ME = null, explorePage = 0, currentPeer = null, chatTimer = null, bgTimer = null, lastMsgTs = 0;
-let lastBadges = { requests: 0, messages: 0 };
-let gpsLoc = { ok: false, country: "", city: "", label: "", lat: 0, lon: 0 };
+let TOKEN = localStorage.getItem("nasibi_tok") || "";
+let ME = null, CFG = null, REG = { gender: "m", step: 0, data: {}, prefs: {} };
+let CUR_CONV = null, CHAT_TIMER = null, LAST_MSG_AT = 0, REPLY_TO = null, ADM_KEY = "";
+let MEDIA_REC = null, AUDIO_CHUNKS = [];
 
-const MARITAL_AR = {
-  single:"أعزب", divorced_no_kids:"مطلق من دون أطفال", divorced_kids:"مطلق مع أطفال",
-  widowed_no_kids:"أرمل من دون أطفال", widowed_kids:"أرمل مع أطفال", married:"متزوج",
-  divorced:"مطلق/ة", widowed:"أرمل/ة"
-};
-const MTYPE_AR = { normal:"عادي", civil:"مدني (غير ديني)", poly:"تعدد", misyar:"مسيار", any:"لا يهمني" };
-const WORLD_COUNTRIES = [
-  "مصر","السعودية","الإمارات","الكويت","قطر","البحرين","عُمان","الأردن","فلسطين","لبنان","سوريا","العراق","اليمن",
-  "المغرب","الجزائر","تونس","ليبيا","السودان","موريتانيا","الصومال","جيبوتي","جزر القمر",
-  "تركيا","ألمانيا","فرنسا","المملكة المتحدة","الولايات المتحدة","كندا","أستراليا","إسبانيا","إيطاليا","هولندا",
-  "بلجيكا","السويد","النرويج","الدنمارك","فنلندا","سويسرا","النمسا","اليونان","روسيا","أوكرانيا","بولندا",
-  "البرتغال","أيرلندا","التشيك","رومانيا","المجر","بلغاريا","كرواتيا","صربيا","البوسنة والهرسك","ألبانيا",
-  "ماليزيا","إندونيسيا","باكستان","الهند","بنغلاديش","أفغانستان","إيران","الصين","اليابان","كوريا الجنوبية",
-  "تايلاند","فيتنام","الفلبين","سنغافورة","سريلانكا","نيبال","المالديف","بروناي","كازاخستان","أوزبكستان",
-  "أذربيجان","جورجيا","أرمينيا","تركمانستان","طاجيكستان","قيرغيزستان",
-  "البرازيل","الأرجنتين","المكسيك","كولومبيا","تشيلي","بيرو","فنزويلا","الإكوادور","بوليفيا","باراغواي","أوروغواي",
-  "جنوب أفريقيا","نيجيريا","إثيوبيا","كينيا","تنزانيا","أوغندا","غانا","السنغال","ساحل العاج","الكاميرون",
-  "مالي","النيجر","تشاد","إريتريا","أنغولا","زيمبابوي","زامبيا","موزمبيق","مدغشقر","موريشيوس",
-  "نيوزيلندا","آيسلندا","لوكسمبورغ","مالطا","قبرص","إستونيا","لاتفيا","ليتوانيا","سلوفاكيا","سلوفينيا","بيلاروسيا","مولدوفا"
-];
-
-setTimeout(() => {
-  const sp = document.getElementById("splashView");
-  if (sp) { sp.classList.add("fade"); setTimeout(() => sp.classList.add("hidden"), 450); }
-}, 1600);
-
-function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function toArNum(n){return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);}
-
-async function reqApi(path, method = "GET", body = null) {
-  const headers = { "Content-Type": "application/json" };
-  if (TOKEN) headers["Authorization"] = "Bearer " + TOKEN;
-  const opts = { method, headers };
-  if (body) opts.body = JSON.stringify(body);
-  const res = await fetch(API + path, opts);
-  const txt = await res.text();
-  try { return JSON.parse(txt); } catch (_) { return { ok: false, error: "خطأ اتصال بالسيرفر" }; }
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 3200);
 }
-
-function notifyNative(title, body) {
-  try { if (window.NasibiNative && window.NasibiNative.showNotification) window.NasibiNative.showNotification(title, body); } catch (_) {}
+function toggleTheme(){
+  const d = document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme", d);
+  localStorage.setItem("nasibi_theme", d);
 }
+if(localStorage.getItem("nasibi_theme")==="dark") document.documentElement.setAttribute("data-theme","dark");
 
-function switchAuth(mode) {
-  document.getElementById("loginBox").classList.toggle("hidden", mode !== "login");
-  document.getElementById("genderPickBox").classList.toggle("hidden", mode !== "reg");
-  document.getElementById("femaleWaitBox").classList.add("hidden");
-  document.getElementById("tabLoginBtn").classList.toggle("active", mode === "login");
-  document.getElementById("tabRegBtn").classList.toggle("active", mode === "reg");
-  document.getElementById("authErr").classList.add("hidden");
-}
-
-function pickGender(g) {
-  document.getElementById("authErr").classList.add("hidden");
-  document.getElementById("genderPickBox").classList.toggle("hidden", g !== null);
-  document.getElementById("femaleWaitBox").classList.toggle("hidden", g !== "f");
-  if (g === "m") startMaleWizard();
-}
-
-function showAuthErr(msg) {
-  const el = document.getElementById("authErr");
-  el.textContent = msg;
-  el.classList.remove("hidden");
-}
-
-/* ====== MALE REGISTRATION STEP-BY-STEP WIZARD ====== */
-const MALE_STEPS = [
-  { key:"auth", type:"auth", title:"بيانات الدخول", sub:"مطلوب لتسجيل الدخول لاحقاً" },
-  { key:"name", type:"text", title:"الاسم", sub:"من 3 إلى 14 حرفاً بدون فراغات أو رموز", placeholder:"اكتب اسمك هنا" },
-  { key:"age", type:"num", title:"عمري", sub:"عدد الإجابات الممكنة: 1", badge:"سنة", min:18, max:80, def:27 },
-  { key:"weight", type:"num", title:"وزني (كجم)", sub:"عدد الإجابات الممكنة: 1", badge:"KG", min:40, max:200, def:75 },
-  { key:"height", type:"num", title:"طولي (سم)", sub:"عدد الإجابات الممكنة: 1", badge:"CM", min:130, max:220, def:175 },
-  { key:"edu", type:"opts", title:"مستواي العلمي", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"أقل من الثانوية العامة",l:"أقل من الثانوية العامة"},
-    {v:"تعليم متوسط / معهد",l:"تعليم متوسط / معهد"},
-    {v:"شهادة جامعية",l:"شهادة جامعية"},
-    {v:"ماجستير",l:"ماجستير"},
-    {v:"دكتوراه",l:"دكتوراه"}
-  ]},
-  { key:"job_lvl", type:"opts", title:"درجتي الوظيفية", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"طالب",l:"طالب"},{v:"موظف",l:"موظف"},{v:"موظف برتبة عالية",l:"موظف برتبة عالية"},
-    {v:"مدير",l:"مدير"},{v:"عاطل عن العمل",l:"عاطل عن العمل"},{v:"أفضل عدم الإجابة",l:"أفضل عدم الإجابة"}
-  ]},
-  { key:"gps", type:"gps", title:"مكان الإقامة", sub:"إجباري — يفتح خدمات الموقع لتحديد مكانك بدقة" },
-  { key:"nat", type:"country", title:"جنسيتي", sub:"عدد الإجابات الممكنة: 1" },
-  { key:"rel", type:"opts", title:"ديني", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"مسلم",l:"مسلم"},{v:"مسلم سني",l:"مسلم سني"},{v:"مسلم شيعي",l:"مسلم شيعي"},{v:"دين آخر",l:"دين آخر"}
-  ]},
-  { key:"pray", type:"opts", title:"هل تصلي؟", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"يومياً",l:"يومياً"},{v:"أسبوعياً",l:"أسبوعياً"},{v:"أحياناً",l:"أحياناً"},
-    {v:"في المناسبات الدينية",l:"في المناسبات الدينية"},{v:"لا أصلي",l:"لا أصلي"}
-  ]},
-  { key:"marital", type:"opts", title:"الحالة الاجتماعية", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"single",l:"أعزب"},{v:"divorced_no_kids",l:"مطلق من دون أطفال"},
-    {v:"divorced_kids",l:"مطلق مع أطفال"},{v:"widowed_no_kids",l:"أرمل من دون أطفال"},
-    {v:"widowed_kids",l:"أرمل مع أطفال"},{v:"married",l:"متزوج"}
-  ]},
-  { key:"mtype", type:"opts", title:"أنواع الزواج التي أقبل بها", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"normal",l:"عادي"},{v:"civil",l:"مدني (غير ديني)"},{v:"poly",l:"تعدد"},{v:"misyar",l:"مسيار"},{v:"any",l:"لا يهمني"}
-  ]},
-  { key:"ready", type:"opts", title:"استعدادي للزواج", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"أرغب بالزواج بأسرع ما يمكن",l:"أرغب بالزواج بأسرع ما يمكن"},
-    {v:"أحتاج لبعض الوقت",l:"أحتاج لبعض الوقت"},
-    {v:"لست في عجلة من أمري",l:"لست في عجلة من أمري"}
-  ]},
-  { key:"house", type:"opts", title:"أين تخطط أن تسكن بعد الزواج؟", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"في منزلي الخاص",l:"في منزلي الخاص"},{v:"في منزل أهلي",l:"في منزل أهلي"},
-    {v:"في منزل أهلي مؤقتاً",l:"في منزل أهلي مؤقتاً"},{v:"لم أقرر بعد",l:"لم أقرر بعد"}
-  ]},
-  { key:"income", type:"opts", title:"ما هو مستوى دخلك المادي؟", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"مرتفع",l:"مرتفع"},{v:"متوسط",l:"متوسط"},{v:"منخفض",l:"منخفض"},{v:"لا دخل مادي",l:"لا دخل مادي"}
-  ]},
-  { key:"kids", type:"opts", title:"بالنسبة للإنجاب بعد الزواج", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"في أقرب وقت",l:"في أقرب وقت"},{v:"بعد سنة على الأقل",l:"بعد سنة على الأقل"},
-    {v:"حسب الظروف",l:"حسب الظروف"},{v:"لا أريد الإنجاب",l:"لا أريد الإنجاب"}
-  ]},
-  { key:"wife_work", type:"opts", title:"هل تسمح لزوجتك بالعمل أو الدراسة؟", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"نعم",l:"نعم"},{v:"لا",l:"لا"},{v:"نعم ولكن من المنزل",l:"نعم ولكن من المنزل"},{v:"حسب الظروف",l:"حسب الظروف"}
-  ]},
-  { key:"expense", type:"opts", title:"مساهمة الزوجة في مصاريف المنزل", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"لا، إنها مسؤولية الزوج",l:"لا، إنها مسؤولية الزوج"},
-    {v:"نعم إذا كانت تعمل",l:"نعم إذا كانت تعمل"},
-    {v:"مشاركة منها وليس واجباً عليها",l:"مشاركة منها وليس واجباً عليها"}
-  ]},
-  { key:"relocate", type:"opts", title:"هل تقبل الانتقال لمدينة أخرى بعد الزواج؟", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"لو كانت قريبة مني",l:"لو كانت قريبة مني"},{v:"لو كانت في نفس بلدي",l:"لو كانت في نفس بلدي"},
-    {v:"نعم",l:"نعم"},{v:"لا",l:"لا"}
-  ]},
-  { key:"health", type:"opts", title:"كيف تصف حالتك الصحية؟", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"بصحة جيدة",l:"بصحة جيدة"},{v:"من ذوي الاحتياجات الخاصة",l:"من ذوي الاحتياجات الخاصة"},
-    {v:"عقيم",l:"عقيم"},{v:"أعاني من مرض مزمن",l:"أعاني من مرض مزمن"}
-  ]},
-  { key:"hajj", type:"opts", title:"بالنسبة لفريضة الحج", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"تم الحمد لله",l:"تم الحمد لله"},{v:"مخطط قريباً",l:"مخطط قريباً"},
-    {v:"مخطط للمستقبل إن شاء الله",l:"مخطط للمستقبل إن شاء الله"},{v:"غير مخطط له",l:"غير مخطط له"}
-  ]},
-  { key:"fast", type:"opts", title:"هل تصوم؟", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"دائماً",l:"دائماً"},{v:"أحياناً",l:"أحياناً"},{v:"أبداً",l:"أبداً"},{v:"أفضل عدم الإجابة",l:"أفضل عدم الإجابة"}
-  ]},
-  { key:"smoke", type:"opts", title:"هل تدخن؟", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"لا",l:"لا"},{v:"نعم",l:"نعم"},{v:"أحياناً",l:"أحياناً"}
-  ]},
-  { key:"alcohol", type:"opts", title:"هل تشرب الكحول؟", sub:"عدد الإجابات الممكنة: 1", opts:[
-    {v:"أبداً",l:"أبداً"},{v:"فقط في المناسبات",l:"فقط في المناسبات"},{v:"نعم",l:"نعم"}
-  ]}
-];
-
-let wizIdx = 0;
-let wizData = {};
-
-function startMaleWizard() {
-  wizIdx = 0;
-  wizData = {};
-  gpsLoc = { ok: false, country: "", city: "", label: "", lat: 0, lon: 0 };
-  document.getElementById("wizView").classList.remove("hidden");
-  renderWizStep();
-}
-
-function exitWizard() {
-  document.getElementById("wizView").classList.add("hidden");
-  pickGender(null);
-}
-
-function renderWizStep() {
-  const s = MALE_STEPS[wizIdx];
-  const pct = Math.round(((wizIdx + 1) / MALE_STEPS.length) * 100);
-  document.getElementById("wizProg").style.width = pct + "%";
-  document.getElementById("wizNextBtn").textContent = (wizIdx === MALE_STEPS.length - 1) ? "إنشاء الحساب" : "متابعة";
-
-  const body = document.getElementById("wizBody");
-  let html = `<div class="wiz-title">${esc(s.title)}</div><div class="wiz-sub">${esc(s.sub)}</div>`;
-
-  if (s.type === "auth") {
-    html += `
-      <div class="wiz-opts">
-        <input id="w_login" class="wiz-text-inp" placeholder="رقم الهاتف أو البريد الإلكتروني" value="${esc(wizData.phone_or_email||"")}">
-        <input id="w_pass" class="wiz-text-inp" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)" value="${esc(wizData.password||"")}">
-      </div>`;
-  } else if (s.type === "text") {
-    html += `
-      <input id="w_text" class="wiz-text-inp" maxlength="14" placeholder="${esc(s.placeholder)}" value="${esc(wizData[s.key]||"")}">
-      <div class="wiz-hint">حروف عربية أو إنجليزية فقط بدون مسافات أو رموز</div>`;
-  } else if (s.type === "num") {
-    const val = wizData[s.key] || "";
-    let wheel = "";
-    for (let n = s.min; n <= s.max; n++) {
-      wheel += `<div class="wiz-wheel-item ${Number(val)===n?"active":""}" onclick="pickWizNum(${n})">${toArNum(n)}</div>`;
-    }
-    html += `
-      <div class="wiz-num-box">
-        <input id="w_num" type="number" min="${s.min}" max="${s.max}" placeholder="اكتب هنا" value="${esc(val)}" oninput="syncWizWheel(this.value)">
-        <div class="wiz-num-badge">${esc(s.badge)}</div>
-      </div>
-      <div class="wiz-wheel" id="wizWheel">${wheel}</div>`;
-  } else if (s.type === "opts") {
-    const cur = wizData[s.key];
-    html += `<div class="wiz-opts">` + s.opts.map(o =>
-      `<button type="button" class="wiz-opt ${cur===o.v?"selected":""}" onclick="pickWizOpt('${esc(o.v)}')">${esc(o.l)}</button>`
-    ).join("") + `</div>`;
-  } else if (s.type === "gps") {
-    html += `
-      <button type="button" class="wiz-opt selected" onclick="detectGpsLocation()">📍 تحديد موقعي الحالي عبر GPS</button>
-      <div id="w_loc_box" class="wiz-loc-status ${gpsLoc.ok?"done":""}">
-        ${gpsLoc.ok ? "✓ تم تحديد موقعك بدقة: " + esc(gpsLoc.label) : "لم يتم تحديد الموقع بعد — اضغط الزر أعلاه ووافق على صلاحية الموقع"}
-      </div>`;
-  } else if (s.type === "country") {
-    const cur = wizData[s.key] || "";
-    html += `
-      <input id="w_csearch" class="wiz-text-inp" placeholder="ابحث عن الدولة..." oninput="filterWizCountries(this.value)" style="margin-bottom:12px">
-      <div class="wiz-opts" id="w_clist" style="max-height:330px;overflow-y:auto">` +
-      WORLD_COUNTRIES.map(c => `<button type="button" class="wiz-opt ${cur===c?"selected":""}" onclick="pickWizOpt('${esc(c)}')">${esc(c)}</button>`).join("") +
-      `</div>`;
+async function api(path, opts={}){
+  const headers = opts.headers || {};
+  if(TOKEN) headers["Authorization"] = "Bearer " + TOKEN;
+  if(opts.body && typeof opts.body === "object"){
+    headers["Content-Type"] = "application/json";
+    opts.body = JSON.stringify(opts.body);
   }
-
-  html += `<div id="wizErr" class="wiz-err hidden"></div>`;
-  body.innerHTML = html;
-
-  if (s.type === "num") {
-    const activeEl = body.querySelector(".wiz-wheel-item.active");
-    if (activeEl) activeEl.scrollIntoView({ block: "center" });
-  }
+  const r = await fetch(API + path, { ...opts, headers });
+  const j = await r.json().catch(()=>({ok:false,error:"خطأ في الاستجابة"}));
+  if(r.status === 401 && TOKEN && !path.startsWith("/api/admin")){ doLogout(); }
+  return j;
 }
 
-function showWizErr(msg) {
-  const el = document.getElementById("wizErr");
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.remove("hidden");
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  const navTabs = ["scr-home","scr-explore","scr-chats","scr-profile"];
+  document.getElementById("bnav").classList.toggle("show", navTabs.includes(id));
+  document.querySelectorAll(".bnav-btn").forEach(b=>b.classList.toggle("active", b.dataset.t===id));
+  if(id !== "scr-chatroom" && CHAT_TIMER){ clearInterval(CHAT_TIMER); CHAT_TIMER = null; }
+}
+function switchTab(id){
+  showScreen(id);
+  if(id==="scr-home") loadHome();
+  if(id==="scr-explore") loadExplore(false);
+  if(id==="scr-chats") loadChats();
+  if(id==="scr-profile") renderProfile();
+}
+function openModal(title, html){
+  document.getElementById("mod-title").textContent = title;
+  document.getElementById("mod-body").innerHTML = html;
+  document.getElementById("modal").classList.add("show");
+}
+function closeModal(){ document.getElementById("modal").classList.remove("show"); }
+function esc(s){ return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+</script>
+<script>
+const COUNTRIES = ["مصر","السعودية","الإمارات","الكويت","قطر","الأردن","المغرب","الجزائر","تونس","العراق","لبنان","فلسطين","سوريا","عمان","البحرين","السودان","دولة أخرى"];
+const EDU_OPTS = ["أقل من الثانوية العامة","ثانوية عامة","تعليم متوسط / معهد","شهادة جامعية","ماجستير","دكتوراه"];
+const MARITAL_M = ["أعزب","مطلق","أرمل","متزوج"];
+const MARITAL_F = ["عزباء","مطلقة","أرملة"];
+const SKIN_OPTS = ["أبيض","قمحي فاتح","قمحي","أسمر","داكن"];
+const APPEAR_M = ["جذاب وأنيق","عادي ومرتب","رياضي","ملتحي ومظهر محافظ"];
+const SMOKE_OPTS = ["لا أدخن","أدخن أحياناً","أدخن"];
+const LIFE_OPTS = ["هادئ ومحافظ","اجتماعي ونشيط","عملي وطموح","متوازن"];
+const MTYPE_OPTS = ["زواج تقليدي / تعارف","زواج معلن فقط","زواج تعدد","غير محدد"];
+const JOB_OPTS = ["مهندس","طبيب / صيدلي","معلم / أكاديمي","محاسب / مالي","تقنية وبرمجة","عمل حر / تجارة","موظف إداري","طالب","أخرى"];
+
+function buildSteps(g){
+  const isM = g === "m";
+  const steps = [
+    { k:"phone_or_email", t:"البريد الإلكتروني أو الهاتف", sub:"مطلوب لإنشاء الحساب", req:true, type:"text", ph:"example@mail.com أو 010..." },
+    { k:"password", t:"كلمة المرور", sub:"6 أحرف على الأقل", req:true, type:"password", ph:"••••••" },
+    { k:"name", t:"الاسم الأول", sub:"مطلوب", req:true, type:"text", ph:"اكتب اسمك الأول" },
+    { k:"dob", t:"تاريخ الميلاد", sub:"يُحسب العمر تلقائياً (18+)", req:true, type:"date" },
+    { k:"country", t:"الدولة", sub:"عدد الإجابات الممكنة: 1", req:true, type:"opts", opts:COUNTRIES },
+    { k:"city", t:"المدينة", sub:"اكتب اسم مدينتك", req:true, type:"text", ph:"مثال: القاهرة / الرياض" },
+    { k:"nationality", t:"الجنسية", sub:"عدد الإجابات الممكنة: 1", req:false, type:"opts", opts:COUNTRIES },
+    { k:"marital_status", t:"الحالة الاجتماعية", sub:"عدد الإجابات الممكنة: 1", req:true, type:"opts", opts:isM?MARITAL_M:MARITAL_F },
+    { k:"kids_count", t:"عدد الأطفال إن وجدوا", sub:"اختياري", req:false, type:"num", unit:"أطفال", min:0, max:10 },
+    { k:"education", t:"مستواي العلمي", sub:"عدد الإجابات الممكنة: 1", req:true, type:"opts", opts:EDU_OPTS },
+    { k:"job", t:"المهنة", sub:"عدد الإجابات الممكنة: 1", req:false, type:"opts", opts:JOB_OPTS },
+    { k:"height_cm", t:"الطول (سم)", sub:"عدد الإجابات الممكنة: 1", req:false, type:"num", unit:"CM", min:140, max:210 }
+  ];
+  if(isM) steps.push({ k:"weight_kg", t:"وزني (كجم)", sub:"اختياري", req:false, type:"num", unit:"KG", min:45, max:150 });
+  steps.push({ k:"skin_color", t:"لون البشرة", sub:"عدد الإجابات الممكنة: 1", req:false, type:"opts", opts:SKIN_OPTS });
+  if(isM) steps.push({ k:"appearance", t:"المظهر العام", sub:"عدد الإجابات الممكنة: 1", req:false, type:"opts", opts:APPEAR_M });
+  steps.push(
+    { k:"smoking", t:"التدخين", sub:"عدد الإجابات الممكنة: 1", req:false, type:"opts", opts:SMOKE_OPTS },
+    { k:"lifestyle", t:"نمط الحياة", sub:"عدد الإجابات الممكنة: 1", req:false, type:"opts", opts:LIFE_OPTS },
+    { k:"bio", t:"نبذة شخصية", sub:"تحدث باختصار عن نفسك وقيمك", req:false, type:"area", ph:"أبحث عن الاستقرار وتكوين أسرة..." },
+    { k:"looking_for", t:isM?"المواصفات المطلوبة في الزوجة":"المواصفات المطلوبة في الزوج", sub:"اختياري", req:false, type:"area", ph:"ما الذي يهمك في شريك حياتك؟" },
+    { k:"pref_age", p:true, t:"العمر المطلوب في الشريك", sub:"اختر النطاق المناسب", req:false, type:"agerange" },
+    { k:"pref_country", p:true, t:"الدولة المفضلة للشريك", sub:"عدد الإجابات الممكنة: 1", req:false, type:"opts", opts:["الكل",...COUNTRIES] },
+    { k:"pref_education", p:true, t:"المستوى التعليمي المطلوب", sub:"عدد الإجابات الممكنة: 1", req:false, type:"opts", opts:["الكل",...EDU_OPTS] },
+    { k:"pref_marital", p:true, t:"الحالة الاجتماعية المقبولة", sub:"عدد الإجابات الممكنة: 1", req:false, type:"opts", opts:["الكل",...(isM?MARITAL_F:MARITAL_M)] }
+  );
+  if(!isM) steps.push({ k:"pref_job", p:true, t:"المهنة المفضلة في الزوج", sub:"اختياري", req:false, type:"opts", opts:["لا يهم",...JOB_OPTS] });
+  steps.push(
+    { k:"pref_specs", p:true, t:"المواصفات الشخصية المطلوبة", sub:"اختياري", req:false, type:"area", ph:"الاحترام، التدين، الهدوء..." },
+    { k:"marriage_type", t:"نوع الزواج المرغوب", sub:"عدد الإجابات الممكنة: 1", req:true, type:"opts", opts:MTYPE_OPTS }
+  );
+  return steps;
 }
 
-function pickWizOpt(val) {
-  const s = MALE_STEPS[wizIdx];
-  wizData[s.key] = val;
-  renderWizStep();
+function openGenderPick(){ showScreen("scr-gender"); }
+function startReg(g){
+  REG = { gender:g, step:0, steps:buildSteps(g), data:{ gender:g }, prefs:{ min_age:18, max_age:45 } };
+  showScreen("scr-reg"); renderWiz();
 }
+function renderWiz(){
+  const s = REG.steps[REG.step];
+  const pct = Math.round(((REG.step+1)/REG.steps.length)*100);
+  document.getElementById("wiz-fill").style.width = pct + "%";
+  document.getElementById("wiz-pct").textContent = pct + "%";
+  document.getElementById("wiz-title").textContent = s.t;
+  document.getElementById("wiz-sub").textContent = s.sub + (s.req ? "" : " (اختياري)");
+  const val = s.p ? REG.prefs[s.k] : REG.data[s.k];
+  const box = document.getElementById("wiz-body");
 
-function pickWizNum(n) {
-  const s = MALE_STEPS[wizIdx];
-  wizData[s.key] = n;
-  const inp = document.getElementById("w_num");
-  if (inp) inp.value = n;
-  document.querySelectorAll(".wiz-wheel-item").forEach(el => el.classList.remove("active"));
-  const items = document.querySelectorAll(".wiz-wheel-item");
-  const idx = n - s.min;
-  if (items[idx]) items[idx].classList.add("active");
-}
-
-function syncWizWheel(v) {
-  const s = MALE_STEPS[wizIdx];
-  const n = Number(v);
-  document.querySelectorAll(".wiz-wheel-item").forEach((el, i) => {
-    el.classList.toggle("active", (s.min + i) === n);
-  });
-}
-
-function filterWizCountries(q) {
-  const cur = wizData.nat || "";
-  const list = WORLD_COUNTRIES.filter(c => c.includes(q.trim()));
-  const box = document.getElementById("w_clist");
-  if (!box) return;
-  box.innerHTML = list.map(c => `<button type="button" class="wiz-opt ${cur===c?"selected":""}" onclick="pickWizOpt('${esc(c)}')">${esc(c)}</button>`).join("");
-}
-
-function detectGpsLocation() {
-  const box = document.getElementById("w_loc_box");
-  try { if (window.NasibiNative && window.NasibiNative.requestLocationPermission) window.NasibiNative.requestLocationPermission(); } catch (_) {}
-  if (!navigator.geolocation) { if (box) box.textContent = "المتصفح لا يدعم خدمات الموقع"; return; }
-  if (box) { box.className = "wiz-loc-status"; box.textContent = "جاري تحديد موقعك عبر GPS..."; }
-  navigator.geolocation.getCurrentPosition(async pos => {
-    const lat = pos.coords.latitude, lon = pos.coords.longitude;
-    try {
-      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=ar`);
-      const g = await r.json();
-      const addr = g.address || {};
-      const cc = String(addr.country_code || "EG").toUpperCase();
-      const countryName = addr.country || cc;
-      const cityName = addr.city || addr.town || addr.state || addr.county || "";
-      gpsLoc = { ok: true, country: cc, city: cityName, label: `${countryName}${cityName ? " - " + cityName : ""}`, lat, lon };
-    } catch (_) {
-      gpsLoc = { ok: true, country: "EG", city: `${lat.toFixed(3)},${lon.toFixed(3)}`, label: `إحداثيات GPS (${lat.toFixed(3)}, ${lon.toFixed(3)})`, lat, lon };
-    }
-    if (box) { box.className = "wiz-loc-status done"; box.textContent = "✓ تم تحديد موقعك بدقة: " + gpsLoc.label; }
-  }, err => {
-    if (box) { box.className = "wiz-loc-status"; box.textContent = "تعذر تحديد الموقع (" + (err.message || "تأكد من تشغيل GPS والسماح للتطبيق") + ")"; }
-  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
-}
-
-function wizBack() {
-  if (wizIdx === 0) return exitWizard();
-  wizIdx--;
-  renderWizStep();
-}
-
-async function wizNext() {
-  const s = MALE_STEPS[wizIdx];
-  if (s.type === "auth") {
-    const login = (document.getElementById("w_login")?.value || "").trim();
-    const pass = document.getElementById("w_pass")?.value || "";
-    if (!login || login.length < 4) return showWizErr("أدخل رقم الهاتف أو البريد الإلكتروني");
-    if (pass.length < 6) return showWizErr("كلمة المرور يجب أن تكون 6 أحرف فأكثر");
-    wizData.phone_or_email = login;
-    wizData.password = pass;
-  } else if (s.type === "text") {
-    const name = (document.getElementById("w_text")?.value || "").trim();
-    if (!/^[\u0621-\u064Aa-zA-Z]{3,14}$/.test(name)) return showWizErr("الاسم يجب أن يكون من 3 إلى 14 حرفاً بدون فراغات أو رموز");
-    wizData.name = name;
-  } else if (s.type === "num") {
-    const n = Number(document.getElementById("w_num")?.value || 0);
-    if (!n || n < s.min || n > s.max) return showWizErr(`أدخل قيمة صحيحة بين ${s.min} و ${s.max}`);
-    wizData[s.key] = n;
-  } else if (s.type === "gps") {
-    if (!gpsLoc.ok) return showWizErr("مكان الإقامة إجباري: اضغط زر تحديد موقعي عبر GPS أولاً");
-  } else if (s.type === "opts" || s.type === "country") {
-    if (!wizData[s.key]) return showWizErr("اختر إجابة للمتابعة");
-  }
-
-  if (wizIdx < MALE_STEPS.length - 1) {
-    wizIdx++;
-    renderWizStep();
+  if(s.type === "opts"){
+    box.innerHTML = `<div class="opt-list">${s.opts.map(o=>`<button class="opt-pill ${val===o?'sel':''}" onclick="pickWizOpt('${esc(o)}')">${esc(o)}</button>`).join("")}</div>`;
+  } else if(s.type === "num"){
+    const cur = val !== undefined ? val : Math.round((s.min+s.max)/2);
+    let nums = "";
+    for(let i=s.min;i<=s.max;i++) nums += `<button class="num-item ${Number(cur)===i?'sel':''}" onclick="pickWizNum(${i})">${i}</button>`;
+    box.innerHTML = `<div class="num-box"><input id="wiz-num-inp" type="number" value="${cur}" oninput="setWizVal(this.value)"><span class="num-tag">${s.unit}</span></div><div class="num-wheel">${nums}</div>`;
+  } else if(s.type === "date"){
+    const age = val ? Math.floor((Date.now()-new Date(val).getTime())/31557600000) : "";
+    box.innerHTML = `<input id="wiz-inp" type="date" class="inp" value="${esc(val||'')}" onchange="setWizVal(this.value);renderWiz()">${age?`<p style="text-align:center;margin-top:12px;font-weight:800;color:var(--primary)">العمر المحسوب تلقائياً: ${age} سنة</p>`:""}`;
+  } else if(s.type === "agerange"){
+    box.innerHTML = `<div class="card"><label class="muted">من عمر</label><input type="number" class="inp" style="margin:6px 0 12px" value="${REG.prefs.min_age||18}" oninput="REG.prefs.min_age=Number(this.value)"><label class="muted">إلى عمر</label><input type="number" class="inp" style="margin-top:6px" value="${REG.prefs.max_age||45}" oninput="REG.prefs.max_age=Number(this.value)"></div>`;
+  } else if(s.type === "area"){
+    box.innerHTML = `<textarea id="wiz-inp" class="inp-area" placeholder="${esc(s.ph||'')}" oninput="setWizVal(this.value)">${esc(val||'')}</textarea>`;
   } else {
-    await submitMaleWizard();
+    box.innerHTML = `<input id="wiz-inp" type="${s.type}" class="inp" placeholder="${esc(s.ph||'')}" value="${esc(val||'')}" oninput="setWizVal(this.value)">`;
   }
+  document.getElementById("wiz-next").textContent = (REG.step === REG.steps.length - 1) ? "إنهاء وإنشاء الحساب ✓" : "متابعة";
+}
+function setWizVal(v){ const s=REG.steps[REG.step]; if(s.p) REG.prefs[s.k]=v; else REG.data[s.k]=v; }
+function pickWizOpt(v){ setWizVal(v); renderWiz(); }
+function pickWizNum(v){ setWizVal(v); renderWiz(); }
+function wizPrev(){ if(REG.step>0){ REG.step--; renderWiz(); } else showScreen("scr-gender"); }
+async function wizNext(){
+  const s = REG.steps[REG.step];
+  const val = s.p ? REG.prefs[s.k] : REG.data[s.k];
+  if(s.req && (!val || String(val).trim()==="")) return toast("يرجى استكمال هذا الحقل للمتابعة");
+  if(REG.step < REG.steps.length - 1){ REG.step++; renderWiz(); return; }
+  const payload = { ...REG.data, preferences: REG.prefs };
+  if(payload.preferences.pref_country==="الكل") payload.preferences.pref_country="ALL";
+  if(payload.preferences.pref_education==="الكل") payload.preferences.pref_education="all";
+  if(payload.preferences.pref_marital==="الكل") payload.preferences.pref_marital="all";
+  const res = await api("/api/register", { method:"POST", body:payload });
+  if(!res.ok) return toast(res.error || "تعذر إنشاء الحساب");
+  TOKEN = res.token; localStorage.setItem("nasibi_tok", TOKEN);
+  toast("تم إنشاء حسابك بنجاح!");
+  await bootUser();
 }
 
-async function submitMaleWizard() {
-  const details = {
-    "الوزن": wizData.weight + " كجم",
-    "الطول": wizData.height + " سم",
-    "المستوى العلمي": wizData.edu,
-    "الدرجة الوظيفية": wizData.job_lvl,
-    "مكان الإقامة": gpsLoc.label,
-    "الجنسية": wizData.nat,
-    "الديانة": wizData.rel,
-    "هل تصلي": wizData.pray,
-    "استعدادي للزواج": wizData.ready,
-    "السكن بعد الزواج": wizData.house,
-    "مستوى الدخل المادي": wizData.income,
-    "الإنجاب بعد الزواج": wizData.kids,
-    "عمل الزوجة أو دراستها": wizData.wife_work,
-    "مساهمة الزوجة في المصاريف": wizData.expense,
-    "الانتقال لمدينة أخرى": wizData.relocate,
-    "الحالة الصحية": wizData.health,
-    "فريضة الحج": wizData.hajj,
-    "هل تصوم": wizData.fast,
-    "هل تدخن": wizData.smoke,
-    "هل تشرب الكحول": wizData.alcohol
-  };
-  const d = await reqApi("/api/register", "POST", {
-    phone_or_email: wizData.phone_or_email,
-    password: wizData.password,
-    name: wizData.name,
-    gender: "m",
-    age: wizData.age,
-    country: gpsLoc.country || "EG",
-    city: gpsLoc.city || gpsLoc.label,
-    marital_status: wizData.marital,
-    marriage_type: wizData.mtype,
-    education: wizData.edu,
-    job: wizData.job_lvl,
-    religiosity: wizData.pray,
-    photo_privacy: "blur",
-    bio: "",
-    looking_for: "",
-    profile_details: details
-  });
-  if (!d.ok) return showWizErr(d.error || "تعذر إنشاء الحساب");
-  TOKEN = d.token;
-  localStorage.setItem("nasibi_token", TOKEN);
-  document.getElementById("wizView").classList.add("hidden");
-  await bootApp();
+async function doLogin(){
+  const phone_or_email = document.getElementById("lg-id").value.trim();
+  const password = document.getElementById("lg-pass").value;
+  const res = await api("/api/login", { method:"POST", body:{ phone_or_email, password } });
+  if(!res.ok) return toast(res.error || "بيانات الدخول غير صحيحة");
+  TOKEN = res.token; localStorage.setItem("nasibi_tok", TOKEN);
+  await bootUser();
 }
+function doLogout(){ TOKEN=""; ME=null; localStorage.removeItem("nasibi_tok"); showScreen("scr-welcome"); }
 
-async function doLogin() {
-  const d = await reqApi("/api/login", "POST", {
-    phone_or_email: document.getElementById("l_login").value.trim(),
-    password: document.getElementById("l_pass").value
-  });
-  if (!d.ok) return showAuthErr(d.error || "فشل الدخول");
-  TOKEN = d.token;
-  localStorage.setItem("nasibi_token", TOKEN);
-  await bootApp();
+async function bootUser(){
+  if(!TOKEN){ showScreen("scr-welcome"); return; }
+  const [meRes, cfgRes] = await Promise.all([api("/api/me"), api("/api/config")]);
+  if(!meRes.ok){ doLogout(); return; }
+  ME = meRes; CFG = cfgRes;
+  updateBadges();
+  switchTab("scr-home");
 }
-
-function doLogout() {
-  TOKEN = ""; ME = null; localStorage.removeItem("nasibi_token");
-  if (bgTimer) clearInterval(bgTimer);
-  document.getElementById("appView").classList.add("hidden");
-  document.getElementById("bottomNav").classList.add("hidden");
-  document.getElementById("authView").classList.remove("hidden");
-  document.getElementById("topStatus").innerHTML = "";
+function updateBadges(){
+  if(!ME || !ME.badges) return;
+  document.getElementById("hm-nbadge").textContent = ME.badges.notifications || 0;
+  const mb = document.getElementById("nav-mbadge");
+  mb.textContent = ME.badges.messages || 0;
+  mb.classList.toggle("show", (ME.badges.messages||0) > 0);
 }
-
-async function bootApp() {
-  if (!TOKEN) return;
-  const d = await reqApi("/api/me");
-  if (!d.ok) { if (d.banned) alert(d.error); return doLogout(); }
-  ME = d.user; ME._photo = d.photo || "";
-  document.getElementById("authView").classList.add("hidden");
-  document.getElementById("appView").classList.remove("hidden");
-  document.getElementById("bottomNav").classList.remove("hidden");
-  renderTopStatus();
-  fillProfileForm();
-  updateBadges(d.badges || { requests: 0, messages: 0 }, false);
-  goTab("explore");
-  if (bgTimer) clearInterval(bgTimer);
-  bgTimer = setInterval(pollStatus, 10000);
-}
-
-function renderTopStatus() {
-  const out = [];
-  if (ME.vip_tier !== "free") out.push(`<span class="pill vip">👑 ${esc(ME.vip_tier.toUpperCase())}</span>`);
-  if (ME.is_verified) out.push(`<span class="pill ver">✓ موثق</span>`);
-  if (!out.length) out.push(`<span class="pill">مجاني (${ME.daily_reqs_count}/5)</span>`);
-  document.getElementById("topStatus").innerHTML = out.join("");
-}
-
-function updateBadges(b, allowNotify = true) {
-  const reqN = Number(b.requests || 0), msgN = Number(b.messages || 0);
-  const br = document.getElementById("b_req"), bm = document.getElementById("b_msg");
-  br.textContent = reqN; br.classList.toggle("hidden", reqN <= 0);
-  bm.textContent = msgN; bm.classList.toggle("hidden", msgN <= 0);
-  if (allowNotify) {
-    if (reqN > lastBadges.requests) notifyNative("نصيبي وقسمتي", "لديك طلب تعارف جديد 💌");
-    if (msgN > lastBadges.messages) notifyNative("نصيبي وقسمتي", "لديك رسالة جديدة 💬");
-  }
-  lastBadges = { requests: reqN, messages: msgN };
-}
-
-async function pollStatus() {
-  if (!TOKEN) return;
-  const d = await reqApi("/api/me");
-  if (d.ok) { ME = d.user; ME._photo = d.photo || ""; renderTopStatus(); updateBadges(d.badges || {}, true); }
-}
-
-function goTab(name) {
-  ["explore","requests","chats","vip","profile"].forEach(t => {
-    document.getElementById("tab_" + t).classList.toggle("hidden", t !== name);
-    document.getElementById("nav_" + t).classList.toggle("active", t === name);
-  });
-  if (name === "explore") loadExplore(0);
-  if (name === "requests") loadRequests();
-  if (name === "chats") loadChats();
-  if (name === "vip") loadViews();
-  if (name === "profile") fillProfileForm();
-}
-
-async function loadExplore(page = 0) {
-  explorePage = page;
-  const q = new URLSearchParams({
-    country: document.getElementById("f_country").value,
-    city: document.getElementById("f_city").value.trim(),
-    marital: document.getElementById("f_marital").value,
-    minAge: document.getElementById("f_minAge").value || 18,
-    maxAge: document.getElementById("f_maxAge").value || 80,
-    online: document.getElementById("f_online").checked ? "1" : "0",
-    page
-  });
-  const grid = document.getElementById("exploreGrid");
-  if (page === 0) grid.innerHTML = "<div style='color:var(--muted);padding:12px'>جاري البحث...</div>";
-  const d = await reqApi("/api/explore?" + q.toString());
-  if (!d.ok) { grid.innerHTML = `<div class="err">${esc(d.error)}</div>`; return; }
-  if (page === 0) grid.innerHTML = "";
-  if (page === 0 && !d.users.length) {
-    grid.innerHTML = "<div class='card' style='grid-column:1/-1;text-align:center;color:var(--muted)'>لا توجد نتائج مطابقة حالياً</div>";
-  }
-  d.users.forEach(u => {
-    const el = document.createElement("div");
-    el.className = "u-card";
-    el.onclick = () => openUser(u.id);
-    el.innerHTML = `
-      <div class="u-pic">
-        ${u.photo ? `<img src="${u.photo}">` : (u.gender === "f" ? "🧕" : "🧔")}
-        ${u.online ? `<span class="dot"></span>` : ""}
-        ${u.vip_tier !== "free" ? `<span class="u-vip">VIP</span>` : ""}
+</script>
+<script>
+function candCardHTML(u){
+  const ph = u.photo && u.photo.url ? `<img src="${u.photo.url}" alt="">` : `<div style="font-size:64px">${u.gender==='m'?'👨':'👩'}</div>`;
+  return `<div class="cand-card">
+    <div class="cand-img-wrap" onclick="openFullProfile('${u.id}')">
+      ${ph}
+      <div class="cand-compat">توافق ${u.compat_score||75}%</div>
+      ${u.online?`<div class="cand-online">متصل الآن</div>`:""}
+    </div>
+    <div class="cand-body">
+      <div class="between">
+        <div style="font-size:18px;font-weight:800">${esc(u.name)} ${u.is_verified?'<span class="badge badge-teal">✓ موثق</span>':''}</div>
+        <span class="badge">${u.age} سنة</span>
       </div>
-      <div class="u-body">
-        <div class="u-name">${esc(u.name)} ${u.is_verified ? "<span style='color:var(--info)'>✓</span>" : ""}</div>
-        <div class="u-meta">${u.age} سنة • ${esc(u.city || u.country)}</div>
-        <div class="u-meta">${esc(MARITAL_AR[u.marital_status] || "")}</div>
-      </div>`;
-    grid.appendChild(el);
+      <div class="muted" style="margin:6px 0">${esc(u.city||u.country)} • ${esc(u.marital_status)} • ${esc(u.job||'غير محدد')}</div>
+      <div class="muted">${esc((u.bio||'لا توجد نبذة بعد').slice(0,95))}</div>
+      <div class="cand-actions">
+        <button class="btn btn-teal btn-sm" style="flex:1" onclick="sendLike('${u.id}','like')">❤️ إعجاب</button>
+        <button class="btn btn-grey btn-sm" onclick="sendLike('${u.id}','skip')">تخطي</button>
+        <button class="btn btn-outline btn-sm" onclick="toggleFav('${u.id}')">${u.is_fav?'⭐':'☆'}</button>
+        <button class="btn btn-outline btn-sm" onclick="openFullProfile('${u.id}')">الملف</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+async function loadHome(){
+  if(!ME) return;
+  document.getElementById("hm-greet").textContent = "أهلاً، " + ME.user.name;
+  document.getElementById("hm-plan").textContent = ME.plan.name_ar || "العضوية المجانية";
+  const pct = ME.user.completion_pct || 0;
+  document.getElementById("hm-comp-txt").textContent = pct + "%";
+  document.getElementById("hm-comp-bar").style.width = pct + "%";
+
+  const res = await api("/api/home");
+  if(!res.ok) return;
+  document.getElementById("hm-liked-cnt").textContent = res.liked_me_count || 0;
+  document.getElementById("hm-vis-cnt").textContent = res.visitors_count || 0;
+  window._LAST_HOME = res;
+
+  document.getElementById("hm-compat").innerHTML = (res.top_compat||[]).map(u=>`
+    <div class="mini-card" onclick="openFullProfile('${u.id}')">
+      <div class="mini-avatar">${u.photo&&u.photo.url?`<img src="${u.photo.url}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:(u.gender==='m'?'👨':'👩')}</div>
+      <div style="font-weight:800;font-size:14px">${esc(u.name)}، ${u.age}</div>
+      <div class="muted" style="font-size:11px">${esc(u.city||u.country)}</div>
+      <span class="badge" style="margin-top:6px">توافق ${u.compat_score}%</span>
+    </div>`).join("") || `<p class="muted">لا يوجد مرشحون بعد</p>`;
+
+  document.getElementById("hm-sugg").innerHTML = (res.suggestions||[]).map(candCardHTML).join("") || `<div class="card muted">لا توجد اقتراحات حالياً</div>`;
+}
+
+function toggleFilterBox(){
+  const f = document.getElementById("exp-filters");
+  f.style.display = f.style.display === "none" ? "block" : "none";
+}
+function saveSearchFilter(){
+  const f = { minAge:v("f-minage"), maxAge:v("f-maxage"), country:v("f-country"), city:v("f-city"), marital:v("f-marital"), mtype:v("f-mtype") };
+  localStorage.setItem("nasibi_filter", JSON.stringify(f));
+  toast("تم حفظ الفلتر");
+}
+function v(id){ return document.getElementById(id).value; }
+
+async function loadExplore(fromBtn){
+  const qs = new URLSearchParams({
+    minAge: v("f-minage")||18, maxAge: v("f-maxage")||60,
+    country: v("f-country")||"ALL", city: v("f-city")||"",
+    marital: v("f-marital")||"all", marriage_type: v("f-mtype")||"all",
+    verified: document.getElementById("f-ver").checked ? "1" : "0",
+    online: document.getElementById("f-on").checked ? "1" : "0"
   });
-  document.getElementById("loadMoreBtn").classList.toggle("hidden", d.users.length < 20);
+  if(fromBtn) document.getElementById("exp-filters").style.display="none";
+  const res = await api("/api/explore?" + qs.toString());
+  if(!res.ok) return;
+  document.getElementById("exp-list").innerHTML = (res.users||[]).map(candCardHTML).join("") || `<div class="card muted">لا توجد نتائج مطابقة لبحثك</div>`;
 }
 
-async function openUser(id) {
-  const modal = document.getElementById("userModal"), body = document.getElementById("modalBody");
-  modal.classList.remove("hidden");
-  body.innerHTML = "<div style='text-align:center;padding:24px'>جاري التحميل...</div>";
-  const d = await reqApi("/api/user/" + encodeURIComponent(id));
-  if (!d.ok) { body.innerHTML = `<div class="err">${esc(d.error)}</div>`; return; }
-  const u = d.user, det = u.profile_details || {};
-  const kvRows = Object.entries(det).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
-  let actionHtml = "";
-  if (u.relation === "accepted") actionHtml = `<button class="btn ok" onclick="closeModal();openChat('${esc(u.id)}','${esc(u.name)}')">فتح المحادثة 💬</button>`;
-  else if (u.relation === "pending_sent") actionHtml = `<button class="btn sec" disabled>تم إرسال طلب التعارف (في انتظار الرد)</button>`;
-  else if (u.relation === "pending_in") actionHtml = `<button class="btn ok" onclick="closeModal();goTab('requests')">لديك طلب وارد من هذا الشخص</button>`;
-  else if (u.relation === "rejected") actionHtml = `<button class="btn sec" disabled>تم رفض الطلب سابقاً</button>`;
-  else actionHtml = `<input id="introMsgInp" class="inp" placeholder="رسالة تعارف مختصرة ومحترمة (اختياري)"><button class="btn" onclick="sendReq('${esc(u.id)}')">إرسال طلب تعارف 💍</button>`;
-
-  body.innerHTML = `
-    <div style="text-align:center">
-      <div class="avatar-lg">${u.photo ? `<img src="${u.photo}">` : (u.gender === "f" ? "🧕" : "🧔")}</div>
-      <h3 style="margin:0">${esc(u.name)} ${u.is_verified ? "✓" : ""}</h3>
-      <div style="font-size:12px;color:var(--muted)">${u.age} سنة • ${esc(u.city || u.country)}</div>
-    </div>
-    <div class="card" style="margin-top:12px">
-      <div class="kv"><span>الحالة الاجتماعية</span><b>${esc(MARITAL_AR[u.marital_status] || "")}</b></div>
-      <div class="kv"><span>نوع الزواج المقبول</span><b>${esc(MTYPE_AR[u.marriage_type] || "")}</b></div>
-      ${kvRows}
-    </div>
-    ${actionHtml}
-    <div class="row" style="margin-top:10px">
-      <button class="btn sec col" onclick="reportUser('${esc(u.id)}')">إبلاغ</button>
-      <button class="btn danger col" onclick="blockUser('${esc(u.id)}')">حظر</button>
-    </div>`;
+async function sendLike(tid, kind){
+  const res = await api("/api/like", { method:"POST", body:{ target_id:tid, kind } });
+  if(!res.ok) return toast(res.error || "تعذر التنفيذ");
+  if(res.matched) openModal("🎉 مطابقة جديدة!", `<p style="font-size:16px">حدث إعجاب متبادل! يمكنكما بدء المحادثة الآن.</p><button class="btn btn-teal btn-block" onclick="closeModal();switchTab('scr-chats')">الانتقال للمحادثات</button>`);
+  else toast(kind==="like" ? "تم إرسال الإعجاب ❤️" : "تم التخطي");
+}
+async function undoLastSkip(){
+  const res = await api("/api/like", { method:"POST", body:{ kind:"undo" } });
+  toast(res.ok ? "تم التراجع عن آخر تخطي" : (res.error||"متاح للعضويات المدفوعة"));
+  if(res.ok) loadExplore(false);
+}
+async function toggleFav(tid){
+  const res = await api("/api/favorite", { method:"POST", body:{ target_id:tid } });
+  if(res.ok) toast(res.is_fav ? "تمت الإضافة للمفضلة ⭐" : "تمت الإزالة من المفضلة");
+}
+async function openFavorites(){
+  const res = await api("/api/favorites");
+  openModal("⭐ المفضلة", (res.users||[]).map(u=>`<div class="card between" onclick="closeModal();openFullProfile('${u.id}')"><b>${esc(u.name)} (${u.age})</b><span class="muted">${esc(u.city||u.country)}</span></div>`).join("") || "<p class='muted'>القائمة فارغة</p>");
 }
 
-function closeModal() { document.getElementById("userModal").classList.add("hidden"); }
-
-async function sendReq(toId) {
-  const intro = (document.getElementById("introMsgInp")?.value || "").trim();
-  const d = await reqApi("/api/request/send", "POST", { to_id: toId, intro_msg: intro });
-  if (!d.ok) { alert(d.error || "تعذر إرسال الطلب"); if (d.limitReached) { closeModal(); goTab("vip"); } return; }
+async function openFullProfile(uid){
+  const res = await api("/api/user/" + uid);
+  if(!res.ok) return toast(res.error || "غير متاح");
+  const u = res.user;
+  const factors = (u.compat_factors||[]).map(f=>`<span class="badge">${esc(f)}</span>`).join("");
+  const photoBtn = (u.photo && u.photo.locked && u.photo_req_status==="none") ? `<button class="btn btn-sm btn-primary btn-block" style="margin-top:8px" onclick="reqPhotoAccess('${u.id}')">📷 طلب إذن مشاهدة الصور</button>` : (u.photo_req_status==="pending"?`<div class="badge" style="margin-top:8px">تم إرسال طلب مشاهدة الصور</div>`:"");
+  openModal(esc(u.name) + " • " + u.age + " سنة", `
+    <div style="text-align:center;margin-bottom:12px">
+      ${u.photo&&u.photo.url?`<img src="${u.photo.url}" style="width:130px;height:130px;border-radius:24px;object-fit:cover">`:`<div style="font-size:64px">${u.gender==='m'?'👨':'👩'}</div>`}
+      ${photoBtn}
+    </div>
+    <div class="between" style="margin-bottom:8px"><b>نسبة التوافق: ${u.compat_score}%</b>${u.is_verified?'<span class="badge badge-teal">✓ موثق</span>':''}</div>
+    <div class="chip-row">${factors}</div>
+    <div class="card" style="margin-top:10px">
+      <div><b>الموقع:</b> ${esc(u.city)}، ${esc(u.country)}</div>
+      <div><b>الحالة الاجتماعية:</b> ${esc(u.marital_status)}</div>
+      <div><b>التعليم:</b> ${esc(u.education||'غير محدد')}</div>
+      <div><b>المهنة:</b> ${esc(u.job||'غير محدد')}</div>
+      <div><b>نوع الزواج:</b> ${esc(u.marriage_type||'غير محدد')}</div>
+    </div>
+    <div class="card"><b>نبذة شخصية:</b><p class="muted">${esc(u.bio||'لا توجد')}</p><b>المواصفات المطلوبة:</b><p class="muted">${esc(u.looking_for||'غير محدد')}</p></div>
+    <div class="row">
+      <button class="btn btn-teal btn-sm" style="flex:1" onclick="sendLike('${u.id}','like');closeModal()">❤️ إعجاب</button>
+      <button class="btn btn-outline btn-sm" onclick="shareProfile('${esc(u.name)}','${u.age}')">مشاركة</button>
+      <button class="btn btn-danger btn-sm" onclick="reportUser('${u.id}')">إبلاغ</button>
+    </div>`);
+}
+async function reqPhotoAccess(oid){
+  const res = await api("/api/photo-request", { method:"POST", body:{ action:"request", owner_id:oid } });
+  toast(res.ok ? "تم إرسال طلب مشاهدة الصور" : "تعذر الإرسال");
   closeModal();
-  if (d.status === "accepted") { alert("تم التوافق! يمكنك بدء المحادثة الآن"); goTab("chats"); }
-  else { alert("تم إرسال طلب التعارف بنجاح"); pollStatus(); }
+}
+function shareProfile(name, age){
+  if(navigator.share) navigator.share({ title:"نصيبي وقسمتي", text:`ملف مرشح للزواج: ${name} (${age} سنة) على تطبيق نصيبي وقسمتي` });
+  else toast("تم نسخ ملخص الملف للمشاركة بأمان");
+}
+async function reportUser(tid){
+  const reason = prompt("اذكر سبب الإبلاغ:");
+  if(!reason) return;
+  await api("/api/report", { method:"POST", body:{ target_id:tid, reason } });
+  toast("تم إرسال البلاغ للإدارة للمراجعة");
 }
 
-async function loadRequests() {
-  const incEl = document.getElementById("incList"), outEl = document.getElementById("outList");
-  incEl.innerHTML = "جاري التحميل..."; outEl.innerHTML = "";
-  const d = await reqApi("/api/requests");
-  if (!d.ok) return;
-  incEl.innerHTML = d.incoming.length ? "" : "<div style='color:var(--muted);font-size:13px'>لا توجد طلبات واردة</div>";
-  d.incoming.forEach(r => {
-    const div = document.createElement("div"); div.className = "card";
-    div.innerHTML = `<div class="row" style="justify-content:space-between"><div onclick="openUser('${esc(r.user.id)}')" style="cursor:pointer"><b>${esc(r.user.name)}</b> (${r.user.age} سنة)<div style="font-size:12px;color:var(--muted)">${esc(r.user.city||r.user.country)} ${r.intro_msg?"— "+esc(r.intro_msg):""}</div></div><div class="row"><button class="btn ok sm" onclick="respReq('${esc(r.req_id)}','accept')">قبول</button><button class="btn danger sm" onclick="respReq('${esc(r.req_id)}','reject')">رفض</button></div></div>`;
-    incEl.appendChild(div);
-  });
-  outEl.innerHTML = d.outgoing.length ? "" : "<div style='color:var(--muted);font-size:13px'>لا توجد طلبات معلقة</div>";
-  d.outgoing.forEach(r => {
-    const div = document.createElement("div"); div.className = "card";
-    div.innerHTML = `<div onclick="openUser('${esc(r.user.id)}')"><b>${esc(r.user.name)}</b> (${r.user.age} سنة) — في انتظار الرد</div>`;
-    outEl.appendChild(div);
-  });
+function openWhoLiked(){
+  const d = window._LAST_HOME || {};
+  if(!ME.plan.features.see_who_liked) return openModal("من أعجبوا بملفك", `<p>عدد المعجبين: <b>${d.liked_me_count||0}</b></p><p class="muted">قم بترقية عضويتك لرؤية قائمة المعجبين.</p><button class="btn btn-primary btn-block" onclick="closeModal();openPlans()">عرض الباقات</button>`);
+  openModal("من أعجبوا بملفك", (d.liked_me||[]).map(u=>`<div class="card between" onclick="closeModal();openFullProfile('${u.id}')"><b>${esc(u.name)} (${u.age})</b><span>${esc(u.city||u.country)}</span></div>`).join("") || "<p class='muted'>لا يوجد معجبون بعد</p>");
+}
+function openVisitors(){
+  const d = window._LAST_HOME || {};
+  if(!ME.plan.features.see_visitors) return openModal("زوار ملفك", `<p>عدد الزيارات: <b>${d.visitors_count||0}</b></p><p class="muted">متاح في الباقات الأعلى.</p><button class="btn btn-primary btn-block" onclick="closeModal();openPlans()">عرض الباقات</button>`);
+  openModal("زوار ملفك", (d.visitors||[]).map(u=>`<div class="card between" onclick="closeModal();openFullProfile('${u.id}')"><b>${esc(u.name)} (${u.age})</b><span>${esc(u.city||u.country)}</span></div>`).join("") || "<p class='muted'>لا توجد زيارات بعد</p>");
+}
+</script>
+<script>
+// ===== CHATS & REAL-TIME MESSAGING =====
+async function loadChats(){
+  const q = document.getElementById("chat-q").value.trim();
+  const res = await api("/api/chats?q=" + encodeURIComponent(q));
+  if(!res.ok) return;
+  document.getElementById("chats-list").innerHTML = (res.chats||[]).map(c=>`
+    <div class="card between" style="cursor:pointer" onclick="openChatRoom('${c.conv_id}','${esc(c.peer.name)}','${c.peer.id}',${c.peer.online?1:0})">
+      <div class="row">
+        <div class="mini-avatar" style="width:50px;height:50px;margin:0">${c.peer.photo&&c.peer.photo.url?`<img src="${c.peer.photo.url}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:'👤'}</div>
+        <div>
+          <div style="font-weight:800">${esc(c.peer.name)} ${c.peer.online?'🟢':''}</div>
+          <div class="muted" style="font-size:12px">${esc(c.last_msg_text||'ابدأ المحادثة')}</div>
+        </div>
+      </div>
+      ${c.unread?`<span class="badge">${c.unread}</span>`:""}
+    </div>`).join("") || `<div class="card muted">لا توجد محادثات نشطة بعد. عند حدوث إعجاب متبادل ستفتح المحادثة هنا تلقائياً.</div>`;
 }
 
-async function respReq(reqId, action) { await reqApi("/api/request/respond", "POST", { req_id: reqId, action }); pollStatus(); loadRequests(); }
-
-async function loadChats() {
-  const el = document.getElementById("chatsList");
-  el.innerHTML = "جاري التحميل...";
-  const d = await reqApi("/api/chats");
-  if (!d.ok) return;
-  if (!d.chats.length) { el.innerHTML = "<div class='card' style='text-align:center;color:var(--muted)'>لا توجد محادثات بعد. اقبل طلب تعارف لتبدأ المحادثة.</div>"; return; }
-  el.innerHTML = "";
-  d.chats.forEach(c => {
-    const div = document.createElement("div"); div.className = "card"; div.style.cursor = "pointer";
-    div.onclick = () => openChat(c.peer.id, c.peer.name);
-    div.innerHTML = `<div class="row" style="justify-content:space-between"><div><b>${esc(c.peer.name)}</b> ${c.peer.online?"🟢":""}<div style="font-size:12px;color:var(--muted)">${c.last_msg?esc(c.last_msg.body):"اضغط لبدء المحادثة"}</div></div>${c.unread>0?`<span class="pill" style="background:var(--pri);color:#fff">${c.unread}</span>`:""}</div>`;
-    el.appendChild(div);
-  });
-}
-
-function openChat(peerId, peerName) {
-  currentPeer = { id: peerId, name: peerName }; lastMsgTs = 0;
-  document.getElementById("chatPeerName").textContent = peerName;
-  document.getElementById("chatMsgs").innerHTML = "";
-  document.getElementById("chatRoom").classList.remove("hidden");
+function openChatRoom(convId, name, peerId, online){
+  CUR_CONV = { id:convId, name, peerId };
+  LAST_MSG_AT = 0; REPLY_TO = null;
+  document.getElementById("cr-name").textContent = name;
+  document.getElementById("cr-status").textContent = online ? "متصل الآن" : "غير متصل";
+  document.getElementById("cr-msgs").innerHTML = "";
+  showScreen("scr-chatroom");
   fetchMsgs();
-  if (chatTimer) clearInterval(chatTimer);
-  chatTimer = setInterval(fetchMsgs, 4000);
+  if(CHAT_TIMER) clearInterval(CHAT_TIMER);
+  CHAT_TIMER = setInterval(fetchMsgs, 3500);
 }
+function closeChatRoom(){ switchTab("scr-chats"); }
 
-function closeChat() { currentPeer = null; if (chatTimer) clearInterval(chatTimer); document.getElementById("chatRoom").classList.add("hidden"); loadChats(); }
-
-async function fetchMsgs() {
-  if (!currentPeer) return;
-  const d = await reqApi(`/api/chat/${encodeURIComponent(currentPeer.id)}/messages?after=${lastMsgTs}`);
-  if (!d.ok) return;
-  document.getElementById("chatPeerState").textContent = d.peer_online ? "متصل الآن 🟢" : "غير متصل";
-  const box = document.getElementById("chatMsgs");
-  d.messages.forEach(m => {
-    if (m.created_at > lastMsgTs) lastMsgTs = m.created_at;
-    const div = document.createElement("div"); div.className = "msg " + (m.from_id === ME.id ? "me" : "peer");
-    const t = new Date(m.created_at).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
-    div.innerHTML = `${esc(m.body)}<small>${t}</small>`;
+async function fetchMsgs(){
+  if(!CUR_CONV) return;
+  const res = await api(`/api/chat/${CUR_CONV.id}/messages?after=${LAST_MSG_AT}`);
+  if(!res.ok) return;
+  document.getElementById("cr-status").textContent = res.peer_online ? "متصل الآن 🟢" : "غير متصل";
+  const box = document.getElementById("cr-msgs");
+  (res.messages||[]).forEach(m=>{
+    LAST_MSG_AT = Math.max(LAST_MSG_AT, m.created_at);
+    const isMe = m.from_id === ME.user.id;
+    const div = document.createElement("div");
+    div.className = "msg-b " + (isMe ? "msg-me" : "msg-peer");
+    let content = esc(m.body);
+    if(m.msg_type==="image" && m.media_data) content = `<img src="${m.media_data}" style="max-width:200px;border-radius:12px">`;
+    if(m.msg_type==="audio" && m.media_data) content = `<audio controls src="${m.media_data}" style="max-width:210px"></audio>`;
+    const rcts = (m.reactions||[]).map(r=>r.emoji).join(" ");
+    div.innerHTML = `${m.reply_preview?`<div class="msg-reply">${esc(m.reply_preview)}</div>`:""}${content}<div style="font-size:10px;opacity:.75;margin-top:4px;display:flex;justify-content:space-between;gap:8px"><span>${rcts}</span><span>${isMe?(m.read_at?'✓✓ مقروءة':'✓'):''}</span></div>`;
+    div.onclick = ()=>msgContext(m);
     box.appendChild(div);
   });
-  if (d.messages.length) box.scrollTop = box.scrollHeight;
+  if((res.messages||[]).length) window.scrollTo(0, document.body.scrollHeight);
 }
 
-async function sendMsg() {
-  if (!currentPeer) return;
-  const inp = document.getElementById("chatInp"), txt = inp.value.trim();
-  if (!txt) return;
-  inp.value = "";
-  const d = await reqApi(`/api/chat/${encodeURIComponent(currentPeer.id)}/send`, "POST", { body: txt });
-  if (!d.ok) { alert(d.error || "تعذر الإرسال"); return; }
-  fetchMsgs();
+function msgContext(m){
+  openModal("خيارات الرسالة", `
+    <div class="row" style="justify-content:center;font-size:24px;margin-bottom:14px">
+      ${["❤️","👍","😊","🤲","🌹"].map(e=>`<button onclick="reactMsg('${m.id}','${e}')">${e}</button>`).join("")}
+    </div>
+    <button class="btn btn-outline btn-block" style="margin-bottom:8px" onclick="setReply('${m.id}','${esc(m.body.slice(0,50))}')">↩️ الرد على الرسالة</button>
+    <button class="btn btn-grey btn-block" onclick="hideMsg('${m.id}')">إخفاء من عندي</button>`);
 }
+function setReply(id, txt){ REPLY_TO={id,txt}; document.getElementById("cr-reply-txt").textContent="رد على: "+txt; document.getElementById("cr-reply-bar").style.display="flex"; closeModal(); }
+function clearReply(){ REPLY_TO=null; document.getElementById("cr-reply-bar").style.display="none"; }
+async function reactMsg(mid, emoji){ await api(`/api/chat/${CUR_CONV.id}/react`, {method:"POST",body:{msg_id:mid,emoji}}); closeModal(); toast("تم التفاعل "+emoji); }
+async function hideMsg(mid){ await api(`/api/chat/${CUR_CONV.id}/hide`, {method:"POST",body:{msg_id:mid}}); closeModal(); LAST_MSG_AT=0; document.getElementById("cr-msgs").innerHTML=""; fetchMsgs(); }
 
-async function reportUser(uid) {
-  const reason = prompt("اكتب سبب الإبلاغ:") || "مخالفة القواعد";
-  await reqApi("/api/report", "POST", { target_id: uid, reason });
-  alert("تم إرسال البلاغ للإدارة للمراجعة.");
+async function sendMsg(type, media=""){
+  const inp = document.getElementById("cr-inp");
+  const body = type==="text" ? inp.value.trim() : media;
+  if(type==="text" && !body) return;
+  if(type==="text") inp.value = "";
+  const res = await api(`/api/chat/${CUR_CONV.id}/send`, { method:"POST", body:{ msg_type:type, body: type==="text"?body:"", media_data: type!=="text"?media:"", reply_to_id:REPLY_TO?REPLY_TO.id:"", reply_preview:REPLY_TO?REPLY_TO.txt:"" } });
+  clearReply();
+  if(res.ok) fetchMsgs(); else toast(res.error||"فشل الإرسال");
 }
-
-async function blockUser(uid) {
-  if (!confirm("هل تريد حظر هذا المستخدم نهائياً؟")) return;
-  await reqApi("/api/block", "POST", { target_id: uid });
-  closeModal();
-  if (currentPeer && currentPeer.id === uid) closeChat();
-  goTab("explore");
+function sendStickerMenu(){
+  openModal("ملصقات لطيفة", `<div class="row" style="flex-wrap:wrap;justify-content:center;font-size:32px">${["🌹","💍","✨","🤲","🤍","🌸"].map(s=>`<button style="padding:10px" onclick="closeModal();sendMsg('text','${s}')">${s}</button>`).join("")}</div>`);
 }
-
-function reportCurrent() { if (currentPeer) reportUser(currentPeer.id); }
-function blockCurrent() { if (currentPeer) blockUser(currentPeer.id); }
-
-async function loadViews() {
-  const box = document.getElementById("viewsBox"); box.innerHTML = "جاري التحميل...";
-  const d = await reqApi("/api/views");
-  if (!d.ok) return;
-  if (d.locked) { box.innerHTML = `<div style="font-size:13px;color:var(--muted)">زار ملفك <b>${d.count}</b> عضو. فعّل عضوية VIP لمعرفة هويتهم!</div>`; return; }
-  if (!d.viewers.length) { box.innerHTML = "<div style='color:var(--muted);font-size:13px'>لا يوجد زوار بعد</div>"; return; }
-  box.innerHTML = d.viewers.map(v => `<div class="kv" style="cursor:pointer" onclick="openUser('${esc(v.id)}')"><b>${esc(v.name)}</b><span>${v.age} سنة • ${esc(v.city||v.country)}</span></div>`).join("");
+function sendChatImage(inp){
+  const f = inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>sendMsg("image", r.result);
+  r.readAsDataURL(f);
 }
-
-async function activateVip() {
-  const code = document.getElementById("vipCodeInp").value.trim(), msg = document.getElementById("vipMsg");
-  const d = await reqApi("/api/vip/activate", "POST", { code });
-  msg.classList.remove("hidden");
-  if (!d.ok) { msg.className = "err"; msg.textContent = d.error || "كود غير صحيح"; return; }
-  ME = d.user; renderTopStatus();
-  msg.className = "okbox"; msg.textContent = "تم التفعيل بنجاح! 🎉";
-  loadViews();
-}
-
-function fillProfileForm() {
-  if (!ME) return;
-  document.getElementById("myAvatar").innerHTML = ME._photo ? `<img src="${ME._photo}">` : (ME.gender === "f" ? "🧕" : "🧔");
-  document.getElementById("myTitle").textContent = ME.name + (ME.is_verified ? " ✓" : "");
-  document.getElementById("mySub").textContent = `${ME.age} سنة • ${ME.city || ME.country}`;
-  const det = ME.profile_details || {};
-  document.getElementById("myDetailsView").innerHTML =
-    `<div class="kv"><span>الحالة الاجتماعية</span><b>${esc(MARITAL_AR[ME.marital_status]||"")}</b></div>` +
-    `<div class="kv"><span>نوع الزواج المقبول</span><b>${esc(MTYPE_AR[ME.marriage_type]||"")}</b></div>` +
-    Object.entries(det).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
-  document.getElementById("p_priv").value = ME.photo_privacy || "blur";
-}
-
-async function saveProfile() {
-  const d = await reqApi("/api/profile/update", "POST", {
-    photo_privacy: document.getElementById("p_priv").value
-  });
-  const msg = document.getElementById("profMsg"); msg.classList.remove("hidden");
-  if (!d.ok) { msg.className = "err"; msg.textContent = d.error || "فشل الحفظ"; return; }
-  ME = { ...d.user, _photo: ME._photo }; fillProfileForm();
-  msg.className = "okbox"; msg.textContent = "تم حفظ البيانات بنجاح";
-}
-
-function uploadPhoto(inp) {
-  const file = inp.files && inp.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = new Image();
-    img.onload = async () => {
-      const max = 420, scale = Math.min(1, max / Math.max(img.width, img.height));
-      const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
-      const c1 = document.createElement("canvas"); c1.width = w; c1.height = h;
-      c1.getContext("2d").drawImage(img, 0, 0, w, h);
-      const clear = c1.toDataURL("image/jpeg", 0.72);
-      const c2 = document.createElement("canvas"); c2.width = w; c2.height = h;
-      const ctx2 = c2.getContext("2d"); ctx2.filter = "blur(16px)"; ctx2.drawImage(c1, 0, 0, w, h);
-      const blur = c2.toDataURL("image/jpeg", 0.55);
-      const d = await reqApi("/api/profile/photo", "POST", { photo_clear: clear, photo_blur: blur });
-      if (!d.ok) { alert(d.error || "فشل رفع الصورة"); return; }
-      ME._photo = clear; fillProfileForm(); alert("تم تحديث الصورة بنجاح");
+async function toggleVoiceRec(){
+  if(MEDIA_REC && MEDIA_REC.state==="recording"){ MEDIA_REC.stop(); document.getElementById("rec-btn").textContent="🎤"; return; }
+  try{
+    const st = await navigator.mediaDevices.getUserMedia({ audio:true });
+    AUDIO_CHUNKS = []; MEDIA_REC = new MediaRecorder(st);
+    MEDIA_REC.ondataavailable = e=>AUDIO_CHUNKS.push(e.data);
+    MEDIA_REC.onstop = ()=>{
+      const blob = new Blob(AUDIO_CHUNKS, { type:"audio/webm" });
+      const r = new FileReader(); r.onload = ()=>sendMsg("audio", r.result); r.readAsDataURL(blob);
+      st.getTracks().forEach(t=>t.stop());
     };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
+    MEDIA_REC.start(); document.getElementById("rec-btn").textContent="⏹️"; toast("جاري التسجيل الصوتي...");
+  }catch{ toast("الميكروفون غير متاح"); }
+}
+function openChatActions(){
+  openModal("إدارة المحادثة", `
+    <button class="btn btn-outline btn-block" style="margin-bottom:8px" onclick="closeModal();openFullProfile('${CUR_CONV.peerId}')">عرض الملف الشخصي</button>
+    <button class="btn btn-danger btn-block" style="margin-bottom:8px" onclick="blockPeer()">🚫 حظر العضو</button>
+    <button class="btn btn-grey btn-block" onclick="deleteConv()">🗑️ حذف المحادثة</button>`);
+}
+async function blockPeer(){ await api("/api/block",{method:"POST",body:{target_id:CUR_CONV.peerId}}); closeModal(); toast("تم الحظر"); closeChatRoom(); }
+async function deleteConv(){ await api(`/api/chat/${CUR_CONV.id}/delete`,{method:"POST"}); closeModal(); toast("تم حذف المحادثة"); closeChatRoom(); }
+
+// ===== PHOTO REQUESTS, PERSONALITY TEST, PLANS, REWARDS, VERIFY, SUPPORT, PROFILE =====
+async function openPhotoRequests(){
+  const res = await api("/api/photo-requests");
+  openModal("طلبات مشاهدة صورك", (res.requests||[]).map(r=>`
+    <div class="card between">
+      <div><b>${esc(r.name)} (${r.age})</b><div class="muted">${esc(r.city)} • ${r.status}</div></div>
+      <div class="row">
+        <button class="btn btn-sm btn-teal" onclick="actPhotoReq('${r.id}','accept')">قبول</button>
+        <button class="btn btn-sm btn-danger" onclick="actPhotoReq('${r.id}','revoke')">سحب</button>
+      </div>
+    </div>`).join("") || "<p class='muted'>لا توجد طلبات حالياً</p>");
+}
+async function actPhotoReq(id, action){ await api("/api/photo-request",{method:"POST",body:{req_id:id,action}}); openPhotoRequests(); }
+
+async function openPersonalityTest(){
+  const res = await api("/api/personality");
+  if(!res.ok) return;
+  window._PT_ANS = res.answers || {};
+  const html = (res.questions||[]).map(q=>`
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:8px">${esc(q.question_ar)}</div>
+      ${(q.options||[]).map(o=>`<button class="opt-pill ${window._PT_ANS[q.id]===o?'sel':''}" style="margin-bottom:6px;padding:10px" onclick="window._PT_ANS['${q.id}']='${esc(o)}';this.parentNode.querySelectorAll('.opt-pill').forEach(x=>x.classList.remove('sel'));this.classList.add('sel')">${esc(o)}</button>`).join("")}
+    </div>`).join("") + `<button class="btn btn-teal btn-block" onclick="savePersonality()">حفظ إجابات التوافق ✓</button>`;
+  openModal("🧠 اختبار الشخصية والتوافق", html);
+}
+async function savePersonality(){
+  const res = await api("/api/personality/save",{method:"POST",body:{answers:window._PT_ANS||{}}});
+  if(res.ok){ toast("تم حفظ اختبار الشخصية بنجاح"); closeModal(); loadHome(); }
 }
 
-async function deletePhoto() { await reqApi("/api/profile/photo", "DELETE"); ME._photo = ""; fillProfileForm(); }
+function openPlans(){
+  const plans = (CFG && CFG.plans) || [];
+  const html = plans.map(p=>`
+    <div class="card">
+      <div class="between"><b>${esc(p.name_ar)}</b><span class="badge badge-gold">${p.price_egp} ج.م / ${p.price_sar} ر.س</span></div>
+      <div class="muted" style="margin-top:6px">إعجابات يومية: ${p.features.daily_likes} • رسائل: ${p.features.daily_chats} • ${p.features.see_who_liked?'كشف المعجبين ✓':''} ${p.features.undo_skip?'• تراجع ✓':''}</div>
+    </div>`).join("") + `<div class="card"><b>تفعيل كود عضوية:</b><div class="row" style="margin-top:8px"><input id="vip-code" class="inp" placeholder="أدخل الكود"><button class="btn btn-teal" onclick="activateVip()">تفعيل</button></div></div>`;
+  openModal("👑 باقات العضوية", html);
+}
+async function activateVip(){
+  const res = await api("/api/vip/activate",{method:"POST",body:{code:v("vip-code")}});
+  toast(res.ok ? "تمت ترقية حسابك بنجاح!" : (res.error||"كود غير صالح"));
+  if(res.ok){ closeModal(); bootUser(); }
+}
 
-if (TOKEN) bootApp();
+async function openRewards(){
+  const res = await api("/api/rewards");
+  const tasks = [
+    {k:"daily_login",t:"تسجيل الدخول اليومي (+5 إعجابات)"},
+    {k:"complete_profile",t:"إكمال الملف بنسبة 80% (+5 إعجابات)"},
+    {k:"add_photo",t:"إضافة صورة شخصية (+5 إعجابات)"},
+    {k:"verify_account",t:"توثيق الحساب (+5 إعجابات)"}
+  ];
+  openModal("🎁 المكافآت وسلسلة الدخول", `
+    <div class="card between"><span>سلسلة الدخول المتتالية: <b>${res.streak_days||0} يوم</b></span><span class="badge">كود دعوتك: ${esc(res.ref_code)}</span></div>
+    ${tasks.map(x=>`<div class="card between"><span>${x.t}</span><button class="btn btn-sm btn-teal" onclick="claimReward('${x.k}')">استلام</button></div>`).join("")}`);
+}
+async function claimReward(k){ const r=await api("/api/rewards/claim",{method:"POST",body:{task_key:k}}); toast(r.ok?"تم إضافة المكافأة!":(r.error||"غير متاح")); }
+
+async function openVerifyCenter(){
+  const res = await api("/api/verify/list");
+  openModal("✅ مركز توثيق الحساب", `
+    <p class="muted">يتم مراجعة طلبات التوثيق يدوياً من الإدارة لضمان المصداقية.</p>
+    <div class="card">
+      <label class="muted">نوع التوثيق</label>
+      <select id="vr-kind" class="inp" style="margin:6px 0 10px"><option value="selfie">سيلفي / هوية</option><option value="email">تأكيد البريد</option><option value="phone">تأكيد الهاتف</option></select>
+      <input id="vr-proof" class="inp" placeholder="بيانات التأكيد أو ملاحظة" style="margin-bottom:10px">
+      <button class="btn btn-teal btn-block" onclick="submitVerify()">إرسال طلب التوثيق</button>
+    </div>
+    ${(res.requests||[]).map(x=>`<div class="card between"><span>${esc(x.kind)}</span><span class="badge">${esc(x.status)}</span></div>`).join("")}`);
+}
+async function submitVerify(){
+  const r = await api("/api/verify/request",{method:"POST",body:{kind:v("vr-kind"),proof_data:v("vr-proof")}});
+  if(r.ok){ toast("تم إرسال طلب التوثيق للمراجعة"); openVerifyCenter(); }
+}
+
+async function openMatchmakingSupport(){
+  const res = await api("/api/support");
+  openModal("🤝 طلب دعم التوفيق الشخصي", `
+    <div class="card">
+      <textarea id="sup-specs" class="inp-area" placeholder="المواصفات المطلوبة بالتفصيل..." style="margin-bottom:8px"></textarea>
+      <textarea id="sup-cond" class="inp-area" placeholder="الشروط والظروف الخاصة..." style="margin-bottom:8px"></textarea>
+      <button class="btn btn-primary btn-block" onclick="submitSupport()">إرسال الطلب</button>
+    </div>
+    ${(res.requests||[]).map(x=>`<div class="card"><b>الحالة: ${esc(x.status)}</b><p class="muted">${esc(x.desired_specs)}</p></div>`).join("")}`);
+}
+async function submitSupport(){
+  const r = await api("/api/support",{method:"POST",body:{desired_specs:v("sup-specs"),conditions:v("sup-cond")}});
+  if(r.ok){ toast("تم استلام طلبك بنجاح"); openMatchmakingSupport(); }
+}
+
+async function openNotifications(){
+  const res = await api("/api/notifications");
+  await api("/api/notifications/read",{method:"POST"});
+  ME.badges.notifications = 0; updateBadges();
+  openModal("🔔 الإشعارات", (res.notifications||[]).map(n=>`<div class="card"><b>${esc(n.title)}</b><div class="muted">${esc(n.body)}</div></div>`).join("") || "<p class='muted'>لا توجد إشعارات</p>");
+}
+
+function renderProfile(){
+  if(!ME) return;
+  const u = ME.user;
+  document.getElementById("pr-name").textContent = u.name + (u.is_verified?" ✓":"");
+  document.getElementById("pr-sub").textContent = `${u.age} سنة • ${u.city||u.country} • ${ME.plan.name_ar}`;
+  document.getElementById("pr-avatar").innerHTML = ME.photo ? `<img src="${ME.photo}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">` : (u.gender==='m'?'👨':'👩');
+  document.getElementById("pr-bio").value = u.bio || "";
+  document.getElementById("pr-look").value = u.looking_for || "";
+  document.getElementById("pr-ppriv").value = u.photo_privacy || "blur";
+  document.getElementById("pr-whomsg").value = u.who_can_msg || "matches";
+  document.getElementById("pr-hideprof").checked = !!u.is_hidden;
+  document.getElementById("pr-hideon").checked = !!u.hide_online;
+}
+function uploadMyPhoto(inp){
+  const f = inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = async()=>{
+    const res = await api("/api/profile/photo",{method:"POST",body:{photo_clear:r.result,photo_blur:r.result}});
+    toast(res.ok ? "تم تحديث صورتك بنجاح" : (res.error||"فشل رفع الصورة"));
+    if(res.ok) bootUser();
+  };
+  r.readAsDataURL(f);
+}
+async function saveProfileSettings(){
+  const res = await api("/api/profile/update",{method:"POST",body:{
+    bio:v("pr-bio"), looking_for:v("pr-look"), photo_privacy:v("pr-ppriv"),
+    who_can_msg:v("pr-whomsg"), is_hidden:document.getElementById("pr-hideprof").checked, hide_online:document.getElementById("pr-hideon").checked
+  }});
+  toast(res.ok ? "تم حفظ التعديلات" : "تعذر الحفظ");
+}
+async function deleteMyAccount(){
+  if(!confirm("هل أنت متأكد من حذف حسابك نهائياً؟")) return;
+  await api("/api/account/delete",{method:"POST"});
+  toast("تم حذف الحساب"); doLogout();
+}
+
+function openLegal(k){
+  openModal(k==="terms"?"الشروط والأحكام":"سياسة الخصوصية", k==="terms"
+    ? "<p class='muted'>تطبيق نصيبي وقسمتي مخصص للزواج الشرعي الجاد فقط (18+). يُمنع تبادل بيانات التواصل أو الإساءة أو انتحال الشخصية، ويتم إيقاف المخالفين فوراً.</p>"
+    : "<p class='muted'>نحترم خصوصيتك بالكامل: صورك محمية حسب إعداداتك، ولا يتم مشاركة بياناتك أو بريدك مع أي طرف خارجي.</p>");
+}
+
+// ===== ADMIN PANEL =====
+function openAdminLogin(){
+  const k = prompt("أدخل مفتاح الإدارة (Admin Key):");
+  if(!k) return;
+  ADM_KEY = k.trim(); showScreen("scr-admin"); loadAdminStats();
+}
+async function admApi(path, opts={}){
+  return api(path, { ...opts, headers:{ ...(opts.headers||{}), "X-Admin-Key": ADM_KEY } });
+}
+async function loadAdminStats(){
+  const r = await admApi("/api/admin/stats");
+  if(!r.ok) return toast(r.error || "مفتاح الإدارة غير صحيح");
+  const s = r.stats;
+  document.getElementById("adm-stats").innerHTML = `<b>إجمالي الأعضاء:</b> ${s.total_users} (ذكور: ${s.males} | إناث: ${s.females})<br><b>نشطون:</b> ${s.active_now} • <b>مطابقات:</b> ${s.matches} • <b>بلاغات مفتوحة:</b> ${s.open_reports}`;
+}
+async function loadAdminUsers(){
+  const r = await admApi("/api/admin/users");
+  document.getElementById("adm-body").innerHTML = (r.users||[]).map(u=>`<div class="card between"><div><b>${esc(u.name)}</b> (${u.gender==='m'?'رجل':'امرأة'}، ${u.age})<div class="muted">${esc(u.phone_or_email)}</div></div><button class="btn btn-sm ${u.is_banned?'btn-teal':'btn-danger'}" onclick="admBan('${u.id}',${u.is_banned?0:1})">${u.is_banned?'فك الحظر':'إيقاف'}</button></div>`).join("");
+}
+async function admBan(uid, ban){ await admApi("/api/admin/ban",{method:"POST",body:{user_id:uid,ban:!!ban,reason:"إجراء إداري"}}); loadAdminUsers(); }
+async function loadAdminVerifs(){
+  const r = await admApi("/api/admin/verifications");
+  document.getElementById("adm-body").innerHTML = (r.verifications||[]).map(x=>`<div class="card between"><div><b>${esc(x.name)}</b> • ${esc(x.kind)}</div><div class="row"><button class="btn btn-sm btn-teal" onclick="admVer('${x.id}','approved')">قبول</button><button class="btn btn-sm btn-danger" onclick="admVer('${x.id}','rejected')">رفض</button></div></div>`).join("") || "<p class='muted'>لا توجد طلبات</p>";
+}
+async function admVer(id, status){ await admApi("/api/admin/verify",{method:"POST",body:{id,status}}); loadAdminVerifs(); }
+async function loadAdminReports(){
+  const r = await admApi("/api/admin/reports");
+  document.getElementById("adm-body").innerHTML = (r.reports||[]).map(x=>`<div class="card between"><div><b>${esc(x.reason)}</b><div class="muted">${esc(x.from_name)} ← ${esc(x.target_name)}</div></div><button class="btn btn-sm btn-teal" onclick="admResRep('${x.id}')">تمت المعالجة</button></div>`).join("") || "<p class='muted'>لا توجد بلاغات</p>";
+}
+async function admResRep(id){ await admApi("/api/admin/report/resolve",{method:"POST",body:{id}}); loadAdminReports(); }
+async function loadAdminSupport(){
+  const r = await admApi("/api/admin/support");
+  document.getElementById("adm-body").innerHTML = (r.support||[]).map(x=>`<div class="card"><b>${esc(x.name)}</b> (${esc(x.status)})<p class="muted">${esc(x.desired_specs)}</p></div>`).join("") || "<p class='muted'>لا توجد طلبات</p>";
+}
+
+// ===== BOOT =====
+setTimeout(()=>{ if(TOKEN) bootUser(); else showScreen("scr-welcome"); }, 1400);
 </script>
 </body>
 </html>

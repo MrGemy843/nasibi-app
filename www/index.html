@@ -9,13 +9,15 @@
   --bg:#090e1c;--card:#121b30;--card2:#18233d;--border:#263554;
   --text:#f8fafc;--muted:#94a3b8;--pri:#e11d48;--pri2:#be123c;
   --gold:#f59e0b;--gold2:#fbbf24;--ok:#10b981;--info:#38bdf8;--danger:#ef4444;
+  --wiz-bg:#ffffff;--wiz-text:#1e293b;--wiz-purple:#5243c2;--wiz-lav:#efecfc;--wiz-teal:#22c7b8;--wiz-pink:#ec5e87;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:76px;line-height:1.55}
 input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
 .hidden{display:none!important}
+
 /* Splash Screen */
-.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at top,#1e1b38 0%,#090e1c 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .45s ease}
+.splash{position:fixed;inset:0;z-index:120;background:radial-gradient(circle at top,#1e1b38 0%,#090e1c 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .45s ease}
 .splash.fade{opacity:0;pointer-events:none}
 .splash-logo{width:118px;height:118px;margin-bottom:16px;animation:pulseLogo 1.8s ease-in-out infinite}
 @keyframes pulseLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
@@ -33,11 +35,9 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
 .pill.ver{background:rgba(56,189,248,.15);border-color:var(--info);color:var(--info)}
 .wrap{max-width:620px;margin:0 auto;padding:12px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px}
-.sec-title{font-size:14px;font-weight:bold;color:var(--gold2);margin:14px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--border)}
 .inp{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:#0c1324;color:#fff;margin-top:5px}
 .inp:focus{border-color:var(--pri)}
 .lbl{display:block;font-size:12px;color:var(--muted);margin-top:10px}
-.hint{font-size:11px;color:var(--muted);margin-top:4px}
 .row{display:flex;gap:8px;align-items:center}
 .row.wrap{flex-wrap:wrap}
 .col{flex:1;min-width:125px}
@@ -57,10 +57,43 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
 .gender-card .g-ico{font-size:44px;margin-bottom:8px}
 .gender-card b{display:block;font-size:16px;color:#fff}
 .gender-card span{font-size:12px;color:var(--muted)}
-.loc-box{background:#0c1324;border:1px dashed var(--border);border-radius:12px;padding:10px 12px;margin-top:6px;font-size:12px;color:var(--muted)}
-.loc-box.done{border-style:solid;border-color:var(--ok);color:#6ee7b7;background:rgba(16,185,129,.08)}
 .err{background:rgba(239,68,68,.15);border:1px solid var(--danger);color:#fca5a5;padding:10px;border-radius:10px;font-size:13px;margin-top:10px}
 .okbox{background:rgba(16,185,129,.15);border:1px solid var(--ok);color:#6ee7b7;padding:10px;border-radius:10px;font-size:13px;margin-top:10px}
+
+/* Step-by-Step Registration Wizard (Matching Screenshots) */
+.wiz-screen{position:fixed;inset:0;z-index:90;background:var(--wiz-bg);color:var(--wiz-text);display:flex;flex-direction:column;padding:18px 20px 24px;overflow-y:auto}
+.wiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.wiz-prog-wrap{flex:1;display:flex;justify-content:center}
+.wiz-prog-track{width:170px;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;border:1px solid #cbd5e1}
+.wiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--wiz-teal),#10b981);border-radius:999px;transition:width .25s ease;width:0%}
+.wiz-menu-btn{background:none;border:none;color:var(--wiz-purple);font-size:24px;cursor:pointer;padding:2px 6px}
+.wiz-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;max-width:460px;width:100%;margin:0 auto}
+.wiz-title{font-size:24px;font-weight:bold;color:var(--wiz-text);text-align:center;margin:8px 0 8px}
+.wiz-sub{font-size:13px;color:var(--wiz-pink);font-weight:bold;text-align:center;margin-bottom:26px}
+.wiz-opts{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.wiz-opt{width:100%;padding:14px 18px;border-radius:999px;border:1.5px solid var(--wiz-purple);background:#fff;color:var(--wiz-text);font-size:16px;font-weight:500;text-align:center;cursor:pointer;transition:.15s}
+.wiz-opt.selected{background:var(--wiz-lav);font-weight:bold;box-shadow:0 2px 10px rgba(82,67,194,.12)}
+.wiz-opt:active{transform:scale(.98)}
+
+/* Number Picker & Inputs inside Wizard */
+.wiz-num-box{width:100%;display:flex;align-items:center;border:1.5px solid var(--wiz-purple);border-radius:999px;overflow:hidden;background:#fff;height:52px}
+.wiz-num-box input{flex:1;border:none;background:transparent;text-align:center;font-size:17px;color:var(--wiz-text);padding:0 14px;font-weight:bold}
+.wiz-num-badge{width:64px;height:100%;background:var(--wiz-purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;flex-shrink:0}
+.wiz-wheel{width:100%;max-height:240px;overflow-y:auto;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0}
+.wiz-wheel-item{width:120px;padding:7px 0;text-align:center;font-size:17px;color:#475569;border-radius:999px;cursor:pointer}
+.wiz-wheel-item.active{background:var(--wiz-lav);color:var(--wiz-purple);font-weight:bold;font-size:19px}
+.wiz-text-inp{width:100%;padding:14px 18px;border-radius:999px;border:1.5px solid var(--wiz-purple);background:#fff;color:var(--wiz-text);font-size:16px;text-align:center}
+.wiz-hint{font-size:12px;color:#64748b;margin-top:10px;text-align:center}
+.wiz-loc-status{width:100%;padding:14px 16px;border-radius:16px;border:1.5px dashed #94a3b8;background:#f8fafc;color:#475569;font-size:13px;text-align:center;margin-top:14px}
+.wiz-loc-status.done{border-style:solid;border-color:#10b981;background:#ecfdf5;color:#065f46;font-weight:bold}
+.wiz-err{width:100%;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:12px;padding:10px 14px;font-size:13px;text-align:center;margin-top:14px}
+
+.wiz-foot{max-width:460px;width:100%;margin:18px auto 0;display:flex;gap:16px;justify-content:space-between;padding-top:10px}
+.wiz-btn-next,.wiz-btn-back{flex:1;height:48px;border:none;border-radius:999px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.wiz-btn-next{background:var(--wiz-teal);color:#fff}
+.wiz-btn-back{background:#bdbdbd;color:#fff}
+.wiz-btn-next:active,.wiz-btn-back:active{transform:scale(.97)}
+
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .u-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
 .u-pic{height:155px;background:#0e172b;position:relative;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:38px}
@@ -132,7 +165,6 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
       <button id="tabRegBtn" onclick="switchAuth('reg')">حساب جديد</button>
     </div>
 
-    <!-- LOGIN -->
     <div id="loginBox">
       <label class="lbl">رقم الهاتف أو البريد الإلكتروني</label>
       <input id="l_login" class="inp" placeholder="010... أو email@example.com">
@@ -141,11 +173,10 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
       <button class="btn" onclick="doLogin()">دخول</button>
     </div>
 
-    <!-- STEP 1: GENDER PICKER -->
     <div id="genderPickBox" class="hidden">
       <div style="text-align:center;margin-bottom:8px">
         <h3 style="margin:4px 0">اختر النوع للمتابعة</h3>
-        <div style="font-size:12px;color:var(--muted)">يتم توجيه كل نوع إلى نموذج تسجيل مخصص</div>
+        <div style="font-size:12px;color:var(--muted)">يتم توجيه كل نوع إلى صفحة تسجيل مخصصة</div>
       </div>
       <div class="gender-grid">
         <div class="gender-card" onclick="pickGender('m')">
@@ -161,7 +192,6 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
       </div>
     </div>
 
-    <!-- FEMALE PLACEHOLDER UNTIL NEXT PHASE -->
     <div id="femaleWaitBox" class="hidden" style="text-align:center;padding:18px 8px">
       <div style="font-size:40px">🧕</div>
       <h3 style="margin:8px 0">تسجيل الإناث</h3>
@@ -169,237 +199,21 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
       <button class="btn sec" onclick="pickGender(null)">رجوع لاختيار النوع</button>
     </div>
 
-    <!-- MALE REGISTRATION FORM -->
-    <div id="regMaleBox" class="hidden">
-      <div class="row" style="justify-content:space-between;margin-bottom:6px">
-        <b style="color:var(--gold2)">تسجيل حساب جديد — ذكر</b>
-        <button class="btn sec sm" onclick="pickGender(null)">تغيير النوع</button>
-      </div>
-
-      <div class="sec-title">١. بيانات الحساب والمظهر</div>
-      <label class="lbl">رقم الهاتف أو البريد الإلكتروني</label>
-      <input id="m_login" class="inp" placeholder="010... أو email@example.com">
-      <label class="lbl">كلمة المرور (6 أحرف فأكثر)</label>
-      <input id="m_pass" class="inp" type="password" placeholder="••••••">
-
-      <label class="lbl">الاسم (من 3 إلى 14 حرفاً بدون فراغات أو رموز)</label>
-      <input id="m_name" class="inp" maxlength="14" placeholder="مثال: أحمد" oninput="checkNameHint(this)">
-      <div id="m_name_hint" class="hint">حروف عربية أو إنجليزية فقط بدون مسافات أو أرقام</div>
-
-      <div class="row">
-        <div class="col"><label class="lbl">العمر</label><input id="m_age" class="inp" type="number" min="18" max="80" value="27"></div>
-        <div class="col"><label class="lbl">الوزن (كجم)</label><input id="m_weight" class="inp" type="number" min="35" max="220" placeholder="75"></div>
-        <div class="col"><label class="lbl">الطول (سم)</label><input id="m_height" class="inp" type="number" min="120" max="230" placeholder="175"></div>
-      </div>
-
-      <div class="sec-title">٢. الإقامة والجنسية والتعليم</div>
-      <label class="lbl">مكان الإقامة (إجباري — عبر خدمات الموقع GPS)</label>
-      <button type="button" class="btn ok sm" style="width:100%;margin-top:6px" onclick="detectGpsLocation()">📍 تحديد موقعي الحالي بدقة (إجباري)</button>
-      <div id="m_loc_box" class="loc-box">لم يتم تحديد الموقع بعد — اضغط الزر أعلاه ووافق على صلاحية الموقع</div>
-
-      <label class="lbl">الجنسية</label>
-      <select id="m_nat" class="inp"></select>
-
-      <div class="row">
-        <div class="col">
-          <label class="lbl">المستوى العلمي</label>
-          <select id="m_edu" class="inp">
-            <option value="أقل من الثانوية العامة">أقل من الثانوية العامة</option>
-            <option value="تعليم متوسط / معهد">تعليم متوسط / معهد</option>
-            <option value="شهادة جامعية" selected>شهادة جامعية</option>
-            <option value="ماجستير">ماجستير</option>
-            <option value="دكتوراه">دكتوراه</option>
-          </select>
-        </div>
-        <div class="col">
-          <label class="lbl">الدرجة الوظيفية</label>
-          <select id="m_job_lvl" class="inp">
-            <option value="طالب">طالب</option>
-            <option value="موظف" selected>موظف</option>
-            <option value="موظف برتبة عالية">موظف برتبة عالية</option>
-            <option value="مدير">مدير</option>
-            <option value="عاطل عن العمل">عاطل عن العمل</option>
-            <option value="أفضل عدم الإجابة">أفضل عدم الإجابة</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="sec-title">٣. الدين والعبادات</div>
-      <div class="row">
-        <div class="col">
-          <label class="lbl">الديانة</label>
-          <select id="m_rel" class="inp">
-            <option value="مسلم">مسلم</option>
-            <option value="مسلم سني">مسلم سني</option>
-            <option value="مسلم شيعي">مسلم شيعي</option>
-            <option value="دين آخر">دين آخر</option>
-          </select>
-        </div>
-        <div class="col">
-          <label class="lbl">هل تصلي؟</label>
-          <select id="m_pray" class="inp">
-            <option value="يومياً">يومياً</option>
-            <option value="أسبوعياً">أسبوعياً</option>
-            <option value="أحياناً">أحياناً</option>
-            <option value="في المناسبات الدينية">في المناسبات الدينية</option>
-            <option value="لا أصلي">لا أصلي</option>
-          </select>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col">
-          <label class="lbl">بالنسبة لفريضة الحج</label>
-          <select id="m_hajj" class="inp">
-            <option value="تم الحمد لله">تم الحمد لله</option>
-            <option value="مخطط قريباً">مخطط قريباً</option>
-            <option value="مخطط للمستقبل إن شاء الله" selected>مخطط للمستقبل إن شاء الله</option>
-            <option value="غير مخطط له">غير مخطط له</option>
-          </select>
-        </div>
-        <div class="col">
-          <label class="lbl">هل تصوم؟</label>
-          <select id="m_fast" class="inp">
-            <option value="دائماً">دائماً</option>
-            <option value="أحياناً">أحياناً</option>
-            <option value="أبداً">أبداً</option>
-            <option value="أفضل عدم الإجابة">أفضل عدم الإجابة</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="sec-title">٤. الحالة الاجتماعية وتفاصيل الزواج</div>
-      <div class="row">
-        <div class="col">
-          <label class="lbl">الحالة الاجتماعية</label>
-          <select id="m_marital" class="inp">
-            <option value="single">أعزب</option>
-            <option value="divorced_no_kids">مطلق من دون أطفال</option>
-            <option value="divorced_kids">مطلق مع أطفال</option>
-            <option value="widowed_no_kids">أرمل من دون أطفال</option>
-            <option value="widowed_kids">أرمل مع أطفال</option>
-            <option value="married">متزوج</option>
-          </select>
-        </div>
-        <div class="col">
-          <label class="lbl">أنواع الزواج التي أقبل بها</label>
-          <select id="m_mtype" class="inp">
-            <option value="normal">عادي</option>
-            <option value="civil">مدني (غير ديني)</option>
-            <option value="poly">تعدد</option>
-            <option value="misyar">مسيار</option>
-            <option value="any">لا يهمني</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="col">
-          <label class="lbl">استعدادي للزواج</label>
-          <select id="m_ready" class="inp">
-            <option value="أرغب بالزواج بأسرع ما يمكن">أرغب بالزواج بأسرع ما يمكن</option>
-            <option value="أحتاج لبعض الوقت">أحتاج لبعض الوقت</option>
-            <option value="لست في عجلة من أمري">لست في عجلة من أمري</option>
-          </select>
-        </div>
-        <div class="col">
-          <label class="lbl">أين تخطط أن تسكن بعد الزواج؟</label>
-          <select id="m_house" class="inp">
-            <option value="في منزلي الخاص">في منزلي الخاص</option>
-            <option value="في منزل أهلي">في منزل أهلي</option>
-            <option value="في منزل أهلي مؤقتاً">في منزل أهلي مؤقتاً</option>
-            <option value="لم أقرر بعد">لم أقرر بعد</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="col">
-          <label class="lbl">ما هو مستوى دخلك المادي؟</label>
-          <select id="m_income" class="inp">
-            <option value="مرتفع">مرتفع</option>
-            <option value="متوسط" selected>متوسط</option>
-            <option value="منخفض">منخفض</option>
-            <option value="لا دخل مادي">لا دخل مادي</option>
-          </select>
-        </div>
-        <div class="col">
-          <label class="lbl">بالنسبة للإنجاب بعد الزواج</label>
-          <select id="m_kids" class="inp">
-            <option value="في أقرب وقت">في أقرب وقت</option>
-            <option value="بعد سنة على الأقل">بعد سنة على الأقل</option>
-            <option value="حسب الظروف">حسب الظروف</option>
-            <option value="لا أريد الإنجاب">لا أريد الإنجاب</option>
-          </select>
-        </div>
-      </div>
-
-      <label class="lbl">هل تسمح لزوجتك بالعمل أو الدراسة؟</label>
-      <select id="m_wife_work" class="inp">
-        <option value="نعم">نعم</option>
-        <option value="لا">لا</option>
-        <option value="نعم ولكن من المنزل">نعم ولكن من المنزل</option>
-        <option value="حسب الظروف">حسب الظروف</option>
-      </select>
-
-      <label class="lbl">مساهمة الزوجة في مصاريف المنزل</label>
-      <select id="m_expense" class="inp">
-        <option value="لا، إنها مسؤولية الزوج">لا، إنها مسؤولية الزوج</option>
-        <option value="نعم إذا كانت تعمل">نعم إذا كانت تعمل</option>
-        <option value="مشاركة منها وليس واجباً عليها">مشاركة منها وليس واجباً عليها</option>
-      </select>
-
-      <label class="lbl">هل تقبل الانتقال لمدينة أخرى بعد الزواج؟</label>
-      <select id="m_relocate" class="inp">
-        <option value="لو كانت قريبة مني">لو كانت قريبة مني</option>
-        <option value="لو كانت في نفس بلدي">لو كانت في نفس بلدي</option>
-        <option value="نعم">نعم</option>
-        <option value="لا">لا</option>
-      </select>
-
-      <div class="sec-title">٥. الصحة والعادات والخصوصية</div>
-      <label class="lbl">كيف تصف حالتك الصحية؟</label>
-      <select id="m_health" class="inp">
-        <option value="بصحة جيدة">بصحة جيدة</option>
-        <option value="من ذوي الاحتياجات الخاصة">من ذوي الاحتياجات الخاصة</option>
-        <option value="عقيم">عقيم</option>
-        <option value="أعاني من مرض مزمن">أعاني من مرض مزمن</option>
-      </select>
-
-      <div class="row">
-        <div class="col">
-          <label class="lbl">هل تدخن؟</label>
-          <select id="m_smoke" class="inp">
-            <option value="لا">لا</option>
-            <option value="نعم">نعم</option>
-            <option value="أحياناً">أحياناً</option>
-          </select>
-        </div>
-        <div class="col">
-          <label class="lbl">هل تشرب الكحول؟</label>
-          <select id="m_alcohol" class="inp">
-            <option value="أبداً">أبداً</option>
-            <option value="فقط في المناسبات">فقط في المناسبات</option>
-            <option value="نعم">نعم</option>
-          </select>
-        </div>
-      </div>
-
-      <label class="lbl">خصوصية الصورة الشخصية</label>
-      <select id="m_priv" class="inp">
-        <option value="blur">مموّهة حتى القبول</option>
-        <option value="hidden">مخفية حتى القبول</option>
-        <option value="public">ظاهرة للجميع</option>
-      </select>
-
-      <label class="lbl">نبذة عنك (اختياري)</label>
-      <textarea id="m_bio" class="inp" rows="2" placeholder="اكتب نبذة محترمة عن شخصيتك..."></textarea>
-      <label class="lbl">مواصفات شريك الحياة المطلوب (اختياري)</label>
-      <textarea id="m_look" class="inp" rows="2" placeholder="ما الذي تبحث عنه في زوجتك المستقبلية؟"></textarea>
-
-      <button class="btn" onclick="doRegisterMale()">إنشاء الحساب</button>
-    </div>
-
     <div id="authErr" class="err hidden"></div>
+  </div>
+</div>
+
+<!-- STEP-BY-STEP MALE WIZARD -->
+<div id="wizView" class="wiz-screen hidden">
+  <div class="wiz-top">
+    <button class="wiz-menu-btn" onclick="exitWizard()" title="إغلاق">☰</button>
+    <div class="wiz-prog-wrap"><div class="wiz-prog-track"><div id="wizProg" class="wiz-prog-fill"></div></div></div>
+    <span style="width:28px"></span>
+  </div>
+  <div class="wiz-body" id="wizBody"></div>
+  <div class="wiz-foot">
+    <button class="wiz-btn-next" id="wizNextBtn" onclick="wizNext()">متابعة</button>
+    <button class="wiz-btn-back" onclick="wizBack()">الرجوع</button>
   </div>
 </div>
 
@@ -477,8 +291,6 @@ input,select,textarea,button{font-family:inherit;font-size:14px;outline:none}
       <div id="myDetailsView"></div>
       <label class="lbl">خصوصية الصورة</label>
       <select id="p_priv" class="inp"><option value="blur">مموّهة حتى القبول</option><option value="hidden">مخفية حتى القبول</option><option value="public">ظاهرة للجميع</option></select>
-      <label class="lbl">نبذة عني</label><textarea id="p_bio" class="inp" rows="2"></textarea>
-      <label class="lbl">مواصفات شريك الحياة</label><textarea id="p_look" class="inp" rows="2"></textarea>
       <button class="btn ok" onclick="saveProfile()">حفظ التعديلات</button>
       <div id="profMsg" class="hidden"></div>
       <button class="btn sec" onclick="doLogout()" style="margin-top:14px">تسجيل الخروج</button>
@@ -533,18 +345,13 @@ const WORLD_COUNTRIES = [
   "نيوزيلندا","آيسلندا","لوكسمبورغ","مالطا","قبرص","إستونيا","لاتفيا","ليتوانيا","سلوفاكيا","سلوفينيا","بيلاروسيا","مولدوفا"
 ];
 
-(function initCountries(){
-  const sel = document.getElementById("m_nat");
-  if (!sel) return;
-  sel.innerHTML = WORLD_COUNTRIES.map(c => `<option value="${c}">${c}</option>`).join("") + `<option value="دولة أخرى">دولة أخرى</option>`;
-})();
-
 setTimeout(() => {
   const sp = document.getElementById("splashView");
   if (sp) { sp.classList.add("fade"); setTimeout(() => sp.classList.add("hidden"), 450); }
 }, 1600);
 
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function toArNum(n){return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);}
 
 async function reqApi(path, method = "GET", body = null) {
   const headers = { "Content-Type": "application/json" };
@@ -563,7 +370,6 @@ function notifyNative(title, body) {
 function switchAuth(mode) {
   document.getElementById("loginBox").classList.toggle("hidden", mode !== "login");
   document.getElementById("genderPickBox").classList.toggle("hidden", mode !== "reg");
-  document.getElementById("regMaleBox").classList.add("hidden");
   document.getElementById("femaleWaitBox").classList.add("hidden");
   document.getElementById("tabLoginBtn").classList.toggle("active", mode === "login");
   document.getElementById("tabRegBtn").classList.toggle("active", mode === "reg");
@@ -573,28 +379,219 @@ function switchAuth(mode) {
 function pickGender(g) {
   document.getElementById("authErr").classList.add("hidden");
   document.getElementById("genderPickBox").classList.toggle("hidden", g !== null);
-  document.getElementById("regMaleBox").classList.toggle("hidden", g !== "m");
   document.getElementById("femaleWaitBox").classList.toggle("hidden", g !== "f");
+  if (g === "m") startMaleWizard();
 }
 
-function checkNameHint(inp) {
-  const v = inp.value;
-  const hint = document.getElementById("m_name_hint");
-  if (/^[\u0621-\u064Aa-zA-Z]{3,14}$/.test(v)) {
-    hint.style.color = "#10b981";
-    hint.textContent = "✓ اسم مقبول";
-  } else {
-    hint.style.color = "#f87171";
-    hint.textContent = "يجب أن يكون 3 إلى 14 حرفاً بدون فراغات أو رموز أو أرقام";
+function showAuthErr(msg) {
+  const el = document.getElementById("authErr");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+
+/* ====== MALE REGISTRATION STEP-BY-STEP WIZARD ====== */
+const MALE_STEPS = [
+  { key:"auth", type:"auth", title:"بيانات الدخول", sub:"مطلوب لتسجيل الدخول لاحقاً" },
+  { key:"name", type:"text", title:"الاسم", sub:"من 3 إلى 14 حرفاً بدون فراغات أو رموز", placeholder:"اكتب اسمك هنا" },
+  { key:"age", type:"num", title:"عمري", sub:"عدد الإجابات الممكنة: 1", badge:"سنة", min:18, max:80, def:27 },
+  { key:"weight", type:"num", title:"وزني (كجم)", sub:"عدد الإجابات الممكنة: 1", badge:"KG", min:40, max:200, def:75 },
+  { key:"height", type:"num", title:"طولي (سم)", sub:"عدد الإجابات الممكنة: 1", badge:"CM", min:130, max:220, def:175 },
+  { key:"edu", type:"opts", title:"مستواي العلمي", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"أقل من الثانوية العامة",l:"أقل من الثانوية العامة"},
+    {v:"تعليم متوسط / معهد",l:"تعليم متوسط / معهد"},
+    {v:"شهادة جامعية",l:"شهادة جامعية"},
+    {v:"ماجستير",l:"ماجستير"},
+    {v:"دكتوراه",l:"دكتوراه"}
+  ]},
+  { key:"job_lvl", type:"opts", title:"درجتي الوظيفية", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"طالب",l:"طالب"},{v:"موظف",l:"موظف"},{v:"موظف برتبة عالية",l:"موظف برتبة عالية"},
+    {v:"مدير",l:"مدير"},{v:"عاطل عن العمل",l:"عاطل عن العمل"},{v:"أفضل عدم الإجابة",l:"أفضل عدم الإجابة"}
+  ]},
+  { key:"gps", type:"gps", title:"مكان الإقامة", sub:"إجباري — يفتح خدمات الموقع لتحديد مكانك بدقة" },
+  { key:"nat", type:"country", title:"جنسيتي", sub:"عدد الإجابات الممكنة: 1" },
+  { key:"rel", type:"opts", title:"ديني", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"مسلم",l:"مسلم"},{v:"مسلم سني",l:"مسلم سني"},{v:"مسلم شيعي",l:"مسلم شيعي"},{v:"دين آخر",l:"دين آخر"}
+  ]},
+  { key:"pray", type:"opts", title:"هل تصلي؟", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"يومياً",l:"يومياً"},{v:"أسبوعياً",l:"أسبوعياً"},{v:"أحياناً",l:"أحياناً"},
+    {v:"في المناسبات الدينية",l:"في المناسبات الدينية"},{v:"لا أصلي",l:"لا أصلي"}
+  ]},
+  { key:"marital", type:"opts", title:"الحالة الاجتماعية", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"single",l:"أعزب"},{v:"divorced_no_kids",l:"مطلق من دون أطفال"},
+    {v:"divorced_kids",l:"مطلق مع أطفال"},{v:"widowed_no_kids",l:"أرمل من دون أطفال"},
+    {v:"widowed_kids",l:"أرمل مع أطفال"},{v:"married",l:"متزوج"}
+  ]},
+  { key:"mtype", type:"opts", title:"أنواع الزواج التي أقبل بها", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"normal",l:"عادي"},{v:"civil",l:"مدني (غير ديني)"},{v:"poly",l:"تعدد"},{v:"misyar",l:"مسيار"},{v:"any",l:"لا يهمني"}
+  ]},
+  { key:"ready", type:"opts", title:"استعدادي للزواج", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"أرغب بالزواج بأسرع ما يمكن",l:"أرغب بالزواج بأسرع ما يمكن"},
+    {v:"أحتاج لبعض الوقت",l:"أحتاج لبعض الوقت"},
+    {v:"لست في عجلة من أمري",l:"لست في عجلة من أمري"}
+  ]},
+  { key:"house", type:"opts", title:"أين تخطط أن تسكن بعد الزواج؟", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"في منزلي الخاص",l:"في منزلي الخاص"},{v:"في منزل أهلي",l:"في منزل أهلي"},
+    {v:"في منزل أهلي مؤقتاً",l:"في منزل أهلي مؤقتاً"},{v:"لم أقرر بعد",l:"لم أقرر بعد"}
+  ]},
+  { key:"income", type:"opts", title:"ما هو مستوى دخلك المادي؟", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"مرتفع",l:"مرتفع"},{v:"متوسط",l:"متوسط"},{v:"منخفض",l:"منخفض"},{v:"لا دخل مادي",l:"لا دخل مادي"}
+  ]},
+  { key:"kids", type:"opts", title:"بالنسبة للإنجاب بعد الزواج", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"في أقرب وقت",l:"في أقرب وقت"},{v:"بعد سنة على الأقل",l:"بعد سنة على الأقل"},
+    {v:"حسب الظروف",l:"حسب الظروف"},{v:"لا أريد الإنجاب",l:"لا أريد الإنجاب"}
+  ]},
+  { key:"wife_work", type:"opts", title:"هل تسمح لزوجتك بالعمل أو الدراسة؟", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"نعم",l:"نعم"},{v:"لا",l:"لا"},{v:"نعم ولكن من المنزل",l:"نعم ولكن من المنزل"},{v:"حسب الظروف",l:"حسب الظروف"}
+  ]},
+  { key:"expense", type:"opts", title:"مساهمة الزوجة في مصاريف المنزل", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"لا، إنها مسؤولية الزوج",l:"لا، إنها مسؤولية الزوج"},
+    {v:"نعم إذا كانت تعمل",l:"نعم إذا كانت تعمل"},
+    {v:"مشاركة منها وليس واجباً عليها",l:"مشاركة منها وليس واجباً عليها"}
+  ]},
+  { key:"relocate", type:"opts", title:"هل تقبل الانتقال لمدينة أخرى بعد الزواج؟", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"لو كانت قريبة مني",l:"لو كانت قريبة مني"},{v:"لو كانت في نفس بلدي",l:"لو كانت في نفس بلدي"},
+    {v:"نعم",l:"نعم"},{v:"لا",l:"لا"}
+  ]},
+  { key:"health", type:"opts", title:"كيف تصف حالتك الصحية؟", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"بصحة جيدة",l:"بصحة جيدة"},{v:"من ذوي الاحتياجات الخاصة",l:"من ذوي الاحتياجات الخاصة"},
+    {v:"عقيم",l:"عقيم"},{v:"أعاني من مرض مزمن",l:"أعاني من مرض مزمن"}
+  ]},
+  { key:"hajj", type:"opts", title:"بالنسبة لفريضة الحج", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"تم الحمد لله",l:"تم الحمد لله"},{v:"مخطط قريباً",l:"مخطط قريباً"},
+    {v:"مخطط للمستقبل إن شاء الله",l:"مخطط للمستقبل إن شاء الله"},{v:"غير مخطط له",l:"غير مخطط له"}
+  ]},
+  { key:"fast", type:"opts", title:"هل تصوم؟", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"دائماً",l:"دائماً"},{v:"أحياناً",l:"أحياناً"},{v:"أبداً",l:"أبداً"},{v:"أفضل عدم الإجابة",l:"أفضل عدم الإجابة"}
+  ]},
+  { key:"smoke", type:"opts", title:"هل تدخن؟", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"لا",l:"لا"},{v:"نعم",l:"نعم"},{v:"أحياناً",l:"أحياناً"}
+  ]},
+  { key:"alcohol", type:"opts", title:"هل تشرب الكحول؟", sub:"عدد الإجابات الممكنة: 1", opts:[
+    {v:"أبداً",l:"أبداً"},{v:"فقط في المناسبات",l:"فقط في المناسبات"},{v:"نعم",l:"نعم"}
+  ]}
+];
+
+let wizIdx = 0;
+let wizData = {};
+
+function startMaleWizard() {
+  wizIdx = 0;
+  wizData = {};
+  gpsLoc = { ok: false, country: "", city: "", label: "", lat: 0, lon: 0 };
+  document.getElementById("wizView").classList.remove("hidden");
+  renderWizStep();
+}
+
+function exitWizard() {
+  document.getElementById("wizView").classList.add("hidden");
+  pickGender(null);
+}
+
+function renderWizStep() {
+  const s = MALE_STEPS[wizIdx];
+  const pct = Math.round(((wizIdx + 1) / MALE_STEPS.length) * 100);
+  document.getElementById("wizProg").style.width = pct + "%";
+  document.getElementById("wizNextBtn").textContent = (wizIdx === MALE_STEPS.length - 1) ? "إنشاء الحساب" : "متابعة";
+
+  const body = document.getElementById("wizBody");
+  let html = `<div class="wiz-title">${esc(s.title)}</div><div class="wiz-sub">${esc(s.sub)}</div>`;
+
+  if (s.type === "auth") {
+    html += `
+      <div class="wiz-opts">
+        <input id="w_login" class="wiz-text-inp" placeholder="رقم الهاتف أو البريد الإلكتروني" value="${esc(wizData.phone_or_email||"")}">
+        <input id="w_pass" class="wiz-text-inp" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)" value="${esc(wizData.password||"")}">
+      </div>`;
+  } else if (s.type === "text") {
+    html += `
+      <input id="w_text" class="wiz-text-inp" maxlength="14" placeholder="${esc(s.placeholder)}" value="${esc(wizData[s.key]||"")}">
+      <div class="wiz-hint">حروف عربية أو إنجليزية فقط بدون مسافات أو رموز</div>`;
+  } else if (s.type === "num") {
+    const val = wizData[s.key] || "";
+    let wheel = "";
+    for (let n = s.min; n <= s.max; n++) {
+      wheel += `<div class="wiz-wheel-item ${Number(val)===n?"active":""}" onclick="pickWizNum(${n})">${toArNum(n)}</div>`;
+    }
+    html += `
+      <div class="wiz-num-box">
+        <input id="w_num" type="number" min="${s.min}" max="${s.max}" placeholder="اكتب هنا" value="${esc(val)}" oninput="syncWizWheel(this.value)">
+        <div class="wiz-num-badge">${esc(s.badge)}</div>
+      </div>
+      <div class="wiz-wheel" id="wizWheel">${wheel}</div>`;
+  } else if (s.type === "opts") {
+    const cur = wizData[s.key];
+    html += `<div class="wiz-opts">` + s.opts.map(o =>
+      `<button type="button" class="wiz-opt ${cur===o.v?"selected":""}" onclick="pickWizOpt('${esc(o.v)}')">${esc(o.l)}</button>`
+    ).join("") + `</div>`;
+  } else if (s.type === "gps") {
+    html += `
+      <button type="button" class="wiz-opt selected" onclick="detectGpsLocation()">📍 تحديد موقعي الحالي عبر GPS</button>
+      <div id="w_loc_box" class="wiz-loc-status ${gpsLoc.ok?"done":""}">
+        ${gpsLoc.ok ? "✓ تم تحديد موقعك بدقة: " + esc(gpsLoc.label) : "لم يتم تحديد الموقع بعد — اضغط الزر أعلاه ووافق على صلاحية الموقع"}
+      </div>`;
+  } else if (s.type === "country") {
+    const cur = wizData[s.key] || "";
+    html += `
+      <input id="w_csearch" class="wiz-text-inp" placeholder="ابحث عن الدولة..." oninput="filterWizCountries(this.value)" style="margin-bottom:12px">
+      <div class="wiz-opts" id="w_clist" style="max-height:330px;overflow-y:auto">` +
+      WORLD_COUNTRIES.map(c => `<button type="button" class="wiz-opt ${cur===c?"selected":""}" onclick="pickWizOpt('${esc(c)}')">${esc(c)}</button>`).join("") +
+      `</div>`;
+  }
+
+  html += `<div id="wizErr" class="wiz-err hidden"></div>`;
+  body.innerHTML = html;
+
+  if (s.type === "num") {
+    const activeEl = body.querySelector(".wiz-wheel-item.active");
+    if (activeEl) activeEl.scrollIntoView({ block: "center" });
   }
 }
 
+function showWizErr(msg) {
+  const el = document.getElementById("wizErr");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+
+function pickWizOpt(val) {
+  const s = MALE_STEPS[wizIdx];
+  wizData[s.key] = val;
+  renderWizStep();
+}
+
+function pickWizNum(n) {
+  const s = MALE_STEPS[wizIdx];
+  wizData[s.key] = n;
+  const inp = document.getElementById("w_num");
+  if (inp) inp.value = n;
+  document.querySelectorAll(".wiz-wheel-item").forEach(el => el.classList.remove("active"));
+  const items = document.querySelectorAll(".wiz-wheel-item");
+  const idx = n - s.min;
+  if (items[idx]) items[idx].classList.add("active");
+}
+
+function syncWizWheel(v) {
+  const s = MALE_STEPS[wizIdx];
+  const n = Number(v);
+  document.querySelectorAll(".wiz-wheel-item").forEach((el, i) => {
+    el.classList.toggle("active", (s.min + i) === n);
+  });
+}
+
+function filterWizCountries(q) {
+  const cur = wizData.nat || "";
+  const list = WORLD_COUNTRIES.filter(c => c.includes(q.trim()));
+  const box = document.getElementById("w_clist");
+  if (!box) return;
+  box.innerHTML = list.map(c => `<button type="button" class="wiz-opt ${cur===c?"selected":""}" onclick="pickWizOpt('${esc(c)}')">${esc(c)}</button>`).join("");
+}
+
 function detectGpsLocation() {
-  const box = document.getElementById("m_loc_box");
+  const box = document.getElementById("w_loc_box");
   try { if (window.NasibiNative && window.NasibiNative.requestLocationPermission) window.NasibiNative.requestLocationPermission(); } catch (_) {}
-  if (!navigator.geolocation) { box.textContent = "المتصفح لا يدعم خدمات الموقع"; return; }
-  box.className = "loc-box";
-  box.textContent = "جاري تحديد موقعك عبر GPS...";
+  if (!navigator.geolocation) { if (box) box.textContent = "المتصفح لا يدعم خدمات الموقع"; return; }
+  if (box) { box.className = "wiz-loc-status"; box.textContent = "جاري تحديد موقعك عبر GPS..."; }
   navigator.geolocation.getCurrentPosition(async pos => {
     const lat = pos.coords.latitude, lon = pos.coords.longitude;
     try {
@@ -605,24 +602,98 @@ function detectGpsLocation() {
       const countryName = addr.country || cc;
       const cityName = addr.city || addr.town || addr.state || addr.county || "";
       gpsLoc = { ok: true, country: cc, city: cityName, label: `${countryName}${cityName ? " - " + cityName : ""}`, lat, lon };
-      box.className = "loc-box done";
-      box.textContent = "✓ تم تحديد موقعك بدقة: " + gpsLoc.label;
     } catch (_) {
       gpsLoc = { ok: true, country: "EG", city: `${lat.toFixed(3)},${lon.toFixed(3)}`, label: `إحداثيات GPS (${lat.toFixed(3)}, ${lon.toFixed(3)})`, lat, lon };
-      box.className = "loc-box done";
-      box.textContent = "✓ تم التقاط الموقع: " + gpsLoc.label;
     }
+    if (box) { box.className = "wiz-loc-status done"; box.textContent = "✓ تم تحديد موقعك بدقة: " + gpsLoc.label; }
   }, err => {
-    box.className = "loc-box";
-    box.textContent = "تعذر تحديد الموقع (" + (err.message || "تأكد من تشغيل GPS والسماح للتطبيق بالموقع") + ")";
+    if (box) { box.className = "wiz-loc-status"; box.textContent = "تعذر تحديد الموقع (" + (err.message || "تأكد من تشغيل GPS والسماح للتطبيق") + ")"; }
   }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 }
 
-function showAuthErr(msg) {
-  const el = document.getElementById("authErr");
-  el.textContent = msg;
-  el.classList.remove("hidden");
-  el.scrollIntoView({ behavior: "smooth", block: "center" });
+function wizBack() {
+  if (wizIdx === 0) return exitWizard();
+  wizIdx--;
+  renderWizStep();
+}
+
+async function wizNext() {
+  const s = MALE_STEPS[wizIdx];
+  if (s.type === "auth") {
+    const login = (document.getElementById("w_login")?.value || "").trim();
+    const pass = document.getElementById("w_pass")?.value || "";
+    if (!login || login.length < 4) return showWizErr("أدخل رقم الهاتف أو البريد الإلكتروني");
+    if (pass.length < 6) return showWizErr("كلمة المرور يجب أن تكون 6 أحرف فأكثر");
+    wizData.phone_or_email = login;
+    wizData.password = pass;
+  } else if (s.type === "text") {
+    const name = (document.getElementById("w_text")?.value || "").trim();
+    if (!/^[\u0621-\u064Aa-zA-Z]{3,14}$/.test(name)) return showWizErr("الاسم يجب أن يكون من 3 إلى 14 حرفاً بدون فراغات أو رموز");
+    wizData.name = name;
+  } else if (s.type === "num") {
+    const n = Number(document.getElementById("w_num")?.value || 0);
+    if (!n || n < s.min || n > s.max) return showWizErr(`أدخل قيمة صحيحة بين ${s.min} و ${s.max}`);
+    wizData[s.key] = n;
+  } else if (s.type === "gps") {
+    if (!gpsLoc.ok) return showWizErr("مكان الإقامة إجباري: اضغط زر تحديد موقعي عبر GPS أولاً");
+  } else if (s.type === "opts" || s.type === "country") {
+    if (!wizData[s.key]) return showWizErr("اختر إجابة للمتابعة");
+  }
+
+  if (wizIdx < MALE_STEPS.length - 1) {
+    wizIdx++;
+    renderWizStep();
+  } else {
+    await submitMaleWizard();
+  }
+}
+
+async function submitMaleWizard() {
+  const details = {
+    "الوزن": wizData.weight + " كجم",
+    "الطول": wizData.height + " سم",
+    "المستوى العلمي": wizData.edu,
+    "الدرجة الوظيفية": wizData.job_lvl,
+    "مكان الإقامة": gpsLoc.label,
+    "الجنسية": wizData.nat,
+    "الديانة": wizData.rel,
+    "هل تصلي": wizData.pray,
+    "استعدادي للزواج": wizData.ready,
+    "السكن بعد الزواج": wizData.house,
+    "مستوى الدخل المادي": wizData.income,
+    "الإنجاب بعد الزواج": wizData.kids,
+    "عمل الزوجة أو دراستها": wizData.wife_work,
+    "مساهمة الزوجة في المصاريف": wizData.expense,
+    "الانتقال لمدينة أخرى": wizData.relocate,
+    "الحالة الصحية": wizData.health,
+    "فريضة الحج": wizData.hajj,
+    "هل تصوم": wizData.fast,
+    "هل تدخن": wizData.smoke,
+    "هل تشرب الكحول": wizData.alcohol
+  };
+  const d = await reqApi("/api/register", "POST", {
+    phone_or_email: wizData.phone_or_email,
+    password: wizData.password,
+    name: wizData.name,
+    gender: "m",
+    age: wizData.age,
+    country: gpsLoc.country || "EG",
+    city: gpsLoc.city || gpsLoc.label,
+    marital_status: wizData.marital,
+    marriage_type: wizData.mtype,
+    education: wizData.edu,
+    job: wizData.job_lvl,
+    religiosity: wizData.pray,
+    photo_privacy: "blur",
+    bio: "",
+    looking_for: "",
+    profile_details: details
+  });
+  if (!d.ok) return showWizErr(d.error || "تعذر إنشاء الحساب");
+  TOKEN = d.token;
+  localStorage.setItem("nasibi_token", TOKEN);
+  document.getElementById("wizView").classList.add("hidden");
+  await bootApp();
 }
 
 async function doLogin() {
@@ -631,61 +702,6 @@ async function doLogin() {
     password: document.getElementById("l_pass").value
   });
   if (!d.ok) return showAuthErr(d.error || "فشل الدخول");
-  TOKEN = d.token;
-  localStorage.setItem("nasibi_token", TOKEN);
-  await bootApp();
-}
-
-async function doRegisterMale() {
-  const name = document.getElementById("m_name").value.trim();
-  const age = Number(document.getElementById("m_age").value || 0);
-  const weight = Number(document.getElementById("m_weight").value || 0);
-  const height = Number(document.getElementById("m_height").value || 0);
-  if (!/^[\u0621-\u064Aa-zA-Z]{3,14}$/.test(name)) return showAuthErr("الاسم يجب أن يكون من 3 إلى 14 حرفاً بدون فراغات أو رموز");
-  if (age < 18 || age > 80) return showAuthErr("العمر يجب أن يكون بين 18 و 80 سنة");
-  if (weight < 35 || weight > 220) return showAuthErr("أدخل الوزن الصحيح بالكيلوجرام");
-  if (height < 120 || height > 230) return showAuthErr("أدخل الطول الصحيح بالسنتيمتر");
-  if (!gpsLoc.ok) return showAuthErr("مكان الإقامة إجباري: اضغط زر تحديد موقعي الحالي عبر GPS أولاً");
-
-  const details = {
-    "الوزن": weight + " كجم",
-    "الطول": height + " سم",
-    "الجنسية": document.getElementById("m_nat").value,
-    "المستوى العلمي": document.getElementById("m_edu").value,
-    "الدرجة الوظيفية": document.getElementById("m_job_lvl").value,
-    "مكان الإقامة": gpsLoc.label,
-    "الديانة": document.getElementById("m_rel").value,
-    "الصلاة": document.getElementById("m_pray").value,
-    "الحج": document.getElementById("m_hajj").value,
-    "الصيام": document.getElementById("m_fast").value,
-    "الاستعداد للزواج": document.getElementById("m_ready").value,
-    "السكن بعد الزواج": document.getElementById("m_house").value,
-    "الدخل المادي": document.getElementById("m_income").value,
-    "الإنجاب": document.getElementById("m_kids").value,
-    "عمل الزوجة ودراستها": document.getElementById("m_wife_work").value,
-    "مساهمة الزوجة في المصاريف": document.getElementById("m_expense").value,
-    "الانتقال لمدينة أخرى": document.getElementById("m_relocate").value,
-    "الحالة الصحية": document.getElementById("m_health").value,
-    "التدخين": document.getElementById("m_smoke").value,
-    "الكحول": document.getElementById("m_alcohol").value
-  };
-  const d = await reqApi("/api/register", "POST", {
-    phone_or_email: document.getElementById("m_login").value.trim(),
-    password: document.getElementById("m_pass").value,
-    name, gender: "m", age,
-    country: gpsLoc.country || "EG",
-    city: gpsLoc.city || gpsLoc.label,
-    marital_status: document.getElementById("m_marital").value,
-    marriage_type: document.getElementById("m_mtype").value,
-    education: document.getElementById("m_edu").value,
-    job: document.getElementById("m_job_lvl").value,
-    religiosity: document.getElementById("m_pray").value,
-    photo_privacy: document.getElementById("m_priv").value,
-    bio: document.getElementById("m_bio").value.trim(),
-    looking_for: document.getElementById("m_look").value.trim(),
-    profile_details: details
-  });
-  if (!d.ok) return showAuthErr(d.error || "تعذر إنشاء الحساب");
   TOKEN = d.token;
   localStorage.setItem("nasibi_token", TOKEN);
   await bootApp();
@@ -818,8 +834,6 @@ async function openUser(id) {
       <div class="kv"><span>الحالة الاجتماعية</span><b>${esc(MARITAL_AR[u.marital_status] || "")}</b></div>
       <div class="kv"><span>نوع الزواج المقبول</span><b>${esc(MTYPE_AR[u.marriage_type] || "")}</b></div>
       ${kvRows}
-      ${u.bio ? `<div style="margin-top:8px;font-size:13px"><b>نبذة:</b> ${esc(u.bio)}</div>` : ""}
-      ${u.looking_for ? `<div style="margin-top:6px;font-size:13px"><b>يبحث عن:</b> ${esc(u.looking_for)}</div>` : ""}
     </div>
     ${actionHtml}
     <div class="row" style="margin-top:10px">
@@ -960,15 +974,11 @@ function fillProfileForm() {
     `<div class="kv"><span>نوع الزواج المقبول</span><b>${esc(MTYPE_AR[ME.marriage_type]||"")}</b></div>` +
     Object.entries(det).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
   document.getElementById("p_priv").value = ME.photo_privacy || "blur";
-  document.getElementById("p_bio").value = ME.bio || "";
-  document.getElementById("p_look").value = ME.looking_for || "";
 }
 
 async function saveProfile() {
   const d = await reqApi("/api/profile/update", "POST", {
-    photo_privacy: document.getElementById("p_priv").value,
-    bio: document.getElementById("p_bio").value.trim(),
-    looking_for: document.getElementById("p_look").value.trim()
+    photo_privacy: document.getElementById("p_priv").value
   });
   const msg = document.getElementById("profMsg"); msg.classList.remove("hidden");
   if (!d.ok) { msg.className = "err"; msg.textContent = d.error || "فشل الحفظ"; return; }

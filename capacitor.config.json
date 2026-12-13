@@ -1,5 +1,9 @@
 {
   "appId": "com.nasibi.app",
   "appName": "نصيبي وقسمتي",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "url": "https://mrgemy843.github.io/nasibi-app/www/",
+    "cleartext": false
+  }
 }
